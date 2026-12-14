@@ -1,0 +1,580 @@
+{
+ "id": "museum-artifact",
+ "picker": "School museum missing artifact (theft)",
+ "short": "a missing school museum artifact",
+ "title": "The Missing Museum Artifact",
+ "caseNo": "Fictional case 26-0318",
+ "art": "lab",
+ "intro": "You are the crime scene investigator called to the small history museum room at the fictional Cedar Hollow High School. Overnight, a carved wooden bowl on loan from a local history group disappeared from a locked glass display case. Nobody was hurt. You will make about 13 choices. The lab results at the end decide whether the case holds up.",
+ "suspects": [
+  {
+   "n": "Wes Duran",
+   "d": "A contractor who repaired the museum lights this week. He has a key to the building.",
+   "t": {
+    "shoe": "a work boot with a chevron sole, about size 12",
+    "fiber": "tan cotton canvas",
+    "toolw": "1/4 inch",
+    "tool": "a thin flat screwdriver with a 1/4 inch tip",
+    "card": "the contractor badge",
+    "pat": "loop",
+    "patdesc": "ridges enter from one side, curve around, and leave on the same side, with one delta off to one side"
+   }
+  },
+  {
+   "n": "Lena Ortiz",
+   "d": "A volunteer guide who wanted to borrow the bowl for a private event and was told no.",
+   "t": {
+    "shoe": "a flat sneaker with a circle-dot sole, about size 7",
+    "fiber": "green wool",
+    "toolw": "1/2 inch",
+    "tool": "a putty knife with a 1/2 inch blade",
+    "card": "the volunteer badge",
+    "pat": "whorl",
+    "patdesc": "ridges form circles or spirals around a center, with two deltas, one on each side"
+   }
+  },
+  {
+   "n": "Hank Pell",
+   "d": "A delivery driver who drops off supplies at the side door and asked questions about the display.",
+   "t": {
+    "shoe": "a hiking shoe with a hexagon sole, about size 10",
+    "fiber": "navy blue nylon",
+    "toolw": "3/8 inch",
+    "tool": "a small pry tool with a 3/8 inch blade",
+    "card": "a visitor badge he never returned",
+    "pat": "arch",
+    "patdesc": "ridges enter from one side, rise in the middle like a small hill, and leave on the other side, with no delta"
+   }
+  }
+ ],
+ "evidence": {
+  "print": {
+   "name": "Fingerprint",
+   "line": "A latent print on the display glass is a {c.pat} with enough matching ridge detail for {c.n}. {o1.n} and {o2.n} are excluded, and the elimination prints explain the other prints on the glass."
+  },
+  "shoe": {
+   "name": "Dust shoe print",
+   "line": "The lifted dust print shows {c.shoe}, consistent with shoes taken from {c.n}.",
+   "limited": "The tape lift picked up only part of the sole design."
+  },
+  "fiber": {
+   "name": "Fibers",
+   "line": "Fibers caught on the case hinge are {c.fiber}, consistent with a jacket of {c.n}. Fibers are class evidence."
+  },
+  "tool": {
+   "name": "Tool mark",
+   "line": "The pry mark on the case lock is {c.toolw} wide, consistent with {c.tool} linked to {c.n}. Class characteristics alone cannot prove which tool made it."
+  },
+  "records": {
+   "name": "Door badge records",
+   "line": "The building badge log shows {c.card} opened the side door at 11:42 PM. Badge records are documentary evidence."
+  }
+ },
+ "start": "arrive",
+ "nodes": {
+  "arrive": {
+   "area": "Arrival",
+   "img": "door",
+   "title": "Secure the scene",
+   "text": "The principal and two staff members are standing in the museum room, looking at the empty case. The principal wants to check the case lock herself. What is your first move?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Ask everyone to step out, set a perimeter that includes the room and the side hallway, and start a scene log.",
+     "fb": "Correct. Fewer people means less contamination, and the log records who entered."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Let the principal check the lock while you watch.",
+     "fb": "Touching the lock can smudge prints and tool marks. Look, do not touch.",
+     "set": {
+      "flag": "touched"
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Have the staff search the room for the bowl right away.",
+     "fb": "Untrained searching moves items and adds prints and fibers.",
+     "set": {
+      "flag": "touched",
+      "contam": 1
+     }
+    }
+   ],
+   "next": "elim"
+  },
+  "elim": {
+   "area": "Arrival",
+   "img": "door",
+   "title": "Who touched the case?",
+   "text": "The curator says she cleans the display glass every Friday and opened the case on Monday to dust the bowl. What do you do?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Note what she touched and collect elimination prints from her and anyone else allowed to touch the case.",
+     "fb": "Correct. Elimination prints let the examiner rule out people who had a normal reason to touch the glass."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Write down what she touched but skip elimination prints.",
+     "fb": "Without elimination prints, her prints could confuse the comparison."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Ask her to wipe the glass so you can see better.",
+     "fb": "Never clean an evidence surface. That destroys latent prints.",
+     "set": {
+      "contam": 1
+     }
+    }
+   ],
+   "next": "photos"
+  },
+  "photos": {
+   "area": "Documentation",
+   "img": "door",
+   "title": "Document the room",
+   "text": "How do you document the scene before collecting anything?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph from overall to mid-range to close-up with and without a scale, take notes, and make a sketch with measurements.",
+     "fb": "Correct. Photos, notes and a sketch together record where everything was."
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Take a few close-ups of the empty case.",
+     "fb": "Close-ups do not show how the room and the case relate."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Skip the sketch. The photos are enough.",
+     "fb": "Sketches show exact measurements and positions that photos can distort."
+    }
+   ],
+   "next": "search"
+  },
+  "search": {
+   "area": "Search",
+   "img": "door",
+   "title": "Choose a search pattern",
+   "text": "The museum is one room plus a hallway and a storage closet. Which search pattern fits best?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "A zone search: divide the area into sections and search each one.",
+     "fb": "Correct. Zone searches work well indoors where an area splits into rooms or sections."
+    },
+    {
+     "g": "ok",
+     "pts": 50,
+     "t": "A line search across the room.",
+     "fb": "A line search fits open outdoor areas better than rooms and closets."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Only look at the case. The thief would not go anywhere else.",
+     "fb": "Evidence can be along the entry and exit route too."
+    }
+   ],
+   "next": "dust"
+  },
+  "dust": {
+   "area": "Collection",
+   "img": "door",
+   "title": "A shoe print in the dust",
+   "text": "There is a faint shoe print in the dust on the floor near the side door. How do you collect it?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph it with a scale using low side lighting, then lift it with an electrostatic dust lifter.",
+     "fb": "Correct. Side lighting shows a dust print, and an electrostatic lifter picks it up without smearing.",
+     "set": {
+      "ev": {
+       "shoe": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Lift it with regular tape.",
+     "fb": "Tape can work, but it often picks up only part of a dust print.",
+     "set": {
+      "ev": {
+       "shoe": "limited"
+      }
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Walk over it to reach the case faster.",
+     "fb": "Walking through destroys the print and adds your own.",
+     "set": {
+      "contam": 1
+     }
+    }
+   ],
+   "next": "glassprint"
+  },
+  "glassprint": {
+   "area": "Fingerprints",
+   "img": "lab",
+   "title": "Prints on the display glass",
+   "text": "The display glass has several smudges near the lock. Glass is nonporous. How do you look for prints?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Use fingerprint powder, photograph any print with a scale, then lift it with tape onto a card.",
+     "fb": "Correct. Powder works on nonporous surfaces like glass. Photograph before lifting.",
+     "set": {
+      "flag": "glassOk"
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Lift any print with tape before photographing it.",
+     "fb": "Always photograph first. If the lift fails, the photo is the only record.",
+     "set": {
+      "flag": "glassOk"
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Spray the glass with ninhydrin.",
+     "fb": "Ninhydrin is for porous surfaces like paper. Glass needs powder or superglue fuming."
+    }
+   ],
+   "next": {
+    "if": "glassOk",
+    "then": "printid",
+    "else": "fiber"
+   }
+  },
+  "printid": {
+   "area": "Fingerprints",
+   "img": "lab",
+   "title": "Classify the latent print",
+   "fixed": true,
+   "text": "One print near the lock does not match the curator. Its ridges look like this: {c.patdesc}. Which pattern is it?",
+   "opts": [
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "loop"
+     },
+     "t": "Loop",
+     "fbYes": "Correct. One delta, with ridges entering and leaving on the same side.",
+     "fbNo": "Not a loop. A loop has one delta and ridges that leave on the same side they entered.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    },
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "whorl"
+     },
+     "t": "Whorl",
+     "fbYes": "Correct. Circular ridges and two deltas make a whorl.",
+     "fbNo": "Not a whorl. A whorl has circular ridges and two deltas.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    },
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "arch"
+     },
+     "t": "Arch",
+     "fbYes": "Correct. An arch rises in the middle and has no delta.",
+     "fbNo": "Not an arch. An arch has no delta and ridges that flow from one side to the other.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    }
+   ],
+   "next": "fiber"
+  },
+  "fiber": {
+   "area": "Collection",
+   "img": "lab",
+   "title": "Fibers on the hinge",
+   "text": "A few colored fibers are caught on the metal hinge of the case. How do you collect them?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph them, pick them off with clean tweezers, and fold them into a paper bindle.",
+     "fb": "Correct. Tweezers and a bindle keep tiny trace evidence from getting lost.",
+     "set": {
+      "ev": {
+       "fiber": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Tape everything off the floor and the hinge into one bag.",
+     "fb": "Mixing fibers from different places makes it hard to know where each came from.",
+     "set": {
+      "contam": 1,
+      "ev": {
+       "fiber": true
+      }
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Blow the fibers off so the hinge can be photographed clearly.",
+     "fb": "That throws away trace evidence."
+    }
+   ],
+   "next": "tool"
+  },
+  "tool": {
+   "area": "Collection",
+   "img": "lab",
+   "title": "Pry marks on the lock",
+   "text": "The case lock has a fresh pry mark. How do you document it?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph it with a scale, then make a silicone cast of the mark.",
+     "fb": "Correct. Photos and a cast preserve the size and shape for comparison with a tool.",
+     "set": {
+      "ev": {
+       "tool": true
+      }
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Fit a screwdriver from the janitor closet into the mark to see if it matches.",
+     "fb": "Never put a tool into a tool mark. It can change the mark and transfer material.",
+     "set": {
+      "contam": 1
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Measure the mark with a ruler and write it down.",
+     "fb": "A measurement helps, but without a photo and cast the lab has little to compare."
+    }
+   ],
+   "next": "records"
+  },
+  "records": {
+   "area": "Records",
+   "img": "lab",
+   "title": "Door badge records",
+   "text": "The school's side door uses badges that record each entry. How do you get those records?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Request an official printout or export of the badge log from the school district, and note who gave it to you and when.",
+     "fb": "Correct. Records are documentary evidence. An official copy with its source written down holds up best.",
+     "set": {
+      "ev": {
+       "records": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Ask the front office to tell you whose badge was used.",
+     "fb": "A spoken answer is testimonial. Get the actual record."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Skip the records. Badges do not matter.",
+     "fb": "Badge logs can show who entered and when."
+    }
+   ],
+   "next": "warrant"
+  },
+  "warrant": {
+   "area": "The law",
+   "img": "street",
+   "title": "Searching a vehicle",
+   "text": "One suspect's vehicle is parked at their home. You want to search it for the bowl and a matching tool. What do you do?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Write an affidavit with the facts, show probable cause, and get a search warrant from a judge.",
+     "fb": "Correct. The Fourth Amendment protects against unreasonable searches. A warrant based on probable cause makes the search legal."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Wait and hope the person brings the bowl back.",
+     "fb": "Waiting does not break any rules, but evidence could be lost or hidden."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Open the vehicle while the owner is not home and look inside.",
+     "fb": "That is an illegal search. Under the exclusionary rule, evidence from it cannot be used in court.",
+     "set": {
+      "flag": "illegal"
+     }
+    }
+   ],
+   "next": "pack"
+  },
+  "pack": {
+   "area": "Packaging",
+   "img": "lab",
+   "title": "Package and label",
+   "text": "Time to package the evidence. What do you do?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Package each item separately, seal with tamper-evident tape, and label it with your name, date, time, location, description and case number.",
+     "fb": "Correct. Separate, sealed, labeled packages keep evidence clean and traceable."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Put the print cards and the fibers in one envelope.",
+     "fb": "Mixing items risks cross-contamination.",
+     "set": {
+      "contam": 1
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Skip labels. You will remember which is which.",
+     "fb": "Unlabeled evidence can be mixed up, and the chain of custody starts at collection.",
+     "set": {
+      "chain": true
+     }
+    }
+   ],
+   "next": "custody"
+  },
+  "custody": {
+   "area": "Chain of custody",
+   "img": "lab",
+   "title": "Hand off the evidence",
+   "text": "The evidence must go to the lab. How do you hand it off?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Log it into the evidence room and have each person sign, date and time the chain of custody form at every handoff.",
+     "fb": "Correct. A complete record shows nobody could have tampered with the evidence."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Leave the box in the school office overnight for pickup.",
+     "fb": "Unsecured evidence breaks the chain of custody.",
+     "set": {
+      "chain": true
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Ask a staff member to drive it to the lab, with no paperwork.",
+     "fb": "Every handoff must be recorded.",
+     "set": {
+      "chain": true
+     }
+    }
+   ],
+   "next": "lab"
+  },
+  "lab": {
+   "type": "lab",
+   "area": "Lab results",
+   "img": "lab",
+   "title": "Lab results and your conclusion",
+   "text": "The lab report is back. Review it and the three suspects, then decide.",
+   "sgt": "The principal: \"I am sure it was {sgt.n}.\" Decide what the evidence supports."
+  }
+ },
+ "endings": {
+  "exemplary": {
+   "t": "CASE CLOSED: Exemplary work",
+   "d": "Clean scene work, legal searches, and four or more lines of evidence all point to {c.n}. The carved bowl is found and returned to the history group."
+  },
+  "solved": {
+   "t": "CASE CLOSED",
+   "d": "The evidence supports your conclusion, and the bowl is recovered. A little more well-collected evidence would have made the case stronger."
+  },
+  "illegal": {
+   "t": "CASE THROWN OUT: Illegal search",
+   "d": "You named the right person, but the vehicle was searched without a warrant. Under the exclusionary rule, the court would not allow the evidence.",
+   "tip": "Tip: get a warrant based on probable cause before searching."
+  },
+  "chain": {
+   "t": "CASE THROWN OUT: Broken chain of custody",
+   "d": "You named the right person, but the defense showed a gap in the chain of custody.",
+   "tip": "Tip: every handoff needs a signed, dated chain of custody entry."
+  },
+  "contam": {
+   "t": "CASE THROWN OUT: Contaminated evidence",
+   "d": "You named the right person, but cleaning, touching or mixing evidence made it unreliable.",
+   "tip": "Tip: never wipe a surface or put a tool into a tool mark."
+  },
+  "wrong": {
+   "t": "WRONG SUSPECT",
+   "d": "The lab results point to someone else. Being told no, or asking questions, is not evidence.",
+   "tip": "Tip: read each lab line and compare it to every suspect."
+  },
+  "weak": {
+   "t": "NOT ENOUGH EVIDENCE",
+   "d": "You named the right person, but too little usable evidence was collected. The case cannot move forward yet."
+  },
+  "careful": {
+   "t": "CASE STAYS OPEN: Wise caution",
+   "d": "With so little reliable evidence, holding off was a sound call. The search for the bowl continues."
+  },
+  "slow": {
+   "t": "CASE DELAYED: Too cautious",
+   "d": "Your evidence was strong and legally collected. Waiting gave the bowl time to be moved out of state."
+  }
+ }
+}

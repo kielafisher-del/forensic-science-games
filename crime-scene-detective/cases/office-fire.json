@@ -1,0 +1,572 @@
+{
+ "id": "office-fire",
+ "picker": "Office vandalism and small fire (arson)",
+ "short": "an office vandalism and small fire",
+ "title": "Vandalism at the Juniper Street Office",
+ "caseNo": "Fictional case 26-0921",
+ "art": "door",
+ "intro": "You are the crime scene investigator called to a small office on fictional Juniper Street. Overnight someone broke a back window, spray-painted the walls, and set a trash can on fire. The sprinklers put the fire out and nobody was inside or hurt. You will make about 14 choices. The lab results at the end decide whether the case holds up.",
+ "suspects": [
+  {
+   "n": "Corey Vance",
+   "d": "A former employee who was let go last month and posted angry comments online.",
+   "t": {
+    "acc": "charcoal lighter fluid",
+    "paint": "a bright orange spray paint",
+    "shoe": "a skate shoe with a wavy sole, about size 9",
+    "pat": "whorl",
+    "store": "a hardware store receipt for lighter fluid",
+    "patdesc": "ridges form circles or spirals around a center, with two deltas, one on each side"
+   }
+  },
+  {
+   "n": "Mira Stone",
+   "d": "Runs the business next door and has argued with the office owner over parking.",
+   "t": {
+    "acc": "gasoline",
+    "paint": "a flat black spray paint",
+    "shoe": "a boot with a square-block sole, about size 8",
+    "pat": "loop",
+    "store": "a gas station receipt for a small gas can",
+    "patdesc": "ridges enter from one side, curve around, and leave on the same side, with one delta off to one side"
+   }
+  },
+  {
+   "n": "Jace Lowry",
+   "d": "A neighbor who complained about noise from the office and was seen walking nearby that night.",
+   "t": {
+    "acc": "paint thinner",
+    "paint": "a metallic silver spray paint",
+    "shoe": "a running shoe with a triangle sole, about size 11",
+    "pat": "arch",
+    "store": "a home store receipt for paint thinner",
+    "patdesc": "ridges enter from one side, rise in the middle like a small hill, and leave on the other side, with no delta"
+   }
+  }
+ ],
+ "evidence": {
+  "debris": {
+   "name": "Fire debris",
+   "line": "The debris contains {c.acc}. {c.n} had {c.store}. The other suspects' purchases do not match.",
+   "limited": "Some vapors escaped from the package, so the result is weaker."
+  },
+  "print": {
+   "name": "Fingerprint",
+   "line": "A latent print on the spray can is a {c.pat} with enough matching ridge detail for {c.n}. {o1.n} and {o2.n} are excluded."
+  },
+  "paint": {
+   "name": "Wall paint",
+   "line": "The wall paint is {c.paint}, the same color and type as a can found with {c.n}. Paint is class evidence."
+  },
+  "shoe": {
+   "name": "Footwear print",
+   "line": "The print in the spilled toner shows {c.shoe}, consistent with shoes taken from {c.n}.",
+   "limited": "Part of the print was smudged before it was photographed."
+  },
+  "glass": {
+   "name": "Window glass",
+   "line": "Radial and concentric fracture lines show the window was broken from outside. Glass on the sill and floor matches the window. This supports a break-in by someone outside, which fits the account of {c.n} being outside that night."
+  }
+ },
+ "start": "arrive",
+ "nodes": {
+  "arrive": {
+   "area": "Arrival",
+   "img": "street",
+   "title": "Is it safe?",
+   "text": "Fire crews are still at the office. A little smoke is coming from the back room. The office owner wants to go in and save some files. What is your first move?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Wait until the fire officials say the building is safe, keep the owner outside, and coordinate with the fire crew.",
+     "fb": "Correct. Safety comes first. Fire officials decide when a building is safe to enter."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Go in quickly with a flashlight while the smoke clears.",
+     "fb": "Entering before it is declared safe puts you at risk and can disturb the scene.",
+     "set": {
+      "contam": 1
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Let the owner go in for the files with a mask on.",
+     "fb": "Untrained people add contamination, and the building may not be safe.",
+     "set": {
+      "flag": "owner",
+      "contam": 1
+     }
+    }
+   ],
+   "next": "secure"
+  },
+  "secure": {
+   "area": "Arrival",
+   "img": "street",
+   "title": "Secure the scene",
+   "text": "The building is now declared safe. How do you secure the scene?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Set a perimeter around the building, including the back alley under the broken window, and start a scene log.",
+     "fb": "Correct. The perimeter covers every place evidence could be, including the entry route."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Tape off only the burned trash can.",
+     "fb": "The broken window and alley are part of the scene too."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Let neighbors walk in to look at the graffiti.",
+     "fb": "Every extra person risks destroying evidence.",
+     "set": {
+      "contam": 1
+     }
+    }
+   ],
+   "next": "ppe"
+  },
+  "ppe": {
+   "area": "Scene safety",
+   "img": "door",
+   "title": "Protective gear",
+   "text": "There is wet soot, broken glass and a smell of smoke. How do you prepare?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Wear a respirator mask, gloves, shoe covers and a coverall, and use one path in and out.",
+     "fb": "Correct. Gear protects you from soot and glass and keeps your own hair and fibers out of the scene."
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Wear gloves only.",
+     "fb": "Gloves help, but soot and glass call for full protective gear."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "No gear. The fire is out.",
+     "fb": "Soot and glass are still hazards, and you would contaminate the scene.",
+     "set": {
+      "contam": 1
+     }
+    }
+   ],
+   "next": "odor"
+  },
+  "odor": {
+   "area": "Documentation",
+   "img": "door",
+   "title": "A strong smell",
+   "text": "Near the trash can you notice a strong chemical smell, like a fuel. The windows are open and the smell is fading. What do you do?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Write down the odor right away and photograph the area. It is transient evidence.",
+     "fb": "Correct. Odors fade fast, so transient evidence is recorded first."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Mention it to a coworker and write it down at the end of the day.",
+     "fb": "Memory fades too. Record transient evidence as soon as you notice it."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Ignore it. Smells are not evidence.",
+     "fb": "An odor can be important transient evidence in a fire."
+    }
+   ],
+   "next": "photos"
+  },
+  "photos": {
+   "area": "Documentation",
+   "img": "door",
+   "title": "Photograph the scene",
+   "text": "How do you photograph the scene?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Overall shots of each room, then mid-range, then close-ups of the graffiti, the trash can and the window, with and without a scale.",
+     "fb": "Correct. Wide to close, with and without a scale, records where everything was."
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Photograph only the graffiti.",
+     "fb": "The fire area and the broken window also need to be documented."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Clean the soot off first so the photos look better.",
+     "fb": "Never clean a scene before documenting it.",
+     "set": {
+      "contam": 1
+     }
+    }
+   ],
+   "next": "debris"
+  },
+  "debris": {
+   "area": "Collection",
+   "img": "lab",
+   "title": "Fire debris",
+   "text": "You collect burned material from the trash can to test for an accelerant (a fuel used to start or spread a fire). How do you package it?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Seal it in a clean, unused metal can.",
+     "fb": "Correct. Metal cans are airtight, so accelerant vapors do not escape before testing.",
+     "set": {
+      "ev": {
+       "debris": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Put it in a paper bag.",
+     "fb": "Paper lets vapors escape. The lab may get a weak result.",
+     "set": {
+      "ev": {
+       "debris": "limited"
+      }
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Put it in a plastic grocery bag.",
+     "fb": "Many plastics let vapors escape or can add chemicals of their own. Use a sealed metal can."
+    }
+   ],
+   "next": "can"
+  },
+  "can": {
+   "area": "Fingerprints",
+   "img": "lab",
+   "title": "The spray can",
+   "text": "An empty spray paint can was left by the back door. Its metal surface is nonporous. How do you look for prints?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Package it so nothing rubs the surface, then use superglue fuming in the lab and photograph any print.",
+     "fb": "Correct. Superglue fuming works well on nonporous metal and plastic.",
+     "set": {
+      "flag": "canOk"
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Shake it to see if any paint is left.",
+     "fb": "Handling it that way can smudge prints. Collect it by the edges and process it first.",
+     "set": {
+      "flag": "canOk"
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Spray it with ninhydrin.",
+     "fb": "Ninhydrin is for porous surfaces like paper. A metal can needs superglue fuming or powder."
+    }
+   ],
+   "next": {
+    "if": "canOk",
+    "then": "printid",
+    "else": "glass"
+   }
+  },
+  "printid": {
+   "area": "Fingerprints",
+   "img": "lab",
+   "title": "Classify the latent print",
+   "fixed": true,
+   "text": "Superglue fuming developed one clear print on the can. Its ridges look like this: {c.patdesc}. Which pattern is it?",
+   "opts": [
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "loop"
+     },
+     "t": "Loop",
+     "fbYes": "Correct. One delta and ridges that enter and leave on the same side.",
+     "fbNo": "Not a loop. A loop has one delta and ridges that leave on the same side.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    },
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "whorl"
+     },
+     "t": "Whorl",
+     "fbYes": "Correct. Circular ridges with two deltas.",
+     "fbNo": "Not a whorl. A whorl has circular ridges and two deltas.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    },
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "arch"
+     },
+     "t": "Arch",
+     "fbYes": "Correct. The ridges rise in the middle and there is no delta.",
+     "fbNo": "Not an arch. An arch has no delta.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    }
+   ],
+   "next": "glass"
+  },
+  "glass": {
+   "area": "Collection",
+   "img": "door",
+   "title": "The broken window",
+   "text": "The back window is broken. Glass is on the floor inside and on the sill. How do you handle it?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph the fracture lines, collect glass from the sill and floor, label which side each piece came from, and pack it in rigid boxes.",
+     "fb": "Correct. Radial and concentric fracture lines can show which side the force came from, and labeled pieces keep that information.",
+     "set": {
+      "ev": {
+       "glass": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Collect a few pieces in one envelope without labels.",
+     "fb": "Without labels, you cannot tell which side each piece came from.",
+     "set": {
+      "contam": 1
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Sweep the glass away so nobody gets hurt.",
+     "fb": "Clearing glass is good for safety, but only after it is documented and collected."
+    }
+   ],
+   "next": "shoe"
+  },
+  "shoe": {
+   "area": "Collection",
+   "img": "door",
+   "title": "A print in spilled toner",
+   "text": "A printer toner cartridge was knocked over, and there is a shoe print in the black powder. How do you collect it?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph it straight down with a scale, then lift it with a gel lifter.",
+     "fb": "Correct. Photograph first, then lift. A gel lifter picks up powder prints well.",
+     "set": {
+      "ev": {
+       "shoe": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Lift it right away without a photo.",
+     "fb": "If the lift fails, there is no record. Photograph first.",
+     "set": {
+      "ev": {
+       "shoe": "limited"
+      }
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Vacuum up the toner so it does not spread.",
+     "fb": "That destroys the print."
+    }
+   ],
+   "next": "paint"
+  },
+  "paint": {
+   "area": "Collection",
+   "img": "door",
+   "title": "The graffiti",
+   "text": "Spray paint covers one wall. How do you collect the paint?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph the whole wall, then scrape a small sample of the spray paint into a paper bindle, plus a sample of the clean wall paint.",
+     "fb": "Correct. A sample of the clean wall lets the lab separate the two paints.",
+     "set": {
+      "ev": {
+       "paint": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Photograph the graffiti but take no sample.",
+     "fb": "Photos record the words and shapes, but the lab needs a sample to compare the paint."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Paint over it so the owner can open tomorrow.",
+     "fb": "Covering evidence before it is collected destroys it."
+    }
+   ],
+   "next": "pack"
+  },
+  "pack": {
+   "area": "Packaging",
+   "img": "lab",
+   "title": "Package and label",
+   "text": "Time to package the evidence. What do you do?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Package each item separately (fire debris in its sealed metal can), seal with tamper-evident tape, and label each with your name, date, time, location, description and case number.",
+     "fb": "Correct. Separate, sealed, labeled packages keep evidence clean and traceable."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Put the spray can in the same bag as the fire debris.",
+     "fb": "Fuel vapors and soot could transfer to the can.",
+     "set": {
+      "contam": 1
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Label everything tomorrow.",
+     "fb": "Unlabeled evidence can be mixed up, and the chain of custody starts at collection.",
+     "set": {
+      "chain": true
+     }
+    }
+   ],
+   "next": "custody"
+  },
+  "custody": {
+   "area": "Chain of custody",
+   "img": "lab",
+   "title": "Hand off the evidence",
+   "text": "The evidence must go to the lab. How do you hand it off?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Log it into the evidence room and have each person sign, date and time the chain of custody form at every handoff.",
+     "fb": "Correct. A complete record shows nobody could have tampered with the evidence."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Leave the cans in your car overnight.",
+     "fb": "Unsecured evidence breaks the chain of custody.",
+     "set": {
+      "chain": true
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Hand the box to the office owner to drop off at the lab.",
+     "fb": "Every handoff must be recorded, and the owner should not handle evidence.",
+     "set": {
+      "chain": true
+     }
+    }
+   ],
+   "next": "lab"
+  },
+  "lab": {
+   "type": "lab",
+   "area": "Lab results",
+   "img": "lab",
+   "title": "Lab results and your conclusion",
+   "text": "The lab report is back. Review it and the three suspects, then decide.",
+   "sgt": "The office owner: \"It has to be {sgt.n}.\" Decide what the evidence supports."
+  }
+ },
+ "endings": {
+  "exemplary": {
+   "t": "CASE CLOSED: Exemplary work",
+   "d": "Safe entry, clean scene work, and four or more lines of evidence point to {c.n}. The prosecutor accepts the vandalism and arson case."
+  },
+  "solved": {
+   "t": "CASE CLOSED",
+   "d": "The evidence supports your conclusion, and the prosecutor accepts the case. More well-collected evidence would have made it stronger."
+  },
+  "chain": {
+   "t": "CASE THROWN OUT: Broken chain of custody",
+   "d": "You named the right person, but there was a gap in the chain of custody, so the evidence was not allowed.",
+   "tip": "Tip: every handoff needs a signed, dated chain of custody entry."
+  },
+  "contam": {
+   "t": "CASE THROWN OUT: Contaminated evidence",
+   "d": "You named the right person, but unsafe entry, cleaning or mixed packages made the evidence unreliable.",
+   "tip": "Tip: wait for the all-clear, wear full gear and package every item separately."
+  },
+  "wrong": {
+   "t": "WRONG SUSPECT",
+   "d": "The lab results point to someone else. Angry comments and arguments are not evidence.",
+   "tip": "Tip: compare each lab line to every suspect."
+  },
+  "weak": {
+   "t": "NOT ENOUGH EVIDENCE",
+   "d": "You named the right person, but too little usable evidence was collected. Charges cannot be filed yet."
+  },
+  "careful": {
+   "t": "CASE STAYS OPEN: Wise caution",
+   "d": "With so little reliable evidence, holding off was a sound call. The investigation continues."
+  },
+  "slow": {
+   "t": "CASE DELAYED: Too cautious",
+   "d": "Your evidence was strong and clean. Waiting let more vandalism happen on the same street."
+  }
+ }
+}

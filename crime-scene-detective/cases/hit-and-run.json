@@ -1,0 +1,578 @@
+{
+ "id": "hit-and-run",
+ "picker": "Parking lot hit-and-run (vehicles)",
+ "short": "a parking lot hit-and-run",
+ "title": "The Parking Lot Hit-and-Run",
+ "caseNo": "Fictional case 26-1107",
+ "art": "street",
+ "intro": "You are the crime scene investigator called to the Maple Ridge Mall parking lot. A driver backed hard into a parked car and drove off without stopping. Nobody was hurt. Pieces of a broken headlight and a paint smear are on the parked car, and sprinklers turn on in about 30 minutes. You will make about 14 choices. The lab results at the end decide whether the case holds up.",
+ "suspects": [
+  {
+   "n": "Gail Mercer",
+   "d": "Owns a red pickup truck with a fresh dent. She says she hit a pole at work.",
+   "t": {
+    "paint": "red over a gray primer",
+    "lamp": "a clear plastic headlight lens",
+    "tread": "an all-terrain tread with large blocks",
+    "plate": "starts with 7K",
+    "pat": "whorl",
+    "patdesc": "ridges form circles or spirals around a center, with two deltas, one on each side"
+   }
+  },
+  {
+   "n": "Tobin Hale",
+   "d": "Drives a blue sedan and was seen in the lot that evening. He says he parked on the other side.",
+   "t": {
+    "paint": "blue over a white primer",
+    "lamp": "a glass headlight with a ribbed pattern",
+    "tread": "a highway tread with straight grooves",
+    "plate": "starts with 3B",
+    "pat": "loop",
+    "patdesc": "ridges enter from one side, curve around, and leave on the same side, with one delta off to one side"
+   }
+  },
+  {
+   "n": "Reese Calder",
+   "d": "Drives a silver hatchback and had an argument with the parked car's owner last week.",
+   "t": {
+    "paint": "silver over a black primer",
+    "lamp": "a yellowed plastic lens with a crack line",
+    "tread": "a winter tread with zigzag sipes",
+    "plate": "starts with 9M",
+    "pat": "arch",
+    "patdesc": "ridges enter from one side, rise in the middle like a small hill, and leave on the other side, with no delta"
+   }
+  }
+ ],
+ "evidence": {
+  "paint": {
+   "name": "Paint transfer",
+   "line": "The smear has {c.paint} layers, consistent with the vehicle of {c.n}. It does not match the paint from the vehicles of {o1.n} or {o2.n}. Paint is class evidence unless a broken edge fits like a puzzle piece."
+  },
+  "glass": {
+   "name": "Headlight fragments",
+   "line": "The fragments are from {c.lamp}. One piece fits the broken lamp on the vehicle of {c.n} like a puzzle piece, which is a physical match.",
+   "limited": "Some small pieces were lost, so the fit is partial."
+  },
+  "tire": {
+   "name": "Tire impression",
+   "line": "The impression shows {c.tread}, consistent with the tires on the vehicle of {c.n} and not the others.",
+   "limited": "Water and traffic blurred part of the tread, so only the general design could be compared."
+  },
+  "video": {
+   "name": "Security video",
+   "line": "The video copy shows a vehicle whose plate {c.plate}, matching the plate of {c.n}. The time stamp matches the collision.",
+   "limited": "The phone recording of the monitor is blurry, so only the vehicle color can be seen."
+  },
+  "print": {
+   "name": "Fingerprint",
+   "line": "A latent print on the broken trim piece is a {c.pat} with enough matching ridge detail for {c.n}. The other suspects are excluded."
+  }
+ },
+ "start": "arrive",
+ "nodes": {
+  "arrive": {
+   "area": "Arrival",
+   "img": "street",
+   "title": "Secure the scene",
+   "text": "Shoppers are walking past the damaged car, and cars keep driving through the lane where the collision happened. Officer Tran is waiting for you. What is your first move?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Close the lane with cones and tape, include the path the vehicle used to leave, start a scene log, and keep people back.",
+     "fb": "Correct. Secure the whole area where evidence could be, including the exit path, and log everyone who enters."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Tape off only the damaged car.",
+     "fb": "Too small. Tire marks and fragments along the exit path can be driven over and lost.",
+     "set": {
+      "flag": "laneOpen"
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Let traffic keep moving so the mall is not inconvenienced.",
+     "fb": "Traffic will crush fragments and smear tire marks. Securing the scene comes first.",
+     "set": {
+      "flag": "laneOpen",
+      "contam": 1
+     }
+    }
+   ],
+   "next": "transient"
+  },
+  "transient": {
+   "area": "Arrival",
+   "img": "street",
+   "title": "The sprinklers are coming",
+   "text": "The parking lot sprinklers will turn on in about 30 minutes. A faint tire mark and loose headlight pieces are on the pavement. What do you do first?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph and protect the tire mark and loose fragments right away, and ask security to delay the sprinklers.",
+     "fb": "Correct. Transient evidence is easily lost, so record and protect it first."
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Finish interviewing the car owner first, then come back to the pavement.",
+     "fb": "Interviews matter, but transient evidence comes first. Some of the tire mark may wash away.",
+     "set": {
+      "flag": "wet"
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Ignore the sprinklers. Water does not affect evidence.",
+     "fb": "Water can wash away trace evidence and blur impressions.",
+     "set": {
+      "flag": "wet"
+     }
+    }
+   ],
+   "next": "photos"
+  },
+  "photos": {
+   "area": "Documentation",
+   "img": "street",
+   "title": "Photograph the scene",
+   "text": "The scene is protected. How do you photograph it?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Overall shots of the lot, then mid-range shots of the car and lane, then close-ups of each item with and without a scale.",
+     "fb": "Correct. Wide, then mid-range, then close-up, with and without a scale, shows where everything was and how big it is."
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Close-ups of the damage only.",
+     "fb": "Close-ups alone do not show where items were in the scene."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Skip photos. The car owner already took some on a phone.",
+     "fb": "Investigators must make their own documented photos. Outside photos may help but do not replace them."
+    }
+   ],
+   "next": "search"
+  },
+  "search": {
+   "area": "Search",
+   "img": "street",
+   "title": "Choose a search pattern",
+   "text": "Fragments could be spread across the open lane. You have four officers. Which search pattern fits best?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "A line (strip) search, with officers side by side walking across the lane.",
+     "fb": "Correct. A line search works well for large, open outdoor areas with several searchers."
+    },
+    {
+     "g": "ok",
+     "pts": 50,
+     "t": "A spiral search from the damaged car.",
+     "fb": "A spiral can work for one person, but a line search covers an open lot faster with a team."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "No pattern. Everyone looks wherever they want.",
+     "fb": "Random searching misses evidence and repeats areas. Use a pattern."
+    }
+   ],
+   "next": "glass"
+  },
+  "glass": {
+   "area": "Collection",
+   "img": "street",
+   "title": "Headlight fragments",
+   "text": "Your team found about 12 pieces of headlight lens on the pavement. How do you collect them?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph each piece in place, pick them up with gloved hands or tweezers, and package them in a rigid container so edges do not break.",
+     "fb": "Correct. Keeping the broken edges intact may allow a physical (puzzle piece) match to the suspect vehicle.",
+     "set": {
+      "ev": {
+       "glass": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Sweep all the pieces into one paper bag.",
+     "fb": "Paper is fine for many items, but sweeping chips the edges and mixes in debris. The fit may be partial.",
+     "set": {
+      "ev": {
+       "glass": "limited"
+      }
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Leave the small pieces. Only the big ones matter.",
+     "fb": "Small pieces can complete a physical match. Collect all of them."
+    }
+   ],
+   "next": "paint"
+  },
+  "paint": {
+   "area": "Collection",
+   "img": "street",
+   "title": "The paint smear",
+   "text": "There is a smear of foreign paint on the parked car's bumper. How do you collect it?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph it, then scrape a sample that includes all the paint layers into a folded paper bindle, and take a known sample of the parked car's paint too.",
+     "fb": "Correct. Layer order helps compare paint, and a known sample from the parked car lets the lab tell the two paints apart.",
+     "set": {
+      "ev": {
+       "paint": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Scrape only the top color layer.",
+     "fb": "The color alone is weak. The layers under it make the comparison stronger."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Wipe the paint off with a bare hand to see the color better.",
+     "fb": "Bare hands contaminate evidence and smear the sample.",
+     "set": {
+      "contam": 1
+     }
+    }
+   ],
+   "next": "tire"
+  },
+  "tire": {
+   "area": "Collection",
+   "img": "yard",
+   "title": "The tire impression",
+   "text": "A tire mark crosses a patch of soft landscaping dirt at the lot exit. How do you collect it?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Photograph it straight down with a scale, then make a cast with dental stone.",
+     "fb": "Correct. Photos with a scale record the tread, and a cast captures its depth and detail.",
+     "set": {
+      "ev": {
+       "tire": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Photograph it from an angle without a scale.",
+     "fb": "Angled photos with no scale distort size, so only the general tread design can be compared.",
+     "set": {
+      "ev": {
+       "tire": "limited"
+      }
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Drive your own vehicle next to it to compare.",
+     "fb": "That adds new tire marks and can destroy the original.",
+     "set": {
+      "contam": 1
+     }
+    }
+   ],
+   "next": "trim"
+  },
+  "trim": {
+   "area": "Collection",
+   "img": "street",
+   "title": "A broken trim piece",
+   "text": "A piece of shiny plastic trim from the other vehicle is lying under the parked car. It is smooth and nonporous. How do you process it for prints?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Package it carefully and use superglue fuming or powder, then photograph any print before lifting it.",
+     "fb": "Correct. Nonporous surfaces like plastic can be developed with superglue fuming or powder.",
+     "set": {
+      "flag": "trimOk"
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Pick it up by the flat face with your gloved fingers to look closely.",
+     "fb": "Gloves help, but touching the flat face can smudge prints. Handle items by the edges.",
+     "set": {
+      "flag": "trimOk"
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Spray it with ninhydrin.",
+     "fb": "Ninhydrin is for porous surfaces like paper. Plastic needs powder or superglue fuming."
+    }
+   ],
+   "next": {
+    "if": "trimOk",
+    "then": "printid",
+    "else": "video"
+   }
+  },
+  "printid": {
+   "area": "Fingerprints",
+   "img": "lab",
+   "title": "Classify the latent print",
+   "fixed": true,
+   "text": "The superglue fuming developed one clear latent print. Its ridges look like this: {c.patdesc}. Which pattern is it?",
+   "opts": [
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "loop"
+     },
+     "t": "Loop",
+     "fbYes": "Correct. Ridges enter and leave on the same side with one delta.",
+     "fbNo": "Not a loop. A loop has ridges that enter and leave on the same side, with one delta.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    },
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "whorl"
+     },
+     "t": "Whorl",
+     "fbYes": "Correct. Circular ridges with two deltas make a whorl.",
+     "fbNo": "Not a whorl. A whorl has circular ridges and two deltas.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    },
+    {
+     "when": {
+      "trait": "pat",
+      "eq": "arch"
+     },
+     "t": "Arch",
+     "fbYes": "Correct. Ridges rise like a hill with no delta.",
+     "fbNo": "Not an arch. An arch has ridges that rise in the middle with no delta.",
+     "g": "best",
+     "pts": 100,
+     "set": {
+      "ev": {
+       "print": true
+      }
+     }
+    }
+   ],
+   "next": "video"
+  },
+  "video": {
+   "area": "Records",
+   "img": "lab",
+   "title": "The security video",
+   "text": "Mall security has a camera that covers the lane. How do you get the video?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Request an official copy of the original file, write down who gave it to you, when, and the camera time setting.",
+     "fb": "Correct. Video is documentary evidence. An original copy with a record of where it came from can be used in court.",
+     "set": {
+      "ev": {
+       "video": true
+      }
+     }
+    },
+    {
+     "g": "ok",
+     "pts": 40,
+     "t": "Record the security monitor with your phone.",
+     "fb": "This is better than nothing, but the copy is low quality and harder to verify.",
+     "set": {
+      "ev": {
+       "video": "limited"
+      }
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Ask the guard to describe the video and skip getting a copy.",
+     "fb": "A description is testimonial, not the documentary record. Get a copy."
+    }
+   ],
+   "next": "witness"
+  },
+  "witness": {
+   "area": "Interviews",
+   "img": "street",
+   "title": "Two witnesses",
+   "text": "Two shoppers saw the collision and are talking to each other about what color the vehicle was. What do you do?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Separate them and take each statement on its own.",
+     "fb": "Correct. Separated witnesses cannot influence each other, so their accounts stay independent."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Interview them together to save time.",
+     "fb": "Witnesses who hear each other may blend their memories."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Skip the witnesses. Physical evidence is all that matters.",
+     "fb": "Testimonial evidence can point the investigation in the right direction, even though memory is not always reliable."
+    }
+   ],
+   "next": "pack"
+  },
+  "pack": {
+   "area": "Packaging",
+   "img": "lab",
+   "title": "Package and label",
+   "text": "Time to package the evidence. What do you do?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Package each item separately, seal with tamper-evident tape, and label it with your name, date, time, location, description and case number.",
+     "fb": "Correct. Separate, sealed and fully labeled packages prevent cross-contamination and keep the record clear."
+    },
+    {
+     "g": "ok",
+     "pts": 30,
+     "t": "Put the paint and glass in one bag to save supplies.",
+     "fb": "Mixing items can transfer paint flecks to the glass and the reverse.",
+     "set": {
+      "contam": 1
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Leave the labels for later back at the office.",
+     "fb": "Unlabeled items can be mixed up, and the chain of custody starts at collection.",
+     "set": {
+      "chain": true
+     }
+    }
+   ],
+   "next": "custody"
+  },
+  "custody": {
+   "area": "Chain of custody",
+   "img": "lab",
+   "title": "Hand off the evidence",
+   "text": "The evidence must go to the lab. How do you hand it off?",
+   "opts": [
+    {
+     "g": "best",
+     "pts": 100,
+     "t": "Take it straight to the evidence room, and have each person sign, date and time the chain of custody form at every handoff.",
+     "fb": "Correct. A complete chain of custody shows nobody could have tampered with the evidence."
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Leave the bags on the front seat of an unlocked patrol car overnight.",
+     "fb": "Unsecured evidence breaks the chain of custody.",
+     "set": {
+      "chain": true
+     }
+    },
+    {
+     "g": "bad",
+     "pts": 0,
+     "t": "Give the bags to a coworker with no paperwork.",
+     "fb": "Every handoff must be recorded.",
+     "set": {
+      "chain": true
+     }
+    }
+   ],
+   "next": "lab"
+  },
+  "lab": {
+   "type": "lab",
+   "area": "Lab results",
+   "img": "lab",
+   "title": "Lab results and your conclusion",
+   "text": "The lab report is back. Review it and the three vehicle owners, then decide.",
+   "sgt": "Officer Tran: \"I bet it was {sgt.n}.\" Decide what the evidence supports."
+  }
+ },
+ "endings": {
+  "exemplary": {
+   "t": "CASE CLOSED: Exemplary work",
+   "d": "Your scene was protected before the sprinklers hit, the evidence was packaged well, and four or more lines of evidence point to the same vehicle. {c.n} agrees to pay for the damage and faces a hit-and-run charge."
+  },
+  "solved": {
+   "t": "CASE CLOSED",
+   "d": "The evidence supports your conclusion, and the prosecutor accepts the case. A bit more well-collected evidence would have made it stronger."
+  },
+  "chain": {
+   "t": "CASE THROWN OUT: Broken chain of custody",
+   "d": "You named the right driver, but the defense showed a gap in the chain of custody. The judge would not allow the evidence.",
+   "tip": "Tip: every handoff needs a signed, dated chain of custody entry."
+  },
+  "contam": {
+   "t": "CASE THROWN OUT: Contaminated evidence",
+   "d": "You named the right driver, but traffic, bare hands or mixed packages made the evidence unreliable.",
+   "tip": "Tip: secure the lane first and package every item separately."
+  },
+  "wrong": {
+   "t": "WRONG DRIVER",
+   "d": "The lab results point to someone else. An argument last week is a motive, not evidence.",
+   "tip": "Tip: compare each lab line to each vehicle before you decide."
+  },
+  "weak": {
+   "t": "NOT ENOUGH EVIDENCE",
+   "d": "You named the right driver, but too little usable evidence was collected. The prosecutor will not file charges yet."
+  },
+  "careful": {
+   "t": "CASE STAYS OPEN: Wise caution",
+   "d": "With so little reliable evidence, holding off was a sound call. You keep looking for the vehicle."
+  },
+  "slow": {
+   "t": "CASE DELAYED: Too cautious",
+   "d": "Your evidence was strong and clean enough to name the driver. Waiting let the damaged vehicle get repaired, which made the case harder."
+  }
+ }
+}
