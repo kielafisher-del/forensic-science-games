@@ -18,10 +18,10 @@ var band={},drafted=false;
 function M(s){return band[s]?R.p[band[s]]:null}
 /* ---------- songs: public-domain compositions, arranged as 8-bit chiptune (see songs.js) ---------- */
 var LIB=window.RIFF_LIB;if(!LIB)return;
-var SONGS=LIB.songs,CATS=LIB.cats,CATN={Baroque:"Baroque",Classical:"Classical",Romantic:"Romantic",Ragtime:"Ragtime",Marches:"Marches",Folk:"Folk",Holiday:"Holiday",Originals:"Originals"},curCat=0;
-try{var sc=localStorage.getItem("fsg-riff-cat");if(sc&&CATS.indexOf(sc)>-1)curCat=CATS.indexOf(sc)}catch(e){}
+var SONGS=LIB.songs,CATS=LIB.cats,curCat="",curLv=0;
+try{var sc=localStorage.getItem("fsg-riff-cat");if(sc&&CATS.indexOf(sc)>-1)curCat=sc;var sl=localStorage.getItem("fsg-riff-lv");if(sl!==null&&+sl>=-1&&+sl<=2)curLv=+sl}catch(e){}
 SONGS.forEach(function(S){S.name=S.t.toUpperCase();S.build=null});
-function inCat(c){return SONGS.filter(function(s){return s.cat===CATS[c]})}
+function inCat(){return SONGS.filter(function(s){return(!curCat||s.cat===curCat)&&(curLv<0||levelOf(s)===curLv)})}
 /* ---------- audio: square lead, triangle bass, 25% pulse stabs, noise drums, all synthesized (no samples) ---------- */
 var AC=null,master=null,noiseBuf=null,muted=false;
 function mkNoise(c){var b=c.createBuffer(1,Math.floor(c.sampleRate*0.6),c.sampleRate),d=b.getChannelData(0),s=7;for(var i=0;i<d.length;i++){s=(s*1664525+1013904223)>>>0;d[i]=s/2147483648-1}return b}
@@ -50,7 +50,7 @@ function start(i){audio();if(AC&&AC.state==="suspended")AC.resume();var S=SONGS[
  G.win=LANES.map(function(l){return c.win*(0.75+0.05*abil(l[0],"tim"))});
  G.step=Math.round(12-stk*0.6);G.starDur=4+0.6*abil("LV","star");G.shields=M("WC")?Math.floor(abil("WC","sty")/3):0;
  if(window.FSGScores&&FSGScores.enabled)FSGScores.start(gidOf(S));G.score=0;G.combo=0;G.maxCombo=0;G.mult=1;G.perfect=0;G.good=0;G.miss=0;G.meter=0;G.starOn=0;G.fx=[];G.lastJ="";G.lastJt=-9;G.shieldUsed=0;
- G.t0=performance.now()/1000;G.at0=AC?AC.currentTime:0;G.phase="play";ov.hidden=true;ov.innerHTML="";nowLine(S);}
+ G.t0=performance.now()/1000+(c.lead_in||0);G.at0=AC?AC.currentTime:0;G.phase="play";ov.hidden=true;ov.innerHTML="";nowLine(S);}
 function now(){return performance.now()/1000-G.t0}
 function judge(l,t){var best=null,bd=9;for(var i=0;i<G.notes.length;i++){var n=G.notes[i];if(n.h||n.l!==l)continue;var d=Math.abs(n.t-t);if(n.t-t>G.win[l])break;if(d<=G.win[l]&&d<bd){bd=d;best=n}}
  if(!best){G.fx.push({l:l,t:t,k:"x"});return}
@@ -102,16 +102,19 @@ function saveScreen(){var S=G.song,g=gidOf(S),sc=G.score,SS=window.FSGScores,onl
   if(online){var gv=document.getElementById("rr-gr").value,lvv=document.getElementById("rr-lv").value;localStorage.setItem("fsg-arc-grade",gv);localStorage.setItem("fsg-arc-level",lvv);msg.textContent="Saving to the Top 25 list...";
    SS.submit(g,sc,s,gv,lvv).then(function(r){if(r&&r.ok){msg.textContent="Saved to the Top 25 list. Rank #"+r.rank+(r.rank>25?" (outside the top 25).":".");try{window.dispatchEvent(new Event("fsg-saved"))}catch(e){}}else msg.textContent=(r&&r.status===429)?"Saved on this device. Too many tries, wait a minute.":"Saved on this device only. The Top 25 list is offline."})}});
  inp.focus()}
-function menu(){G.phase="title";nowLine(null);var list=inCat(curCat);
- ov.innerHTML='<div class="rr-menu rr-pick"><p class="rr-kick">FORENSIC SCIENCE GAMES</p><h3>RETRO RIFF</h3><div class="rr-tabs" role="tablist" aria-label="Song categories" data-em="off">'+CATS.map(function(c,i){return'<button type="button" role="tab" aria-selected="'+(i===curCat)+'" data-cat="'+i+'" class="'+(i===curCat?"on":"")+'">'+CATN[c]+'</button>'}).join("")+'</div><div class="rr-list" data-em="off">'+list.map(function(s,i){var bs=bestOf(s.id),lv=levelOf(s);
-  return'<button type="button" data-go="'+SONGS.indexOf(s)+'" class="d'+lv+'"><b>'+(i+1)+'</b> '+s.t+'<small>'+s.c+' &middot; '+s.y+' &middot; '+LIB.levels[lv].n+(bs?' &middot; BEST '+bs.toLocaleString():'')+'</small></button>'}).join("")+'</div><p class="rr-hint">Tap a song, or press its number. Left and right arrows change category.</p></div>';ov.hidden=false;
- var on=ov.querySelector(".rr-tabs .on");if(on&&on.scrollIntoView)try{on.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
-function setCat(c){curCat=(c+CATS.length)%CATS.length;try{localStorage.setItem("fsg-riff-cat",CATS[curCat])}catch(e){}menu()}
-ov.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.cat!=null)setCat(+b.dataset.cat);else if(b.dataset.save)saveScreen();else if(b.dataset.go!=null)start(+b.dataset.go);else if(b.dataset.menu)menu()});
+function menu(focusId){G.phase="title";nowLine(null);var list=inCat();
+ var gopt='<option value="">All genres ('+SONGS.length+')</option>'+CATS.map(function(c){var n=SONGS.filter(function(s){return s.cat===c}).length;return'<option value="'+esc(c)+'"'+(c===curCat?" selected":"")+">"+esc(c)+" ("+n+")</option>"}).join("");
+ var lopt=[["-1","Any level"],["0","Easy"],["1","Medium"],["2","Hard"]].map(function(x){return'<option value="'+x[0]+'"'+(+x[0]===curLv?" selected":"")+">"+x[1]+"</option>"}).join("");
+ ov.innerHTML='<div class="rr-menu rr-pick"><p class="rr-kick">FORENSIC SCIENCE GAMES</p><h3>RETRO RIFF</h3><div class="rr-filters" data-em="off"><label>Genre<select id="rr-genre" aria-label="Genre">'+gopt+'</select></label><label>Level<select id="rr-level" aria-label="Level">'+lopt+'</select></label></div><div class="rr-list" data-em="off">'+(list.length?list.map(function(s,i){var bs=bestOf(s.id),lv=levelOf(s);
+  return'<button type="button" data-go="'+SONGS.indexOf(s)+'" class="d'+lv+'"><b>'+(i+1)+'</b> '+esc(s.t)+'<small>'+esc(s.cat)+' &middot; '+LIB.levels[lv].n+(bs?' &middot; BEST '+bs.toLocaleString():'')+'</small></button>'}).join(""):'<p class="rr-hint">No songs match. Try another level.</p>')+'</div><p class="rr-hint">Tap a song, or press its number. Left and right arrows change genre.</p></div>';ov.hidden=false;
+ if(focusId){var f=document.getElementById(focusId);if(f)try{f.focus({preventScroll:true})}catch(e){}}}
+function setCat(dir){var all=[""].concat(CATS),i=all.indexOf(curCat);curCat=all[(i+dir+all.length)%all.length];try{localStorage.setItem("fsg-riff-cat",curCat)}catch(e){}menu()}
+ov.addEventListener("change",function(e){var t=e.target;if(t.id==="rr-genre"){curCat=t.value;try{localStorage.setItem("fsg-riff-cat",curCat)}catch(e2){}menu("rr-genre")}else if(t.id==="rr-level"){curLv=+t.value;try{localStorage.setItem("fsg-riff-lv",curLv)}catch(e2){}menu("rr-level")}});
+ov.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.save)saveScreen();else if(b.dataset.go!=null)start(+b.dataset.go);else if(b.dataset.menu)menu()});
 /* ---------- input ---------- */
 document.addEventListener("keydown",function(e){if(e.target&&/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;var k=e.key.toLowerCase();
  if(G.phase==="play"){if(k in KEYS&&!e.repeat){press(KEYS[k]);e.preventDefault()}else if(k===" "){star();e.preventDefault()}else if(k==="escape"){/* Escape pauses (see polish.js); leave to song select with the menu button */}}
- else if(G.phase==="title"&&/^[1-9]$/.test(k)){var L=inCat(curCat),s=L[+k-1];if(s)start(SONGS.indexOf(s))}else if(G.phase==="title"&&(k==="arrowright"||k==="arrowleft")){setCat(curCat+(k==="arrowright"?1:-1));e.preventDefault()}else if(G.phase==="results"&&(k==="enter"||k===" ")){start(SONGS.indexOf(G.song));e.preventDefault()}});
+ else if(G.phase==="title"&&/^[1-9]$/.test(k)){var L=inCat(),s=L[+k-1];if(s)start(SONGS.indexOf(s))}else if(G.phase==="title"&&(k==="arrowright"||k==="arrowleft")){setCat(k==="arrowright"?1:-1);e.preventDefault()}else if(G.phase==="results"&&(k==="enter"||k===" ")){start(SONGS.indexOf(G.song));e.preventDefault()}});
 document.querySelectorAll("[data-lane]").forEach(function(b){var l=+b.dataset.lane;var fire=function(e){e.preventDefault();press(l);b.classList.add("on");setTimeout(function(){b.classList.remove("on")},110)};
  b.addEventListener("touchstart",fire,{passive:false});b.addEventListener("mousedown",fire)});
 var sb=document.querySelector("[data-star]");if(sb){var sf=function(e){e.preventDefault();star()};sb.addEventListener("touchstart",sf,{passive:false});sb.addEventListener("mousedown",sf)}

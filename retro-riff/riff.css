@@ -80,3 +80,9 @@ canvas[data-polish]{image-rendering:auto;touch-action:none;-webkit-tap-highlight
 .rr-board .rr-hs{color:#111}.rr-board .rr-hs td{border-bottom-color:#C9CED6}.rr-board .rr-hs caption{color:#1F4E79}
 .rr-diffpick{display:flex;gap:6px;margin:0 0 8px}.rr-diffpick button{font:700 14px system-ui,sans-serif;padding:8px 14px;border:2px solid #111;background:#fff;color:#111;border-radius:999px;cursor:pointer;min-height:40px}.rr-diffpick button[aria-pressed=true]{background:#F27A1A}
 .rr-srctbl{width:100%;border-collapse:collapse}.rr-srctbl td,.rr-srctbl th{padding:4px 6px;border-top:1px solid #dde;text-align:left;vertical-align:top}
+
+/* genre and level filters in the song picker */
+.rr-filters{display:grid;grid-template-columns:3fr 2fr;gap:6px;margin:0 0 6px;text-align:left}
+.rr-filters label{display:flex;flex-direction:column;font:700 10px "Courier New",monospace;color:#9fd8ff;gap:2px;text-transform:uppercase;letter-spacing:.06em}
+.rr-filters select{font:700 14px "Courier New",monospace;min-height:40px;padding:4px 6px;background:#0b0f1a;color:#fff;border:2px solid #fff;border-radius:0;width:100%}
+.rr-filters select:focus{outline:3px solid #F27A1A;outline-offset:1px}
