@@ -93,8 +93,8 @@ function saveScreen(){var S=G.song,g=gidOf(S),sc=G.score,SS=window.FSGScores,onl
  function opts(L,v){return L.map(function(x){return'<option value="'+x[0]+'"'+(x[0]===v?" selected":"")+">"+x[1]+"</option>"}).join("")}
  ov.innerHTML='<div class="rr-menu rr-save"><p class="rr-kick">SAVE YOUR SCORE</p><h3>'+sc.toLocaleString()+'</h3><label>Initials (3 letters)<input id="rr-ini" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+(/^[A-Z]{3}$/.test(ini)?ini:"")+'"></label>'+
   (online?'<label>Grade<select id="rr-gr">'+opts(GR,gr)+'</select></label><label>Course<select id="rr-lv">'+opts(LV,lv)+'</select></label>':'')+
-  '<div class="rr-opts rr-opts3"><button type="button" id="rr-do">SAVE</button><button type="button" data-go="'+SONGS.indexOf(S)+'">RETRY</button><button type="button" data-menu="1">SONG SELECT</button></div><p class="rr-hint" id="rr-msg" aria-live="polite">'+(online?"Only 3 initials, grade, course and score are saved. No names.":"Saved only on this device. No names.")+'</p><div id="rr-lb"></div></div>';
- var inp=document.getElementById("rr-ini"),msg=document.getElementById("rr-msg"),btn=document.getElementById("rr-do"),lb=document.getElementById("rr-lb");
+  '<div class="rr-opts rr-opts3"><button type="button" id="rr-do">SAVE</button><button type="button" data-go="'+SONGS.indexOf(S)+'">RETRY</button><button type="button" data-menu="1">SONG SELECT</button></div><p class="rr-hint" id="rr-msg" aria-live="polite">'+(online?"Only 3 initials, grade, course and score are saved. No names.":"Saved only on this device. No names.")+'</p><div id="rr-savelb"></div></div>';
+ var inp=document.getElementById("rr-ini"),msg=document.getElementById("rr-msg"),btn=document.getElementById("rr-do"),lb=document.getElementById("rr-savelb");
  inp.addEventListener("input",function(){inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,"")});
  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();btn.click()}});
  btn.addEventListener("click",function(){var s=inp.value.toUpperCase();if(badIni(s)){msg.textContent="Please type 3 different letters for your initials.";return}
