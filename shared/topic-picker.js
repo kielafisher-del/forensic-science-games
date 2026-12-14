@@ -136,7 +136,7 @@
         def.update = function (g, dt) {
           if (open) return;
           if (g.t >= nextAt && g.lives > 0) {
-            var S = g.S, safe = !S || (S.ph !== 'rev' && S.t === 0); /* quiz games: only at the start of a new round */
+            var S = g.S, safe = !S || S.ph == null || (S.ph !== 'rev' && S.t === 0); /* quiz games: only at the start of a new round */
             if (safe) {
               open = true;
               var cv = d.getElementById('arc-canvas'), host = cv && (cv.closest('.arc-screen') || cv.parentNode);
