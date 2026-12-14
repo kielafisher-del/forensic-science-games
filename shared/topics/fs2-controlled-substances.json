@@ -1,0 +1,323 @@
+{
+ "id": "fs2-controlled-substances",
+ "course": "fs2",
+ "title": "Controlled Substances and Drug Identification",
+ "source": "FS2 Q1 Study Guide, Lessons 2, 3 and 4 (Types of Controlled Substances; Government Regulation; Identifying Drugs Found at a Crime Scene); FS2 Semester Exam Section A",
+ "facts": [
+  "Five drug categories: hallucinogens, narcotics, stimulants, depressants and anabolic steroids.",
+  "The DEA sorts controlled substances into five schedules.",
+  "Schedule I: no accepted medical use and high potential for abuse. Schedule V: lowest potential for abuse.",
+  "Drug analysis always starts with a presumptive test.",
+  "Cobalt thiocyanate turns from pink to blue with cocaine.",
+  "Methadone is used in treatment to help people stop using heroin."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Controlled substances",
+   "def": "Drugs that are regulated by the federal government.",
+   "explain": "Controlled substances: drugs that are regulated by the federal government.",
+   "id": "fs2-controlled-substances-01"
+  },
+  {
+   "type": "term",
+   "term": "Hallucinogens",
+   "def": "Drugs that affect perception, thoughts and moods.",
+   "explain": "Hallucinogens: drugs that affect perception, thoughts and moods.",
+   "id": "fs2-controlled-substances-02"
+  },
+  {
+   "type": "term",
+   "term": "Narcotics",
+   "def": "Drugs that relieve pain and cause sleep; typically opiates.",
+   "explain": "Narcotics: drugs that relieve pain and cause sleep; typically opiates.",
+   "id": "fs2-controlled-substances-03"
+  },
+  {
+   "type": "term",
+   "term": "Opiates",
+   "def": "Drugs based on opium, such as morphine, heroin and codeine.",
+   "explain": "Opiates: drugs based on opium, such as morphine, heroin and codeine.",
+   "id": "fs2-controlled-substances-04"
+  },
+  {
+   "type": "term",
+   "term": "Methadone",
+   "def": "A synthetic opiate used in treatment to help people stop using heroin.",
+   "explain": "Methadone: a synthetic opiate used in treatment to help people stop using heroin.",
+   "id": "fs2-controlled-substances-05"
+  },
+  {
+   "type": "term",
+   "term": "Stimulants",
+   "def": "Drugs that speed up the central nervous system, causing alertness and high energy.",
+   "explain": "Stimulants: drugs that speed up the central nervous system, causing alertness and high energy.",
+   "id": "fs2-controlled-substances-06"
+  },
+  {
+   "type": "term",
+   "term": "Depressants",
+   "def": "Drugs that slow down the central nervous system.",
+   "explain": "Depressants: drugs that slow down the central nervous system.",
+   "id": "fs2-controlled-substances-07"
+  },
+  {
+   "type": "term",
+   "term": "Anabolic steroids",
+   "def": "Substances that mimic the hormone testosterone to build muscle.",
+   "explain": "Anabolic steroids: substances that mimic the hormone testosterone to build muscle.",
+   "id": "fs2-controlled-substances-08"
+  },
+  {
+   "type": "term",
+   "term": "Controlled Substances Act",
+   "def": "The federal law that regulates controlled substances.",
+   "explain": "Controlled Substances Act: the federal law that regulates controlled substances.",
+   "id": "fs2-controlled-substances-09"
+  },
+  {
+   "type": "term",
+   "term": "Physical dependence",
+   "def": "The user becomes ill (withdrawal) if they stop taking a substance.",
+   "explain": "Physical dependence: the user becomes ill (withdrawal) if they stop taking a substance.",
+   "id": "fs2-controlled-substances-10"
+  },
+  {
+   "type": "term",
+   "term": "Psychological dependence",
+   "def": "The user feels they need the substance to cope with daily life.",
+   "explain": "Psychological dependence: the user feels they need the substance to cope with daily life.",
+   "id": "fs2-controlled-substances-11"
+  },
+  {
+   "type": "term",
+   "term": "Designer drugs",
+   "def": "Compounds with a slightly different chemical structure than known drugs; also called novel psychoactive substances.",
+   "explain": "Designer drugs: compounds with a slightly different chemical structure than known drugs; also called novel psychoactive substances.",
+   "id": "fs2-controlled-substances-12"
+  },
+  {
+   "type": "term",
+   "term": "Presumptive test",
+   "def": "A screening test that narrows the possibilities and guides further testing.",
+   "explain": "Presumptive test: a screening test that narrows the possibilities and guides further testing.",
+   "id": "fs2-controlled-substances-13"
+  },
+  {
+   "type": "term",
+   "term": "Microcrystalline test",
+   "def": "A test where reagents are added to a sample and the crystals are examined under a microscope.",
+   "explain": "Microcrystalline test: a test where reagents are added to a sample and the crystals are examined under a microscope.",
+   "id": "fs2-controlled-substances-14"
+  },
+  {
+   "type": "term",
+   "term": "Reagent",
+   "def": "A chemical used in a test to cause a reaction, such as a color change.",
+   "explain": "Reagent: a chemical used in a test to cause a reaction, such as a color change.",
+   "id": "fs2-controlled-substances-15"
+  },
+  {
+   "type": "mc",
+   "q": "Which agency places controlled substances into five schedules?",
+   "choices": [
+    "The DEA",
+    "The FBI",
+    "The FDA's food division",
+    "Local police"
+   ],
+   "answer": 0,
+   "explain": "The Drug Enforcement Administration (DEA) makes the schedules.",
+   "id": "fs2-controlled-substances-16"
+  },
+  {
+   "type": "mc",
+   "q": "Schedules are based on which three factors?",
+   "choices": [
+    "Medical use, abuse potential and dependence liability",
+    "Price, color and size",
+    "Where the drug is made",
+    "How old the drug is"
+   ],
+   "answer": 0,
+   "explain": "The DEA weighs accepted medical use, potential for abuse and dependence.",
+   "id": "fs2-controlled-substances-17"
+  },
+  {
+   "type": "mc",
+   "q": "Which schedule has the LOWEST potential for abuse?",
+   "choices": [
+    "Schedule V",
+    "Schedule I",
+    "Schedule II",
+    "Schedule III"
+   ],
+   "answer": 0,
+   "explain": "Schedule V is lowest, such as cough syrup with small amounts of codeine.",
+   "id": "fs2-controlled-substances-18"
+  },
+  {
+   "type": "mc",
+   "q": "Which schedule means no accepted medical use and high potential for abuse?",
+   "choices": [
+    "Schedule I",
+    "Schedule II",
+    "Schedule IV",
+    "Schedule V"
+   ],
+   "answer": 0,
+   "explain": "Schedule I drugs have no approved medical use.",
+   "id": "fs2-controlled-substances-19"
+  },
+  {
+   "type": "mc",
+   "q": "Alcohol and barbiturates belong to which category?",
+   "choices": [
+    "Depressants",
+    "Stimulants",
+    "Hallucinogens",
+    "Anabolic steroids"
+   ],
+   "answer": 0,
+   "explain": "Depressants slow the central nervous system.",
+   "id": "fs2-controlled-substances-20"
+  },
+  {
+   "type": "mc",
+   "q": "Cocaine and methamphetamine belong to which category?",
+   "choices": [
+    "Stimulants",
+    "Depressants",
+    "Narcotics",
+    "Hallucinogens"
+   ],
+   "answer": 0,
+   "explain": "Stimulants speed up the central nervous system.",
+   "id": "fs2-controlled-substances-21"
+  },
+  {
+   "type": "mc",
+   "q": "Morphine, heroin and codeine are...",
+   "choices": [
+    "Narcotics (opiates)",
+    "Stimulants",
+    "Hallucinogens",
+    "Anabolic steroids"
+   ],
+   "answer": 0,
+   "explain": "All three are opiates made from or based on opium.",
+   "id": "fs2-controlled-substances-22"
+  },
+  {
+   "type": "mc",
+   "q": "What is the source of opiates?",
+   "choices": [
+    "Opium from the poppy plant",
+    "The coca plant",
+    "A fungus",
+    "Tree bark"
+   ],
+   "answer": 0,
+   "explain": "Opium comes from the poppy. Morphine is extracted from opium; heroin is made from morphine.",
+   "id": "fs2-controlled-substances-23"
+  },
+  {
+   "type": "mc",
+   "q": "Drug analysis always begins with a...",
+   "choices": [
+    "Presumptive test",
+    "Confirmatory test",
+    "Court order",
+    "Autopsy"
+   ],
+   "answer": 0,
+   "explain": "Screen first with a presumptive test, then confirm.",
+   "id": "fs2-controlled-substances-24"
+  },
+  {
+   "type": "mc",
+   "q": "Which reagent turns from pink to blue when cocaine is present?",
+   "choices": [
+    "Cobalt thiocyanate",
+    "Marquis",
+    "Mandelin",
+    "Ninhydrin"
+   ],
+   "answer": 0,
+   "explain": "Cobalt thiocyanate is the cocaine color test on the study guide.",
+   "id": "fs2-controlled-substances-25"
+  },
+  {
+   "type": "mc",
+   "q": "The Marquis reagent turns violet with which drug group?",
+   "choices": [
+    "Opiates",
+    "Cocaine",
+    "Steroids",
+    "Alcohol"
+   ],
+   "answer": 0,
+   "explain": "Marquis turns violet with opiates and red-orange with amphetamines.",
+   "id": "fs2-controlled-substances-26"
+  },
+  {
+   "type": "tf",
+   "q": "Designer drugs are safe because they are not federally scheduled.",
+   "answer": false,
+   "explain": "Their safety is unknown, and they can be far more potent and dangerous.",
+   "id": "fs2-controlled-substances-27"
+  },
+  {
+   "type": "tf",
+   "q": "Under the Controlled Substances Act, a product that acts like a controlled substance can be prosecuted as that substance.",
+   "answer": true,
+   "explain": "This closes the loophole for designer drugs.",
+   "id": "fs2-controlled-substances-28"
+  },
+  {
+   "type": "tf",
+   "q": "Cocaine is a Schedule II drug.",
+   "answer": true,
+   "explain": "Cocaine has limited medical use and high abuse potential, so it is Schedule II.",
+   "id": "fs2-controlled-substances-29"
+  },
+  {
+   "type": "tf",
+   "q": "Withdrawal is a sign of psychological dependence only.",
+   "answer": false,
+   "explain": "Becoming ill when stopping is physical dependence.",
+   "id": "fs2-controlled-substances-30"
+  },
+  {
+   "type": "tf",
+   "q": "Drug classifications help decide criminal penalties.",
+   "answer": true,
+   "explain": "The schedule affects penalties for selling, making and possessing a drug.",
+   "id": "fs2-controlled-substances-31"
+  },
+  {
+   "type": "match",
+   "q": "Match each drug to its category.",
+   "pairs": [
+    [
+     "Alcohol",
+     "Depressant"
+    ],
+    [
+     "Cocaine",
+     "Stimulant"
+    ],
+    [
+     "Morphine",
+     "Narcotic"
+    ],
+    [
+     "LSD",
+     "Hallucinogen"
+    ]
+   ],
+   "explain": "The five categories are based on how drugs affect the body.",
+   "id": "fs2-controlled-substances-32"
+  }
+ ]
+}

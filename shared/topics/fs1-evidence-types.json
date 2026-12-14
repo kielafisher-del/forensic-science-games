@@ -1,0 +1,303 @@
+{
+ "id": "fs1-evidence-types",
+ "course": "fs1",
+ "title": "Types of Evidence",
+ "source": "FS1 Q1 Study Guide, Lesson 3 (Types of Evidence); FS1 Semester Exam Section B",
+ "facts": [
+  "Three main classes of evidence: testimonial, documentary and physical.",
+  "Physical evidence sub-types: transient, pattern, conditional, transfer and associative.",
+  "Collect or record transient evidence first.",
+  "Class evidence narrows to a group. Individual evidence narrows to one source.",
+  "Texts, videos and phone records are documentary evidence.",
+  "Eyewitness testimony is direct evidence, but it is not always reliable."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Testimonial evidence",
+   "def": "Spoken statements: eyewitness accounts, victim statements and expert testimony in court.",
+   "explain": "Testimonial evidence: spoken statements: eyewitness accounts, victim statements and expert testimony in court.",
+   "id": "fs1-evidence-types-01"
+  },
+  {
+   "type": "term",
+   "term": "Documentary evidence",
+   "def": "Documents, notes, records, audio, video, texts and social media posts.",
+   "explain": "Documentary evidence: documents, notes, records, audio, video, texts and social media posts.",
+   "id": "fs1-evidence-types-02"
+  },
+  {
+   "type": "term",
+   "term": "Physical evidence",
+   "def": "Any object or material involved in a crime, such as hair, blood, weapons or impressions.",
+   "explain": "Physical evidence: any object or material involved in a crime, such as hair, blood, weapons or impressions.",
+   "id": "fs1-evidence-types-03"
+  },
+  {
+   "type": "term",
+   "term": "Transient evidence",
+   "def": "Temporary evidence that is easily lost or changed, such as odor, temperature or a print about to be rained on.",
+   "explain": "Transient evidence: temporary evidence that is easily lost or changed, such as odor, temperature or a print about to be rained on.",
+   "id": "fs1-evidence-types-04"
+  },
+  {
+   "type": "term",
+   "term": "Pattern evidence",
+   "def": "Markings from contact, such as footprints, tire treads, bloodstain patterns and glass fractures.",
+   "explain": "Pattern evidence: markings from contact, such as footprints, tire treads, bloodstain patterns and glass fractures.",
+   "id": "fs1-evidence-types-05"
+  },
+  {
+   "type": "term",
+   "term": "Conditional evidence",
+   "def": "The condition of the scene, such as lights on or off or a locked or unlocked door.",
+   "explain": "Conditional evidence: the condition of the scene, such as lights on or off or a locked or unlocked door.",
+   "id": "fs1-evidence-types-06"
+  },
+  {
+   "type": "term",
+   "term": "Transfer evidence",
+   "def": "Material moved by contact, such as hair, fibers, paint chips or skin.",
+   "explain": "Transfer evidence: material moved by contact, such as hair, fibers, paint chips or skin.",
+   "id": "fs1-evidence-types-07"
+  },
+  {
+   "type": "term",
+   "term": "Associative evidence",
+   "def": "Evidence that links a victim or suspect to the scene or to each other.",
+   "explain": "Associative evidence: evidence that links a victim or suspect to the scene or to each other.",
+   "id": "fs1-evidence-types-08"
+  },
+  {
+   "type": "term",
+   "term": "Trace evidence",
+   "def": "Very small pieces of evidence, such as fibers, gunshot residue, paint chips, glass or soil.",
+   "explain": "Trace evidence: very small pieces of evidence, such as fibers, gunshot residue, paint chips, glass or soil.",
+   "id": "fs1-evidence-types-09"
+  },
+  {
+   "type": "term",
+   "term": "Class evidence",
+   "def": "Evidence that narrows to a group, such as a shoe brand and size or a blood type.",
+   "explain": "Class evidence: evidence that narrows to a group, such as a shoe brand and size or a blood type.",
+   "id": "fs1-evidence-types-10"
+  },
+  {
+   "type": "term",
+   "term": "Individual evidence",
+   "def": "Evidence that narrows to one source, such as a DNA profile or fingerprint match.",
+   "explain": "Individual evidence: evidence that narrows to one source, such as a DNA profile or fingerprint match.",
+   "id": "fs1-evidence-types-11"
+  },
+  {
+   "type": "term",
+   "term": "Direct evidence",
+   "def": "Evidence that proves a fact by observation.",
+   "explain": "Direct evidence: evidence that proves a fact by observation.",
+   "id": "fs1-evidence-types-12"
+  },
+  {
+   "type": "term",
+   "term": "Circumstantial evidence",
+   "def": "Evidence that implies a fact without directly proving it.",
+   "explain": "Circumstantial evidence: evidence that implies a fact without directly proving it.",
+   "id": "fs1-evidence-types-13"
+  },
+  {
+   "type": "term",
+   "term": "Impression evidence",
+   "def": "Objects pressed or stamped together that leave prints, such as shoe prints, tire tracks and tool marks.",
+   "explain": "Impression evidence: objects pressed or stamped together that leave prints, such as shoe prints, tire tracks and tool marks.",
+   "id": "fs1-evidence-types-14"
+  },
+  {
+   "type": "mc",
+   "q": "A text message history is which type of evidence?",
+   "choices": [
+    "Documentary",
+    "Testimonial",
+    "Transient",
+    "Trace"
+   ],
+   "answer": 0,
+   "explain": "Texts, videos and phone records are documentary evidence.",
+   "id": "fs1-evidence-types-15"
+  },
+  {
+   "type": "mc",
+   "q": "A witness describes what she saw while under oath. This is...",
+   "choices": [
+    "Testimonial evidence",
+    "Documentary evidence",
+    "Pattern evidence",
+    "Class evidence"
+   ],
+   "answer": 0,
+   "explain": "Words spoken under oath are testimonial.",
+   "id": "fs1-evidence-types-16"
+  },
+  {
+   "type": "mc",
+   "q": "The smell of smoke in a room is which type of physical evidence?",
+   "choices": [
+    "Transient",
+    "Pattern",
+    "Associative",
+    "Individual"
+   ],
+   "answer": 0,
+   "explain": "Odors fade quickly, so they are transient and must be recorded first.",
+   "id": "fs1-evidence-types-17"
+  },
+  {
+   "type": "mc",
+   "q": "A door found unlocked when it is normally locked is...",
+   "choices": [
+    "Conditional evidence",
+    "Trace evidence",
+    "Documentary evidence",
+    "Testimonial evidence"
+   ],
+   "answer": 0,
+   "explain": "Conditional evidence describes the condition of the scene.",
+   "id": "fs1-evidence-types-18"
+  },
+  {
+   "type": "mc",
+   "q": "Which is NOT one of the three main classes of evidence?",
+   "choices": [
+    "Hypothetical",
+    "Testimonial",
+    "Documentary",
+    "Physical"
+   ],
+   "answer": 0,
+   "explain": "The three classes are testimonial, documentary and physical. Hypothetical is not a type.",
+   "id": "fs1-evidence-types-19"
+  },
+  {
+   "type": "mc",
+   "q": "A blood type that matches 40 percent of people is...",
+   "choices": [
+    "Class evidence",
+    "Individual evidence",
+    "Testimonial evidence",
+    "Conditional evidence"
+   ],
+   "answer": 0,
+   "explain": "A blood type narrows to a group, not to one person.",
+   "id": "fs1-evidence-types-20"
+  },
+  {
+   "type": "mc",
+   "q": "A DNA profile that matches one person is...",
+   "choices": [
+    "Individual evidence",
+    "Class evidence",
+    "Transient evidence",
+    "Documentary evidence"
+   ],
+   "answer": 0,
+   "explain": "Individual evidence narrows to a single source.",
+   "id": "fs1-evidence-types-21"
+  },
+  {
+   "type": "mc",
+   "q": "Paint on a car bumper that moved from another car is...",
+   "choices": [
+    "Transfer evidence",
+    "Conditional evidence",
+    "Testimonial evidence",
+    "Documentary evidence"
+   ],
+   "answer": 0,
+   "explain": "Material moved by contact is transfer evidence.",
+   "id": "fs1-evidence-types-22"
+  },
+  {
+   "type": "mc",
+   "q": "Which evidence should be collected or recorded FIRST?",
+   "choices": [
+    "Transient evidence",
+    "Documentary evidence",
+    "Class evidence",
+    "Testimonial evidence"
+   ],
+   "answer": 0,
+   "explain": "Transient evidence can disappear, so it comes first.",
+   "id": "fs1-evidence-types-23"
+  },
+  {
+   "type": "mc",
+   "q": "A lab asks, 'What is this white powder?' This is...",
+   "choices": [
+    "Identification analysis",
+    "Comparison analysis",
+    "Testimonial analysis",
+    "Circumstantial analysis"
+   ],
+   "answer": 0,
+   "explain": "Identification analysis answers what a substance is. Comparison analysis compares known and unknown samples.",
+   "id": "fs1-evidence-types-24"
+  },
+  {
+   "type": "tf",
+   "q": "A shoe print starts as class evidence but can become individual if rare wear marks match one shoe.",
+   "answer": true,
+   "explain": "Unique wear and damage can narrow a print to one shoe.",
+   "id": "fs1-evidence-types-25"
+  },
+  {
+   "type": "tf",
+   "q": "Circumstantial evidence proves a fact directly.",
+   "answer": false,
+   "explain": "Circumstantial evidence implies a fact. Direct evidence proves it by observation.",
+   "id": "fs1-evidence-types-26"
+  },
+  {
+   "type": "tf",
+   "q": "Glass fracture patterns are pattern evidence.",
+   "answer": true,
+   "explain": "Pattern evidence includes glass fractures, bloodstains, tire treads and footprints.",
+   "id": "fs1-evidence-types-27"
+  },
+  {
+   "type": "tf",
+   "q": "Suspect DNA under a victim's fingernail is associative evidence.",
+   "answer": true,
+   "explain": "It links the suspect to the victim.",
+   "id": "fs1-evidence-types-28"
+  },
+  {
+   "type": "tf",
+   "q": "Eyewitness testimony is always reliable.",
+   "answer": false,
+   "explain": "Eyewitness testimony is direct evidence, but memory can be wrong.",
+   "id": "fs1-evidence-types-29"
+  },
+  {
+   "type": "match",
+   "q": "Match the evidence to its type.",
+   "pairs": [
+    [
+     "Odor of cologne",
+     "Transient"
+    ],
+    [
+     "Tire tread marks",
+     "Pattern"
+    ],
+    [
+     "Lights left on",
+     "Conditional"
+    ],
+    [
+     "Security video",
+     "Documentary"
+    ]
+   ],
+   "explain": "Use the definitions of each evidence type from the study guide.",
+   "id": "fs1-evidence-types-30"
+  }
+ ]
+}

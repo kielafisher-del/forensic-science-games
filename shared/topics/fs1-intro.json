@@ -1,0 +1,297 @@
+{
+ "id": "fs1-intro",
+ "course": "fs1",
+ "title": "Introduction to Forensic Science",
+ "source": "FS1 Q1 Study Guide, Lesson 1 (Introduction to Forensic Science); FS1 Semester Exam Section A",
+ "facts": [
+  "Forensic science is any science applied to law.",
+  "Criminology asks why crime happens. Criminalistics analyzes the physical evidence.",
+  "Locard's Exchange Principle: every contact leaves a trace.",
+  "Forensic scientists document and analyze evidence. They do not decide guilt.",
+  "Courts accept a technique only if it is generally accepted in its scientific field.",
+  "The CSI effect: TV makes forensics look faster and more certain than it is."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Forensic science",
+   "def": "Any science applied to law; it uses scientific methods and evidence to answer legal questions.",
+   "explain": "Forensic science: any science applied to law; it uses scientific methods and evidence to answer legal questions.",
+   "id": "fs1-intro-01"
+  },
+  {
+   "type": "term",
+   "term": "Criminalistics",
+   "def": "The science of recognizing, collecting, identifying and comparing physical evidence.",
+   "explain": "Criminalistics: the science of recognizing, collecting, identifying and comparing physical evidence.",
+   "id": "fs1-intro-02"
+  },
+  {
+   "type": "term",
+   "term": "Criminalist",
+   "def": "A forensic scientist who collects and examines physical evidence.",
+   "explain": "Criminalist: a forensic scientist who collects and examines physical evidence.",
+   "id": "fs1-intro-03"
+  },
+  {
+   "type": "term",
+   "term": "Criminology",
+   "def": "The academic study of crime, criminals and the causes of criminal behavior.",
+   "explain": "Criminology: the academic study of crime, criminals and the causes of criminal behavior.",
+   "id": "fs1-intro-04"
+  },
+  {
+   "type": "term",
+   "term": "Criminologist",
+   "def": "A person who studies crime and criminals.",
+   "explain": "Criminologist: a person who studies crime and criminals.",
+   "id": "fs1-intro-05"
+  },
+  {
+   "type": "term",
+   "term": "Locard's Exchange Principle",
+   "def": "Every contact with a person, place or thing results in an exchange of physical material.",
+   "explain": "Locard's Exchange Principle: every contact with a person, place or thing results in an exchange of physical material.",
+   "id": "fs1-intro-06"
+  },
+  {
+   "type": "term",
+   "term": "Forensic anthropology",
+   "def": "The science of skeletal (bone) analysis.",
+   "explain": "Forensic anthropology: the science of skeletal (bone) analysis.",
+   "id": "fs1-intro-07"
+  },
+  {
+   "type": "term",
+   "term": "Forensic odontology",
+   "def": "The science of dental (teeth) analysis.",
+   "explain": "Forensic odontology: the science of dental (teeth) analysis.",
+   "id": "fs1-intro-08"
+  },
+  {
+   "type": "term",
+   "term": "Toxicology",
+   "def": "The science of poisons, drugs and alcohol in the body.",
+   "explain": "Toxicology: the science of poisons, drugs and alcohol in the body.",
+   "id": "fs1-intro-09"
+  },
+  {
+   "type": "term",
+   "term": "Coroner",
+   "def": "An officer who investigates deaths.",
+   "explain": "Coroner: an officer who investigates deaths.",
+   "id": "fs1-intro-10"
+  },
+  {
+   "type": "term",
+   "term": "Autopsy",
+   "def": "An examination of a body to discover the cause of death.",
+   "explain": "Autopsy: an examination of a body to discover the cause of death.",
+   "id": "fs1-intro-11"
+  },
+  {
+   "type": "term",
+   "term": "Grand jury",
+   "def": "A group that decides whether the charges against a suspect are valid before trial.",
+   "explain": "Grand jury: a group that decides whether the charges against a suspect are valid before trial.",
+   "id": "fs1-intro-12"
+  },
+  {
+   "type": "term",
+   "term": "Culpability",
+   "def": "The amount of blame placed on a person for a wrong.",
+   "explain": "Culpability: the amount of blame placed on a person for a wrong.",
+   "id": "fs1-intro-13"
+  },
+  {
+   "type": "term",
+   "term": "Self-incrimination",
+   "def": "The act of implicating yourself in a crime.",
+   "explain": "Self-incrimination: the act of implicating yourself in a crime.",
+   "id": "fs1-intro-14"
+  },
+  {
+   "type": "mc",
+   "q": "Which field studies WHY crime happens?",
+   "choices": [
+    "Criminology",
+    "Criminalistics",
+    "Odontology",
+    "Toxicology"
+   ],
+   "answer": 0,
+   "explain": "Criminology studies crime and the causes of criminal behavior. Criminalistics analyzes physical evidence.",
+   "id": "fs1-intro-15"
+  },
+  {
+   "type": "mc",
+   "q": "Which field analyzes physical evidence such as fibers, prints and glass?",
+   "choices": [
+    "Criminalistics",
+    "Criminology",
+    "Anthropology",
+    "Psychology"
+   ],
+   "answer": 0,
+   "explain": "Criminalistics is the science of collecting and analyzing physical evidence.",
+   "id": "fs1-intro-16"
+  },
+  {
+   "type": "mc",
+   "q": "Locard's Exchange Principle says that when two objects touch...",
+   "choices": [
+    "Material can transfer between them",
+    "Only the stronger object leaves a mark",
+    "Nothing transfers unless there is force",
+    "Evidence always stays visible"
+   ],
+   "answer": 0,
+   "explain": "Every contact leaves a trace: a person leaves something at a scene and takes something away.",
+   "id": "fs1-intro-17"
+  },
+  {
+   "type": "mc",
+   "q": "A bone expert is studying a skeleton. Which specialty is this?",
+   "choices": [
+    "Forensic anthropology",
+    "Forensic odontology",
+    "Forensic toxicology",
+    "Criminology"
+   ],
+   "answer": 0,
+   "explain": "Anthropology = bones, odontology = teeth, toxicology = poisons and drugs.",
+   "id": "fs1-intro-18"
+  },
+  {
+   "type": "mc",
+   "q": "A dentist compares bite marks and dental records. Which specialty is this?",
+   "choices": [
+    "Forensic odontology",
+    "Forensic anthropology",
+    "Toxicology",
+    "Criminalistics"
+   ],
+   "answer": 0,
+   "explain": "Odontology is the science of dental (teeth) analysis.",
+   "id": "fs1-intro-19"
+  },
+  {
+   "type": "mc",
+   "q": "What is the correct path of evidence?",
+   "choices": [
+    "CSI finds it, a forensic scientist analyzes it, attorneys use it in court",
+    "Attorneys find it, the jury analyzes it, police store it",
+    "The judge collects it, then a scientist decides guilt",
+    "A forensic scientist arrests a suspect, then tests evidence"
+   ],
+   "answer": 0,
+   "explain": "Evidence moves from the scene to the lab to the attorneys. The scientist may testify as an expert witness.",
+   "id": "fs1-intro-20"
+  },
+  {
+   "type": "mc",
+   "q": "Which crime lab is federal and also does research?",
+   "choices": [
+    "The FBI lab",
+    "A city lab",
+    "A county lab",
+    "A private lab"
+   ],
+   "answer": 0,
+   "explain": "The FBI lab is the federal lab. Statewide and local city or county labs also exist.",
+   "id": "fs1-intro-21"
+  },
+  {
+   "type": "mc",
+   "q": "When does a court accept a scientific technique?",
+   "choices": [
+    "When it is generally accepted in its scientific field",
+    "When it appears on a TV show",
+    "When the prosecutor likes it",
+    "When it is brand new"
+   ],
+   "answer": 0,
+   "explain": "Courts accept techniques that are generally accepted by the scientific community.",
+   "id": "fs1-intro-22"
+  },
+  {
+   "type": "mc",
+   "q": "What is the CSI effect?",
+   "choices": [
+    "TV makes forensic science look faster and more certain than it really is",
+    "Crime goes down when CSI shows air",
+    "Juries ignore all science",
+    "Labs copy techniques from TV"
+   ],
+   "answer": 0,
+   "explain": "Experts say less than half of the techniques shown on TV actually exist.",
+   "id": "fs1-intro-23"
+  },
+  {
+   "type": "tf",
+   "q": "Forensic scientists decide whether a suspect is guilty.",
+   "answer": false,
+   "explain": "Forensic scientists document and analyze evidence. Judges and juries decide guilt.",
+   "id": "fs1-intro-24"
+  },
+  {
+   "type": "tf",
+   "q": "Private labs can be faster, but they cannot respond to crime scenes.",
+   "answer": true,
+   "explain": "The study guide notes private labs may be faster but do not respond to scenes.",
+   "id": "fs1-intro-25"
+  },
+  {
+   "type": "tf",
+   "q": "Locard's principle means a person can both leave something at a scene and take something away.",
+   "answer": true,
+   "explain": "Every contact leaves a trace in both directions.",
+   "id": "fs1-intro-26"
+  },
+  {
+   "type": "tf",
+   "q": "Toxicology is the study of teeth.",
+   "answer": false,
+   "explain": "Toxicology is the study of poisons, drugs and alcohol in the body. Odontology is teeth.",
+   "id": "fs1-intro-27"
+  },
+  {
+   "type": "tf",
+   "q": "A forensic scientist may testify as an expert witness at a grand jury or trial.",
+   "answer": true,
+   "explain": "Scientists explain their findings in court as expert witnesses.",
+   "id": "fs1-intro-28"
+  },
+  {
+   "type": "tf",
+   "q": "Orfila is known for early work on detecting poisons (1814).",
+   "answer": true,
+   "explain": "Orfila's poison detection work (1814) is part of forensic science history on the study guide.",
+   "id": "fs1-intro-29"
+  },
+  {
+   "type": "match",
+   "q": "Match each specialty to what it studies.",
+   "pairs": [
+    [
+     "Anthropology",
+     "Bones"
+    ],
+    [
+     "Odontology",
+     "Teeth"
+    ],
+    [
+     "Toxicology",
+     "Poisons and drugs"
+    ],
+    [
+     "Criminology",
+     "Causes of crime"
+    ]
+   ],
+   "explain": "Each -ology has a focus: bones, teeth, poisons, or the causes of crime.",
+   "id": "fs1-intro-30"
+  }
+ ]
+}

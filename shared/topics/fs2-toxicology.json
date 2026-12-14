@@ -1,0 +1,304 @@
+{
+ "id": "fs2-toxicology",
+ "course": "fs2",
+ "title": "Forensic Chemistry and Toxicology",
+ "source": "FS2 Q1 Study Guide, Lessons 1, 5, 6 and 7 (Intro to Forensic Chemistry and Toxicology; Effects of Toxins; Presumptive Tests and Extraction; Confirmatory Tests); FS2 Semester Exam Section A",
+ "facts": [
+  "A forensic toxicologist examines toxins in the body. A forensic chemist identifies unknown substances from a scene.",
+  "About 75 percent of crime lab analysis is drug analysis.",
+  "A toxin moves through the body in order: absorption, distribution, metabolism, elimination.",
+  "Acute poisoning is one dose. Chronic poisoning is exposure over a long time.",
+  "Injection is the fastest route into the bloodstream. The liver filters toxins.",
+  "GCMS (gas chromatography mass spectrometry) is a confirmatory test."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Toxicology",
+   "def": "The study of drugs, chemicals and poisons within the body or another living organism.",
+   "explain": "Toxicology: the study of drugs, chemicals and poisons within the body or another living organism.",
+   "id": "fs2-toxicology-01"
+  },
+  {
+   "type": "term",
+   "term": "Forensic toxicology",
+   "def": "The application of toxicology to cases that involve law or a criminal investigation.",
+   "explain": "Forensic toxicology: the application of toxicology to cases that involve law or a criminal investigation.",
+   "id": "fs2-toxicology-02"
+  },
+  {
+   "type": "term",
+   "term": "Forensic toxicologist",
+   "def": "A specialist who examines toxins found in the body.",
+   "explain": "Forensic toxicologist: a specialist who examines toxins found in the body.",
+   "id": "fs2-toxicology-03"
+  },
+  {
+   "type": "term",
+   "term": "Forensic chemist",
+   "def": "A specialist who identifies unknown, non-biological trace evidence and analyzes substances found at a scene.",
+   "explain": "Forensic chemist: a specialist who identifies unknown, non-biological trace evidence and analyzes substances found at a scene.",
+   "id": "fs2-toxicology-04"
+  },
+  {
+   "type": "term",
+   "term": "Absorption",
+   "def": "A chemical entering the body and getting into the bloodstream.",
+   "explain": "Absorption: a chemical entering the body and getting into the bloodstream.",
+   "id": "fs2-toxicology-05"
+  },
+  {
+   "type": "term",
+   "term": "Distribution",
+   "def": "The circulatory system carries the chemical to organs and tissues.",
+   "explain": "Distribution: the circulatory system carries the chemical to organs and tissues.",
+   "id": "fs2-toxicology-06"
+  },
+  {
+   "type": "term",
+   "term": "Metabolism",
+   "def": "The body breaks the chemical down and turns it into waste.",
+   "explain": "Metabolism: the body breaks the chemical down and turns it into waste.",
+   "id": "fs2-toxicology-07"
+  },
+  {
+   "type": "term",
+   "term": "Elimination",
+   "def": "The chemical leaves the body through urine, solid waste, sweat or exhaled breath.",
+   "explain": "Elimination: the chemical leaves the body through urine, solid waste, sweat or exhaled breath.",
+   "id": "fs2-toxicology-08"
+  },
+  {
+   "type": "term",
+   "term": "Lethal dose",
+   "def": "The amount of a substance that will kill an individual; used to measure toxicity.",
+   "explain": "Lethal dose: the amount of a substance that will kill an individual; used to measure toxicity.",
+   "id": "fs2-toxicology-09"
+  },
+  {
+   "type": "term",
+   "term": "Acute poisoning",
+   "def": "Exposure to a single dose.",
+   "explain": "Acute poisoning: exposure to a single dose.",
+   "id": "fs2-toxicology-10"
+  },
+  {
+   "type": "term",
+   "term": "Chronic poisoning",
+   "def": "Exposure to a substance spread over a long period of time.",
+   "explain": "Chronic poisoning: exposure to a substance spread over a long period of time.",
+   "id": "fs2-toxicology-11"
+  },
+  {
+   "type": "term",
+   "term": "ELISA",
+   "def": "Enzyme Linked Immunosorbent Assay; a presumptive test that finds classes of drugs in a biological fluid.",
+   "explain": "ELISA: enzyme Linked Immunosorbent Assay; a presumptive test that finds classes of drugs in a biological fluid.",
+   "id": "fs2-toxicology-12"
+  },
+  {
+   "type": "term",
+   "term": "Solid phase extraction",
+   "def": "Collects toxins from a liquid into solid cartridges; faster and automated.",
+   "explain": "Solid phase extraction: collects toxins from a liquid into solid cartridges; faster and automated.",
+   "id": "fs2-toxicology-13"
+  },
+  {
+   "type": "term",
+   "term": "Chromatography",
+   "def": "Separates the parts of a mixture by boiling point, polarity and other chemical properties.",
+   "explain": "Chromatography: separates the parts of a mixture by boiling point, polarity and other chemical properties.",
+   "id": "fs2-toxicology-14"
+  },
+  {
+   "type": "term",
+   "term": "Mass spectrometer",
+   "def": "Breaks a compound into small fragments so analysts can work out what it is.",
+   "explain": "Mass spectrometer: breaks a compound into small fragments so analysts can work out what it is.",
+   "id": "fs2-toxicology-15"
+  },
+  {
+   "type": "term",
+   "term": "Autosampler",
+   "def": "Injects the liquid sample into the instrument so it does not have to be done by hand.",
+   "explain": "Autosampler: injects the liquid sample into the instrument so it does not have to be done by hand.",
+   "id": "fs2-toxicology-16"
+  },
+  {
+   "type": "mc",
+   "q": "What is the correct order of a toxin moving through the body?",
+   "choices": [
+    "Absorption, distribution, metabolism, elimination",
+    "Distribution, absorption, elimination, metabolism",
+    "Metabolism, absorption, distribution, elimination",
+    "Elimination, metabolism, distribution, absorption"
+   ],
+   "answer": 0,
+   "explain": "Remember A, D, M, E.",
+   "id": "fs2-toxicology-17"
+  },
+  {
+   "type": "mc",
+   "q": "Which route gets a chemical into the bloodstream fastest?",
+   "choices": [
+    "Injection",
+    "Ingestion",
+    "Skin contact",
+    "Inhalation of a tiny amount over days"
+   ],
+   "answer": 0,
+   "explain": "Injection goes straight into the bloodstream. Skin contact is the slowest.",
+   "id": "fs2-toxicology-18"
+  },
+  {
+   "type": "mc",
+   "q": "Which organ filters toxins and can reduce how much reaches the bloodstream?",
+   "choices": [
+    "Liver",
+    "Heart",
+    "Lungs",
+    "Stomach"
+   ],
+   "answer": 0,
+   "explain": "The liver filters and metabolizes toxins.",
+   "id": "fs2-toxicology-19"
+  },
+  {
+   "type": "mc",
+   "q": "About what percent of crime lab analysis is drug analysis?",
+   "choices": [
+    "About 75 percent",
+    "About 10 percent",
+    "About 25 percent",
+    "About 50 percent"
+   ],
+   "answer": 0,
+   "explain": "Drug analysis makes up about 75 percent of forensic analyses.",
+   "id": "fs2-toxicology-20"
+  },
+  {
+   "type": "mc",
+   "q": "Which is NOT one of the three main areas of toxicology?",
+   "choices": [
+    "Poison control",
+    "Behavioral toxicology",
+    "Post-mortem toxicology",
+    "Drug testing"
+   ],
+   "answer": 0,
+   "explain": "The three areas are behavioral, post-mortem and drug testing.",
+   "id": "fs2-toxicology-21"
+  },
+  {
+   "type": "mc",
+   "q": "Why does ELISA need a negative urine sample?",
+   "choices": [
+    "To show how a sample behaves when no drug is present",
+    "To dilute the drug",
+    "To speed up the test",
+    "To identify the person"
+   ],
+   "answer": 0,
+   "explain": "The negative sample is a control for comparison.",
+   "id": "fs2-toxicology-22"
+  },
+  {
+   "type": "mc",
+   "q": "What must a toxicologist do before running confirmatory tests?",
+   "choices": [
+    "Extract the toxin from the sample",
+    "Throw the sample away",
+    "Freeze the sample for a year",
+    "Add more of the drug"
+   ],
+   "answer": 0,
+   "explain": "Extract first, then confirm.",
+   "id": "fs2-toxicology-23"
+  },
+  {
+   "type": "mc",
+   "q": "Which extraction method uses solid cartridges and is automated?",
+   "choices": [
+    "Solid phase extraction",
+    "Liquid-liquid extraction",
+    "Color testing",
+    "Microcrystalline testing"
+   ],
+   "answer": 0,
+   "explain": "Solid phase extraction is faster because it is automated.",
+   "id": "fs2-toxicology-24"
+  },
+  {
+   "type": "mc",
+   "q": "What does GCMS stand for?",
+   "choices": [
+    "Gas Chromatography Mass Spectrometry",
+    "General Chemical Matching System",
+    "Gas Crystal Microscope Scan",
+    "Gram Chemical Mass Separation"
+   ],
+   "answer": 0,
+   "explain": "Chromatography separates; the mass spectrometer identifies fragments.",
+   "id": "fs2-toxicology-25"
+  },
+  {
+   "type": "tf",
+   "q": "Any substance can be toxic at a high enough dose, even water.",
+   "answer": true,
+   "explain": "Dose and exposure decide toxicity.",
+   "id": "fs2-toxicology-26"
+  },
+  {
+   "type": "tf",
+   "q": "Ingestion is the fastest way for a chemical to reach the bloodstream.",
+   "answer": false,
+   "explain": "Ingestion is slow; injection is fastest.",
+   "id": "fs2-toxicology-27"
+  },
+  {
+   "type": "tf",
+   "q": "Chromatography separates mixtures based on molecular vibrations.",
+   "answer": false,
+   "explain": "It separates by boiling point, polarity and other chemical properties.",
+   "id": "fs2-toxicology-28"
+  },
+  {
+   "type": "tf",
+   "q": "A person's size, gender and past exposure can change how the body responds to a toxin.",
+   "answer": true,
+   "explain": "These factors are listed on the study guide.",
+   "id": "fs2-toxicology-29"
+  },
+  {
+   "type": "tf",
+   "q": "Most agencies recommend a toxicology report as part of every autopsy.",
+   "answer": true,
+   "explain": "Toxicology helps find cause and manner of death.",
+   "id": "fs2-toxicology-30"
+  },
+  {
+   "type": "match",
+   "q": "Match each step to what happens.",
+   "pairs": [
+    [
+     "Absorption",
+     "Enters the bloodstream"
+    ],
+    [
+     "Distribution",
+     "Carried to organs"
+    ],
+    [
+     "Metabolism",
+     "Broken down"
+    ],
+    [
+     "Elimination",
+     "Leaves the body"
+    ]
+   ],
+   "explain": "The four steps of a toxin moving through the body.",
+   "id": "fs2-toxicology-31"
+  }
+ ]
+}

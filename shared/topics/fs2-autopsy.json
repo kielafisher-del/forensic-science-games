@@ -1,0 +1,302 @@
+{
+ "id": "fs2-autopsy",
+ "course": "fs2",
+ "title": "Autopsy Process",
+ "source": "FS2 Q2 Study Guide, Unit: Autopsy Process (Lessons 1-2); FS2 Semester Exam Section C",
+ "facts": [
+  "An autopsy is a post-mortem exam that finds the cause of death.",
+  "Fingerprints are the most reliable way to identify a body.",
+  "The internal exam starts with a Y-incision.",
+  "The liver is the primary tissue for toxicology.",
+  "Ante-mortem = before death. Perimortem = at or near death. Post-mortem = after death.",
+  "The 6th Amendment includes the right to confront witnesses."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Autopsy",
+   "def": "A physical exam after death to find the cause of death.",
+   "explain": "Autopsy: a physical exam after death to find the cause of death.",
+   "id": "fs2-autopsy-01"
+  },
+  {
+   "type": "term",
+   "term": "Ante-mortem",
+   "def": "Before death.",
+   "explain": "Ante-mortem: before death.",
+   "id": "fs2-autopsy-02"
+  },
+  {
+   "type": "term",
+   "term": "Perimortem",
+   "def": "At or near the time of death.",
+   "explain": "Perimortem: at or near the time of death.",
+   "id": "fs2-autopsy-03"
+  },
+  {
+   "type": "term",
+   "term": "Post-mortem",
+   "def": "After death.",
+   "explain": "Post-mortem: after death.",
+   "id": "fs2-autopsy-04"
+  },
+  {
+   "type": "term",
+   "term": "Incision",
+   "def": "A surgical cut in the skin.",
+   "explain": "Incision: a surgical cut in the skin.",
+   "id": "fs2-autopsy-05"
+  },
+  {
+   "type": "term",
+   "term": "Morgue",
+   "def": "A room where bodies are kept until they are examined, identified or buried.",
+   "explain": "Morgue: a room where bodies are kept until they are examined, identified or buried.",
+   "id": "fs2-autopsy-06"
+  },
+  {
+   "type": "term",
+   "term": "Vitreous humor",
+   "def": "The clear gel that fills the eye behind the lens.",
+   "explain": "Vitreous humor: the clear gel that fills the eye behind the lens.",
+   "id": "fs2-autopsy-07"
+  },
+  {
+   "type": "term",
+   "term": "Soft tissue",
+   "def": "Connective tissue such as ligaments, tendons and fat.",
+   "explain": "Soft tissue: connective tissue such as ligaments, tendons and fat.",
+   "id": "fs2-autopsy-08"
+  },
+  {
+   "type": "term",
+   "term": "Forensic autopsy",
+   "def": "An autopsy that finds the cause and mechanism of death and identifies a person.",
+   "explain": "Forensic autopsy: an autopsy that finds the cause and mechanism of death and identifies a person.",
+   "id": "fs2-autopsy-09"
+  },
+  {
+   "type": "term",
+   "term": "Clinical autopsy",
+   "def": "An autopsy that studies the cause of death for research or to diagnose an unknown disease.",
+   "explain": "Clinical autopsy: an autopsy that studies the cause of death for research or to diagnose an unknown disease.",
+   "id": "fs2-autopsy-10"
+  },
+  {
+   "type": "term",
+   "term": "Immunoassay",
+   "def": "A test that uses antibodies to detect drugs.",
+   "explain": "Immunoassay: a test that uses antibodies to detect drugs.",
+   "id": "fs2-autopsy-11"
+  },
+  {
+   "type": "term",
+   "term": "Lividity",
+   "def": "The settling of blood in the body after death (livor mortis).",
+   "explain": "Lividity: the settling of blood in the body after death (livor mortis).",
+   "id": "fs2-autopsy-12"
+  },
+  {
+   "type": "mc",
+   "q": "Which is the most reliable way to identify a body?",
+   "choices": [
+    "Fingerprints",
+    "Clothing",
+    "Hair color",
+    "Height"
+   ],
+   "answer": 0,
+   "explain": "Fingerprints are most reliable when ante-mortem prints exist.",
+   "id": "fs2-autopsy-13"
+  },
+  {
+   "type": "mc",
+   "q": "What incision starts the internal exam?",
+   "choices": [
+    "A Y-incision from each shoulder to the sternum and down",
+    "A single cut across the forehead",
+    "A cut on the back",
+    "No incision is made"
+   ],
+   "answer": 0,
+   "explain": "The Y-incision opens the chest and abdomen.",
+   "id": "fs2-autopsy-14"
+  },
+  {
+   "type": "mc",
+   "q": "Which tissue is the primary tissue for toxicology?",
+   "choices": [
+    "Liver",
+    "Skin",
+    "Hair",
+    "Bone"
+   ],
+   "answer": 0,
+   "explain": "The liver metabolizes drugs and toxins.",
+   "id": "fs2-autopsy-15"
+  },
+  {
+   "type": "mc",
+   "q": "Which sample shows drug exposure over weeks to months?",
+   "choices": [
+    "Hair and nails",
+    "Vitreous humor",
+    "Blood",
+    "Stomach contents"
+   ],
+   "answer": 0,
+   "explain": "Hair and nails record longer-term exposure.",
+   "id": "fs2-autopsy-16"
+  },
+  {
+   "type": "mc",
+   "q": "What can stomach contents help estimate?",
+   "choices": [
+    "The last meal and the time of death",
+    "Blood type",
+    "Eye color",
+    "The person's height"
+   ],
+   "answer": 0,
+   "explain": "Digestion helps estimate time since the last meal.",
+   "id": "fs2-autopsy-17"
+  },
+  {
+   "type": "mc",
+   "q": "Perimortem means...",
+   "choices": [
+    "At or near the time of death",
+    "Long before death",
+    "Long after death",
+    "During birth"
+   ],
+   "answer": 0,
+   "explain": "Ante = before, peri = around, post = after.",
+   "id": "fs2-autopsy-18"
+  },
+  {
+   "type": "mc",
+   "q": "Which type of autopsy is done for research or to diagnose an unknown disease?",
+   "choices": [
+    "Clinical autopsy",
+    "Forensic autopsy",
+    "Virtual line-up",
+    "Toxicology screen"
+   ],
+   "answer": 0,
+   "explain": "Clinical autopsies study disease. Forensic autopsies support legal investigations.",
+   "id": "fs2-autopsy-19"
+  },
+  {
+   "type": "mc",
+   "q": "Which amendment guarantees the right to confront witnesses?",
+   "choices": [
+    "6th Amendment",
+    "1st Amendment",
+    "4th Amendment",
+    "5th Amendment"
+   ],
+   "answer": 0,
+   "explain": "The 6th Amendment covers a speedy trial, a fair jury, an attorney and confronting witnesses.",
+   "id": "fs2-autopsy-20"
+  },
+  {
+   "type": "mc",
+   "q": "Which section of an autopsy report lists all drug and alcohol results?",
+   "choices": [
+    "Toxicology",
+    "Diagnoses",
+    "Circumstances of death",
+    "Case number"
+   ],
+   "answer": 0,
+   "explain": "Toxicology results are classed as directly, indirectly or non-contributing.",
+   "id": "fs2-autopsy-21"
+  },
+  {
+   "type": "mc",
+   "q": "If the body will not be examined right away, it should be...",
+   "choices": [
+    "Kept refrigerated in the morgue",
+    "Left at the scene",
+    "Kept at room temperature",
+    "Released to the family"
+   ],
+   "answer": 0,
+   "explain": "Refrigeration slows changes to the body.",
+   "id": "fs2-autopsy-22"
+  },
+  {
+   "type": "mc",
+   "q": "Why are fingernails clipped or scraped during the external exam?",
+   "choices": [
+    "To collect skin or blood that may have transferred",
+    "To make the hands look neat",
+    "To find the blood type of the decedent",
+    "To measure height"
+   ],
+   "answer": 0,
+   "explain": "Material under the nails can be important trace evidence.",
+   "id": "fs2-autopsy-23"
+  },
+  {
+   "type": "tf",
+   "q": "An autopsy is required when a death has an unknown cause.",
+   "answer": true,
+   "explain": "Unknown cause is one of the reasons listed on the study guide.",
+   "id": "fs2-autopsy-24"
+  },
+  {
+   "type": "tf",
+   "q": "Organs are removed and weighed because some illnesses change organ weight.",
+   "answer": true,
+   "explain": "Organ weight can reveal disease.",
+   "id": "fs2-autopsy-25"
+  },
+  {
+   "type": "tf",
+   "q": "Vitreous humor can be used to screen for drugs and blood alcohol.",
+   "answer": true,
+   "explain": "It is a protected fluid in the eye.",
+   "id": "fs2-autopsy-26"
+  },
+  {
+   "type": "tf",
+   "q": "A new body bag should be used each time a body is moved.",
+   "answer": true,
+   "explain": "This prevents contamination.",
+   "id": "fs2-autopsy-27"
+  },
+  {
+   "type": "tf",
+   "q": "An autopsy report can only be used in criminal trials.",
+   "answer": false,
+   "explain": "It can be used in criminal and civil trials.",
+   "id": "fs2-autopsy-28"
+  },
+  {
+   "type": "match",
+   "q": "Match the toxicology sample to what it shows.",
+   "pairs": [
+    [
+     "Blood",
+     "Current drug levels"
+    ],
+    [
+     "Urine",
+     "Past use"
+    ],
+    [
+     "Hair and nails",
+     "Weeks to months"
+    ],
+    [
+     "Liver",
+     "Primary tissue"
+    ]
+   ],
+   "explain": "Toxicology samples from the autopsy study guide.",
+   "id": "fs2-autopsy-29"
+  }
+ ]
+}

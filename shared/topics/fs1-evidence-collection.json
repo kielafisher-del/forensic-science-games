@@ -1,0 +1,322 @@
+{
+ "id": "fs1-evidence-collection",
+ "course": "fs1",
+ "title": "Evidence Collection and the Law",
+ "source": "FS1 Q1 Study Guide, Lesson 2 (Crime Scene Processing, Chain of Custody, and the Law); FS1 Semester Exam Section B",
+ "facts": [
+  "The first step at any scene is to secure it.",
+  "Scene order: secure, walk-through, document, collect.",
+  "Photos go wide, then mid-range, then close-up, with and without a scale.",
+  "A broken chain of custody can make evidence inadmissible.",
+  "The Fourth Amendment protects against unreasonable searches and seizures.",
+  "A Terry stop is a pat-down of outer clothing, not a house search."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Evidence",
+   "def": "Material presented in court that helps determine the truth of a legal matter.",
+   "explain": "Evidence: material presented in court that helps determine the truth of a legal matter.",
+   "id": "fs1-evidence-collection-01"
+  },
+  {
+   "type": "term",
+   "term": "Chain of custody",
+   "def": "The record of the movement and location of evidence from collection until court, including everyone who handled it.",
+   "explain": "Chain of custody: the record of the movement and location of evidence from collection until court, including everyone who handled it.",
+   "id": "fs1-evidence-collection-02"
+  },
+  {
+   "type": "term",
+   "term": "Search and seizure",
+   "def": "Searching areas of criminal interest and taking (seizing) evidence.",
+   "explain": "Search and seizure: searching areas of criminal interest and taking (seizing) evidence.",
+   "id": "fs1-evidence-collection-03"
+  },
+  {
+   "type": "term",
+   "term": "Fourth Amendment",
+   "def": "Protects people from unreasonable searches and seizures of persons, houses, papers and effects.",
+   "explain": "Fourth Amendment: protects people from unreasonable searches and seizures of persons, houses, papers and effects.",
+   "id": "fs1-evidence-collection-04"
+  },
+  {
+   "type": "term",
+   "term": "Warrant",
+   "def": "A document from a judge that authorizes an arrest or a search.",
+   "explain": "Warrant: a document from a judge that authorizes an arrest or a search.",
+   "id": "fs1-evidence-collection-05"
+  },
+  {
+   "type": "term",
+   "term": "Affidavit",
+   "def": "Sworn written facts describing the place, the items and the reason for a search.",
+   "explain": "Affidavit: sworn written facts describing the place, the items and the reason for a search.",
+   "id": "fs1-evidence-collection-06"
+  },
+  {
+   "type": "term",
+   "term": "Probable cause",
+   "def": "Reasonable grounds to believe a crime has been, is being, or will be committed.",
+   "explain": "Probable cause: reasonable grounds to believe a crime has been, is being, or will be committed.",
+   "id": "fs1-evidence-collection-07"
+  },
+  {
+   "type": "term",
+   "term": "Exclusionary rule",
+   "def": "Evidence from an illegal search cannot be used in court.",
+   "explain": "Exclusionary rule: evidence from an illegal search cannot be used in court.",
+   "id": "fs1-evidence-collection-08"
+  },
+  {
+   "type": "term",
+   "term": "Terry stop",
+   "def": "A brief stop and pat-down of outer clothing for weapons, based on reasonable suspicion.",
+   "explain": "Terry stop: a brief stop and pat-down of outer clothing for weapons, based on reasonable suspicion.",
+   "id": "fs1-evidence-collection-09"
+  },
+  {
+   "type": "term",
+   "term": "Collude",
+   "def": "To work together secretly; the reason witnesses are separated.",
+   "explain": "Collude: to work together secretly; the reason witnesses are separated.",
+   "id": "fs1-evidence-collection-10"
+  },
+  {
+   "type": "term",
+   "term": "Bindle",
+   "def": "A folded paper packet used for tiny trace or biological evidence.",
+   "explain": "Bindle: a folded paper packet used for tiny trace or biological evidence.",
+   "id": "fs1-evidence-collection-11"
+  },
+  {
+   "type": "term",
+   "term": "Buccal swab",
+   "def": "A cotton swab of cells from inside the cheek, used for DNA comparison.",
+   "explain": "Buccal swab: a cotton swab of cells from inside the cheek, used for DNA comparison.",
+   "id": "fs1-evidence-collection-12"
+  },
+  {
+   "type": "mc",
+   "q": "What is the FIRST step at any crime scene?",
+   "choices": [
+    "Secure the scene",
+    "Collect evidence",
+    "Sketch the room",
+    "Interview the suspect"
+   ],
+   "answer": 0,
+   "explain": "Safety first, then protect the evidence by securing the scene.",
+   "id": "fs1-evidence-collection-13"
+  },
+  {
+   "type": "mc",
+   "q": "Which order is correct for processing a scene?",
+   "choices": [
+    "Secure, walk-through, document, collect",
+    "Collect, document, secure, walk-through",
+    "Document, collect, secure, walk-through",
+    "Walk-through, collect, secure, document"
+   ],
+   "answer": 0,
+   "explain": "Secure first, survey with a walk-through, document with photos, notes and a sketch, then collect.",
+   "id": "fs1-evidence-collection-14"
+  },
+  {
+   "type": "mc",
+   "q": "Which search pattern starts at one center point and circles outward or inward?",
+   "choices": [
+    "Spiral",
+    "Grid",
+    "Strip (line)",
+    "Zone"
+   ],
+   "answer": 0,
+   "explain": "A spiral search moves around a single center point.",
+   "id": "fs1-evidence-collection-15"
+  },
+  {
+   "type": "mc",
+   "q": "Which search pattern is a strip search done twice in a crisscross?",
+   "choices": [
+    "Grid",
+    "Wheel",
+    "Spiral",
+    "Zone"
+   ],
+   "answer": 0,
+   "explain": "A grid search runs strips in one direction and then again at a right angle.",
+   "id": "fs1-evidence-collection-16"
+  },
+  {
+   "type": "mc",
+   "q": "Which search pattern splits an area into sections and works best indoors?",
+   "choices": [
+    "Zone",
+    "Strip (line)",
+    "Spiral",
+    "Wheel"
+   ],
+   "answer": 0,
+   "explain": "Zone searches divide the scene into sections, such as rooms.",
+   "id": "fs1-evidence-collection-17"
+  },
+  {
+   "type": "mc",
+   "q": "Wet evidence such as a damp shirt should be...",
+   "choices": [
+    "Air-dried, then packaged in paper",
+    "Sealed wet in plastic",
+    "Washed, then bagged",
+    "Folded into a bindle while wet"
+   ],
+   "answer": 0,
+   "explain": "Dry wet items first. Paper lets evidence breathe; plastic traps moisture.",
+   "id": "fs1-evidence-collection-18"
+  },
+  {
+   "type": "mc",
+   "q": "Arson debris is packaged in...",
+   "choices": [
+    "A clean metal can",
+    "A paper envelope",
+    "A plastic sandwich bag",
+    "A cardboard box"
+   ],
+   "answer": 0,
+   "explain": "Metal cans keep flammable vapors from escaping.",
+   "id": "fs1-evidence-collection-19"
+  },
+  {
+   "type": "mc",
+   "q": "What happens if the chain of custody is broken?",
+   "choices": [
+    "The evidence may be ruled inadmissible",
+    "The evidence becomes stronger",
+    "The suspect is automatically guilty",
+    "Nothing changes"
+   ],
+   "answer": 0,
+   "explain": "Gaps in the record let the defense argue the evidence could have been tampered with.",
+   "id": "fs1-evidence-collection-20"
+  },
+  {
+   "type": "mc",
+   "q": "Which case created the exclusionary rule (1914)?",
+   "choices": [
+    "Weeks v. United States",
+    "Terry v. Ohio",
+    "Mapp v. Ohio",
+    "Chimel v. California"
+   ],
+   "answer": 0,
+   "explain": "Weeks (1914) created the exclusionary rule. Mapp (1961) applied it to the states.",
+   "id": "fs1-evidence-collection-21"
+  },
+  {
+   "type": "mc",
+   "q": "Which case limits a search during an arrest to the area within arm's reach?",
+   "choices": [
+    "Chimel v. California (1969)",
+    "Carroll v. United States (1925)",
+    "Nix v. Williams (1984)",
+    "United States v. Leon (1984)"
+   ],
+   "answer": 0,
+   "explain": "Chimel (1969) limited a search incident to arrest to the arm's-reach area.",
+   "id": "fs1-evidence-collection-22"
+  },
+  {
+   "type": "mc",
+   "q": "Which case allows car searches with probable cause?",
+   "choices": [
+    "Carroll v. United States (1925)",
+    "Weeks v. United States (1914)",
+    "Terry v. Ohio (1968)",
+    "Mapp v. Ohio (1961)"
+   ],
+   "answer": 0,
+   "explain": "Carroll (1925) is the automobile search case.",
+   "id": "fs1-evidence-collection-23"
+  },
+  {
+   "type": "mc",
+   "q": "Why are witnesses separated at a scene?",
+   "choices": [
+    "So they cannot collude or change each other's stories",
+    "To save time",
+    "So they can rest",
+    "Because the law bans talking"
+   ],
+   "answer": 0,
+   "explain": "Separated witnesses give independent accounts.",
+   "id": "fs1-evidence-collection-24"
+  },
+  {
+   "type": "tf",
+   "q": "A Terry stop allows officers to search a whole house.",
+   "answer": false,
+   "explain": "A Terry stop is only a pat-down of outer clothing for weapons.",
+   "id": "fs1-evidence-collection-25"
+  },
+  {
+   "type": "tf",
+   "q": "Every evidence handoff should be signed, dated and timed.",
+   "answer": true,
+   "explain": "Each handoff is recorded to keep the chain of custody intact.",
+   "id": "fs1-evidence-collection-26"
+  },
+  {
+   "type": "tf",
+   "q": "A gun should be unloaded before it is packaged.",
+   "answer": true,
+   "explain": "Safety first: unload a firearm before packaging.",
+   "id": "fs1-evidence-collection-27"
+  },
+  {
+   "type": "tf",
+   "q": "Evidence packages should be sealed with tamper-evident tape.",
+   "answer": true,
+   "explain": "Tamper-evident seals show whether a package was opened.",
+   "id": "fs1-evidence-collection-28"
+  },
+  {
+   "type": "tf",
+   "q": "Probable cause can come from observation, expertise, information from others and circumstantial facts.",
+   "answer": true,
+   "explain": "These are the four sources of probable cause on the study guide.",
+   "id": "fs1-evidence-collection-29"
+  },
+  {
+   "type": "tf",
+   "q": "Nix v. Williams (1984) is known for the inevitable discovery rule.",
+   "answer": true,
+   "explain": "Evidence that would have been found anyway can be allowed.",
+   "id": "fs1-evidence-collection-30"
+  },
+  {
+   "type": "match",
+   "q": "Match each case to its rule.",
+   "pairs": [
+    [
+     "Weeks (1914)",
+     "Exclusionary rule"
+    ],
+    [
+     "Mapp (1961)",
+     "Rule applies to states"
+    ],
+    [
+     "Terry (1968)",
+     "Stop and frisk"
+    ],
+    [
+     "Leon (1984)",
+     "Good faith"
+    ]
+   ],
+   "explain": "Landmark search and seizure cases from the study guide.",
+   "id": "fs1-evidence-collection-31"
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+ "id": "fs2-decomposition",
+ "course": "fs2",
+ "title": "Decomposition and Time of Death",
+ "source": "FS2 Q2 Study Guide, Unit: Decomposition Analysis (Lessons 1-2). Study guide unit; not a separate lettered section on the FS2 exam key",
+ "facts": [
+  "Five stages of decomposition: fresh, putrefaction, decay, post-decay and dry.",
+  "Rigor, livor and algor mortis all happen in the fresh stage.",
+  "Rigor mortis is complete at about 12 hours and passes by about 24 hours.",
+  "Heat speeds decomposition. Cold slows it.",
+  "Cherry red lividity can point to carbon monoxide.",
+  "Forensic entomology studies insects to estimate time since death."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Algor mortis",
+   "def": "The temperature change (cooling) of a body after death.",
+   "explain": "Algor mortis: the temperature change (cooling) of a body after death.",
+   "id": "fs2-decomposition-01"
+  },
+  {
+   "type": "term",
+   "term": "Rigor mortis",
+   "def": "The stiffening of the body after death because ATP is lost.",
+   "explain": "Rigor mortis: the stiffening of the body after death because ATP is lost.",
+   "id": "fs2-decomposition-02"
+  },
+  {
+   "type": "term",
+   "term": "Livor mortis",
+   "def": "Blue to dark purple skin color from blood settling in the body.",
+   "explain": "Livor mortis: blue to dark purple skin color from blood settling in the body.",
+   "id": "fs2-decomposition-03"
+  },
+  {
+   "type": "term",
+   "term": "ATP",
+   "def": "Adenosine triphosphate, the main energy carrier in the body; it lets muscles relax.",
+   "explain": "ATP: adenosine triphosphate, the main energy carrier in the body; it lets muscles relax.",
+   "id": "fs2-decomposition-04"
+  },
+  {
+   "type": "term",
+   "term": "Forensic pathologist",
+   "def": "A medical examiner who works to find time and cause of death.",
+   "explain": "Forensic pathologist: a medical examiner who works to find time and cause of death.",
+   "id": "fs2-decomposition-05"
+  },
+  {
+   "type": "term",
+   "term": "Adipocere",
+   "def": "A waxy substance that forms from body fat during the post-decay stage.",
+   "explain": "Adipocere: a waxy substance that forms from body fat during the post-decay stage.",
+   "id": "fs2-decomposition-06"
+  },
+  {
+   "type": "term",
+   "term": "Forensic entomology",
+   "def": "The study of insects on a body to help estimate time since death.",
+   "explain": "Forensic entomology: the study of insects on a body to help estimate time since death.",
+   "id": "fs2-decomposition-07"
+  },
+  {
+   "type": "term",
+   "term": "Putrefaction",
+   "def": "The decomposition stage with bloating from gas, about day 2 to 7.",
+   "explain": "Putrefaction: the decomposition stage with bloating from gas, about day 2 to 7.",
+   "id": "fs2-decomposition-08"
+  },
+  {
+   "type": "term",
+   "term": "Physiological time of death",
+   "def": "The time when the vital organs stop working.",
+   "explain": "Physiological time of death: the time when the vital organs stop working.",
+   "id": "fs2-decomposition-09"
+  },
+  {
+   "type": "term",
+   "term": "Legal time of death",
+   "def": "The time recorded on the death certificate.",
+   "explain": "Legal time of death: the time recorded on the death certificate.",
+   "id": "fs2-decomposition-10"
+  },
+  {
+   "type": "term",
+   "term": "Estimated time of death",
+   "def": "The examiner's best estimate of when death happened.",
+   "explain": "Estimated time of death: the examiner's best estimate of when death happened.",
+   "id": "fs2-decomposition-11"
+  },
+  {
+   "type": "mc",
+   "q": "What is the correct order of decomposition stages?",
+   "choices": [
+    "Fresh, putrefaction, decay, post-decay, dry",
+    "Decay, fresh, dry, putrefaction, post-decay",
+    "Dry, decay, fresh, post-decay, putrefaction",
+    "Putrefaction, fresh, decay, dry, post-decay"
+   ],
+   "answer": 0,
+   "explain": "Five stages, from fresh to dry.",
+   "id": "fs2-decomposition-12"
+  },
+  {
+   "type": "mc",
+   "q": "In which stage do rigor, livor and algor mortis happen?",
+   "choices": [
+    "Fresh",
+    "Decay",
+    "Post-decay",
+    "Dry"
+   ],
+   "answer": 0,
+   "explain": "All three happen in the fresh stage, from death to about 2 days.",
+   "id": "fs2-decomposition-13"
+  },
+  {
+   "type": "mc",
+   "q": "Where does rigor mortis start?",
+   "choices": [
+    "In small muscles such as the eyelids, jaw and fingers",
+    "In the legs",
+    "In the heart",
+    "In the large back muscles"
+   ],
+   "answer": 0,
+   "explain": "It starts in small muscles and moves into large muscles.",
+   "id": "fs2-decomposition-14"
+  },
+  {
+   "type": "mc",
+   "q": "About when is rigor mortis complete (all muscles rigid)?",
+   "choices": [
+    "About 12 hours",
+    "About 1 hour",
+    "About 3 days",
+    "About 1 week"
+   ],
+   "answer": 0,
+   "explain": "Rigor is complete at about 12 hours and passes by about 24 hours.",
+   "id": "fs2-decomposition-15"
+  },
+  {
+   "type": "mc",
+   "q": "How does heat affect rigor mortis and decomposition?",
+   "choices": [
+    "Heat speeds them up",
+    "Heat stops them",
+    "Heat has no effect",
+    "Heat reverses them"
+   ],
+   "answer": 0,
+   "explain": "Warm conditions speed changes; cold slows them.",
+   "id": "fs2-decomposition-16"
+  },
+  {
+   "type": "mc",
+   "q": "Cherry red lividity can point to which cause?",
+   "choices": [
+    "Carbon monoxide",
+    "A heart attack",
+    "A fall",
+    "Old age"
+   ],
+   "answer": 0,
+   "explain": "The study guide lists cherry red livor for carbon monoxide.",
+   "id": "fs2-decomposition-17"
+  },
+  {
+   "type": "mc",
+   "q": "If lividity does not match the body's position, it suggests...",
+   "choices": [
+    "The body was moved",
+    "The person was very old",
+    "Death was instant",
+    "The room was cold"
+   ],
+   "answer": 0,
+   "explain": "Fixed lividity in the wrong place shows the body was moved after death.",
+   "id": "fs2-decomposition-18"
+  },
+  {
+   "type": "mc",
+   "q": "About how fast does a body cool in the first 12 hours (classroom rule of thumb)?",
+   "choices": [
+    "About 1.5 degrees F per hour",
+    "About 10 degrees F per hour",
+    "About 0.1 degree F per hour",
+    "It does not cool"
+   ],
+   "answer": 0,
+   "explain": "Temperature is about 98.6 minus 1.5 times the hours in the first 12 hours. Conditions change the rate.",
+   "id": "fs2-decomposition-19"
+  },
+  {
+   "type": "mc",
+   "q": "Finding beetles on a body suggests death was about...",
+   "choices": [
+    "5 or more days ago",
+    "1 hour ago",
+    "6 hours ago",
+    "1 day ago"
+   ],
+   "answer": 0,
+   "explain": "Beetles arrive later in decomposition.",
+   "id": "fs2-decomposition-20"
+  },
+  {
+   "type": "mc",
+   "q": "In which stage does adipocere form?",
+   "choices": [
+    "Post-decay",
+    "Fresh",
+    "Putrefaction",
+    "Decay"
+   ],
+   "answer": 0,
+   "explain": "Adipocere forms during post-decay, when mostly skin, bone and cartilage remain.",
+   "id": "fs2-decomposition-21"
+  },
+  {
+   "type": "tf",
+   "q": "Livor mortis can shift if the body is moved in the first several hours, then it becomes fixed.",
+   "answer": true,
+   "explain": "The study guide says the pattern can change for about the first 6 hours.",
+   "id": "fs2-decomposition-22"
+  },
+  {
+   "type": "tf",
+   "q": "A heavier body cools faster than a lighter body.",
+   "answer": false,
+   "explain": "Heavier bodies cool more slowly.",
+   "id": "fs2-decomposition-23"
+  },
+  {
+   "type": "tf",
+   "q": "Livor mortis does not form under areas of pressure or tight clothing.",
+   "answer": true,
+   "explain": "Pressure keeps blood from settling there.",
+   "id": "fs2-decomposition-24"
+  },
+  {
+   "type": "tf",
+   "q": "Insects from another region found on a body can show the body was moved.",
+   "answer": true,
+   "explain": "Foreign insects are a clue that the body was moved.",
+   "id": "fs2-decomposition-25"
+  },
+  {
+   "type": "tf",
+   "q": "A light meal stays in the stomach about 2 hours; a heavy meal about 6 hours or more.",
+   "answer": true,
+   "explain": "Stomach contents help estimate time since the last meal.",
+   "id": "fs2-decomposition-26"
+  },
+  {
+   "type": "match",
+   "q": "Match each 'mortis' to what it means.",
+   "pairs": [
+    [
+     "Rigor mortis",
+     "Stiffening"
+    ],
+    [
+     "Livor mortis",
+     "Blood settling"
+    ],
+    [
+     "Algor mortis",
+     "Cooling"
+    ]
+   ],
+   "explain": "The three changes of the fresh stage.",
+   "id": "fs2-decomposition-27"
+  }
+ ]
+}

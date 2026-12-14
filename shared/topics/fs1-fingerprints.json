@@ -1,0 +1,319 @@
+{
+ "id": "fs1-fingerprints",
+ "course": "fs1",
+ "title": "Fingerprint and Impression Analysis",
+ "source": "FS1 Q1 Study Guide, Lesson 4 (Fingerprinting); FS1 Q2 Study Guide (Fingerprint and Impression Analysis, Lessons 1-5); FS1 Semester Exam Section C",
+ "facts": [
+  "Fingerprints are unique, permanent and can be classified.",
+  "Identical twins have the same DNA but different fingerprints.",
+  "Loops are the most common pattern. Arches are the rarest, about 5 percent.",
+  "Level 1 = pattern, Level 2 = minutiae, Level 3 = pores.",
+  "Porous surfaces (paper) use ninhydrin. Nonporous surfaces (glass) use powder or superglue fuming.",
+  "ACE-V: Analysis, Comparison, Evaluation, Verification."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Papillary (friction) ridges",
+   "def": "Raised skin lines that form unique patterns on fingertips, palms and feet.",
+   "explain": "Papillary (friction) ridges: raised skin lines that form unique patterns on fingertips, palms and feet.",
+   "id": "fs1-fingerprints-01"
+  },
+  {
+   "type": "term",
+   "term": "Minutiae",
+   "def": "Ridge characteristics (Level 2 detail) that make a print unique.",
+   "explain": "Minutiae: ridge characteristics (Level 2 detail) that make a print unique.",
+   "id": "fs1-fingerprints-02"
+  },
+  {
+   "type": "term",
+   "term": "Bifurcation",
+   "def": "One ridge that splits into two, like a fork in the road.",
+   "explain": "Bifurcation: one ridge that splits into two, like a fork in the road.",
+   "id": "fs1-fingerprints-03"
+  },
+  {
+   "type": "term",
+   "term": "Ridge ending",
+   "def": "A ridge that simply stops; the most common minutia.",
+   "explain": "Ridge ending: a ridge that simply stops; the most common minutia.",
+   "id": "fs1-fingerprints-04"
+  },
+  {
+   "type": "term",
+   "term": "Enclosure",
+   "def": "A ridge that splits and rejoins, forming an eye shape.",
+   "explain": "Enclosure: a ridge that splits and rejoins, forming an eye shape.",
+   "id": "fs1-fingerprints-05"
+  },
+  {
+   "type": "term",
+   "term": "Delta",
+   "def": "A triangle-shaped area where ridges meet.",
+   "explain": "Delta: a triangle-shaped area where ridges meet.",
+   "id": "fs1-fingerprints-06"
+  },
+  {
+   "type": "term",
+   "term": "Ulnar loop",
+   "def": "A loop that opens toward the little finger.",
+   "explain": "Ulnar loop: a loop that opens toward the little finger.",
+   "id": "fs1-fingerprints-07"
+  },
+  {
+   "type": "term",
+   "term": "Radial loop",
+   "def": "A loop that opens toward the thumb.",
+   "explain": "Radial loop: a loop that opens toward the thumb.",
+   "id": "fs1-fingerprints-08"
+  },
+  {
+   "type": "term",
+   "term": "Patent (visible) print",
+   "def": "A print you can see, made in blood, ink, paint or grease.",
+   "explain": "Patent (visible) print: a print you can see, made in blood, ink, paint or grease.",
+   "id": "fs1-fingerprints-09"
+  },
+  {
+   "type": "term",
+   "term": "Plastic print",
+   "def": "A 3-D print pressed into soft material such as wax, putty or soap.",
+   "explain": "Plastic print: a 3-D print pressed into soft material such as wax, putty or soap.",
+   "id": "fs1-fingerprints-10"
+  },
+  {
+   "type": "term",
+   "term": "Latent print",
+   "def": "A hidden print made of sweat and oils that must be developed.",
+   "explain": "Latent print: a hidden print made of sweat and oils that must be developed.",
+   "id": "fs1-fingerprints-11"
+  },
+  {
+   "type": "term",
+   "term": "Elimination prints",
+   "def": "Prints taken from people allowed at the scene to rule them out.",
+   "explain": "Elimination prints: prints taken from people allowed at the scene to rule them out.",
+   "id": "fs1-fingerprints-12"
+  },
+  {
+   "type": "term",
+   "term": "AFIS",
+   "def": "A computer database that returns possible print matches; a human examiner makes the final decision.",
+   "explain": "AFIS: a computer database that returns possible print matches; a human examiner makes the final decision.",
+   "id": "fs1-fingerprints-13"
+  },
+  {
+   "type": "term",
+   "term": "Anthropometry",
+   "def": "An old identification system based on body measurements, replaced by fingerprints.",
+   "explain": "Anthropometry: an old identification system based on body measurements, replaced by fingerprints.",
+   "id": "fs1-fingerprints-14"
+  },
+  {
+   "type": "mc",
+   "q": "Which fingerprint pattern is the most common?",
+   "choices": [
+    "Loop",
+    "Arch",
+    "Whorl",
+    "Accidental"
+   ],
+   "answer": 0,
+   "explain": "Loops are the most common pattern. Arches are the rarest.",
+   "id": "fs1-fingerprints-15"
+  },
+  {
+   "type": "mc",
+   "q": "Which pattern is the rarest, about 5 percent of prints?",
+   "choices": [
+    "Arch",
+    "Loop",
+    "Whorl",
+    "Double loop"
+   ],
+   "answer": 0,
+   "explain": "Arches make up about 5 percent of patterns and have no delta.",
+   "id": "fs1-fingerprints-16"
+  },
+  {
+   "type": "mc",
+   "q": "How many deltas does a loop have?",
+   "choices": [
+    "One",
+    "None",
+    "Two",
+    "Three"
+   ],
+   "answer": 0,
+   "explain": "Loops have one delta. Whorls usually have two. Arches have none.",
+   "id": "fs1-fingerprints-17"
+  },
+  {
+   "type": "mc",
+   "q": "What does Level 2 detail describe?",
+   "choices": [
+    "Minutiae such as ridge endings and bifurcations",
+    "The overall pattern type",
+    "The pores along the ridges",
+    "The size of the finger"
+   ],
+   "answer": 0,
+   "explain": "Level 1 = pattern, Level 2 = minutiae, Level 3 = pores and ridge edges.",
+   "id": "fs1-fingerprints-18"
+  },
+  {
+   "type": "mc",
+   "q": "Which method develops a latent print on paper?",
+   "choices": [
+    "Ninhydrin",
+    "Black powder only",
+    "Magnetic powder on steel",
+    "Photographing only"
+   ],
+   "answer": 0,
+   "explain": "Porous surfaces like paper and cardboard need chemicals such as ninhydrin, which reacts with amino acids.",
+   "id": "fs1-fingerprints-19"
+  },
+  {
+   "type": "mc",
+   "q": "Which method fits a latent print on a glass or a knife?",
+   "choices": [
+    "Superglue fuming or powder",
+    "Ninhydrin spray",
+    "Washing the surface",
+    "A buccal swab"
+   ],
+   "answer": 0,
+   "explain": "Nonporous surfaces can use powder or cyanoacrylate (superglue) fuming.",
+   "id": "fs1-fingerprints-20"
+  },
+  {
+   "type": "mc",
+   "q": "What do the letters ACE-V stand for?",
+   "choices": [
+    "Analysis, Comparison, Evaluation, Verification",
+    "Arrest, Charge, Evidence, Verdict",
+    "Analyze, Collect, Examine, Visualize",
+    "Arch, Core, Enclosure, Valley"
+   ],
+   "answer": 0,
+   "explain": "A second examiner verifies the result in the last step.",
+   "id": "fs1-fingerprints-21"
+  },
+  {
+   "type": "mc",
+   "q": "When do fingerprint ridges form?",
+   "choices": [
+    "Before birth, about weeks 10 to 16 of development",
+    "At age 2",
+    "During puberty",
+    "At age 20"
+   ],
+   "answer": 0,
+   "explain": "Ridges form before birth and do not change with age.",
+   "id": "fs1-fingerprints-22"
+  },
+  {
+   "type": "mc",
+   "q": "How deep must an injury go to scar a finger enough to destroy the print?",
+   "choices": [
+    "About 2 millimeters",
+    "About 0.1 millimeter",
+    "About 2 centimeters",
+    "Any cut destroys it"
+   ],
+   "answer": 0,
+   "explain": "Shallow cuts heal; scarring needs about 2 mm of depth.",
+   "id": "fs1-fingerprints-23"
+  },
+  {
+   "type": "mc",
+   "q": "A print pressed into a soft candle is a...",
+   "choices": [
+    "Plastic print",
+    "Latent print",
+    "Patent print",
+    "Partial print"
+   ],
+   "answer": 0,
+   "explain": "Plastic prints are 3-D impressions in soft material.",
+   "id": "fs1-fingerprints-24"
+  },
+  {
+   "type": "mc",
+   "q": "Why are chemicals often preferred over powder?",
+   "choices": [
+    "Powder can contaminate the object and ruin its evidentiary value",
+    "Chemicals are always cheaper",
+    "Powder only works on paper",
+    "Chemicals never damage objects"
+   ],
+   "answer": 0,
+   "explain": "The Q2 study guide notes powder can contaminate evidence.",
+   "id": "fs1-fingerprints-25"
+  },
+  {
+   "type": "tf",
+   "q": "Identical twins have the same fingerprints.",
+   "answer": false,
+   "explain": "Twins share DNA but have different fingerprints.",
+   "id": "fs1-fingerprints-26"
+  },
+  {
+   "type": "tf",
+   "q": "AFIS makes the final identification decision.",
+   "answer": false,
+   "explain": "AFIS lists candidates; a trained examiner decides.",
+   "id": "fs1-fingerprints-27"
+  },
+  {
+   "type": "tf",
+   "q": "There is no official number of matching points required for a fingerprint match.",
+   "answer": true,
+   "explain": "Experts use ACE-V and show matching characteristics in a comparison chart.",
+   "id": "fs1-fingerprints-28"
+  },
+  {
+   "type": "tf",
+   "q": "Whorls usually have two deltas.",
+   "answer": true,
+   "explain": "Two deltas, one on each side, are typical of whorls.",
+   "id": "fs1-fingerprints-29"
+  },
+  {
+   "type": "tf",
+   "q": "A print should be photographed before it is lifted.",
+   "answer": true,
+   "explain": "Photograph first, then lift with tape onto a card.",
+   "id": "fs1-fingerprints-30"
+  },
+  {
+   "type": "tf",
+   "q": "Magnetic powder should be used on steel surfaces.",
+   "answer": false,
+   "explain": "The study guide says not to use magnetic powder on steel.",
+   "id": "fs1-fingerprints-31"
+  },
+  {
+   "type": "match",
+   "q": "Match each fingerprint level to what it shows.",
+   "pairs": [
+    [
+     "Level 1",
+     "Pattern type"
+    ],
+    [
+     "Level 2",
+     "Minutiae"
+    ],
+    [
+     "Level 3",
+     "Pores and ridge edges"
+    ]
+   ],
+   "explain": "The three levels of fingerprint detail.",
+   "id": "fs1-fingerprints-32"
+  }
+ ]
+}

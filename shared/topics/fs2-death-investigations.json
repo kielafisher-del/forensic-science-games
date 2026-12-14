@@ -1,0 +1,310 @@
+{
+ "id": "fs2-death-investigations",
+ "course": "fs2",
+ "title": "Death Investigations",
+ "source": "FS2 Q2 Study Guide, Unit: Death Investigations (Lessons 1-3); FS2 Semester Exam Section B",
+ "facts": [
+  "A death scene investigation has three parts: the scene, the autopsy and lab analysis.",
+  "Five manners of death: natural, accidental, suicide, homicide and undetermined.",
+  "Manner of death is not the same as cause of death.",
+  "Cause = what led to the death. Mechanism = how the body responded.",
+  "An entrance wound is usually smaller; an exit wound is larger and more irregular.",
+  "Photograph the body as found, with and without measurements."
+ ],
+ "items": [
+  {
+   "type": "term",
+   "term": "Manner of death",
+   "def": "A way of categorizing a death: natural, accidental, suicide, homicide or undetermined.",
+   "explain": "Manner of death: a way of categorizing a death: natural, accidental, suicide, homicide or undetermined.",
+   "id": "fs2-death-investigations-01"
+  },
+  {
+   "type": "term",
+   "term": "Cause of death",
+   "def": "The factors that are the reason the death occurred.",
+   "explain": "Cause of death: the factors that are the reason the death occurred.",
+   "id": "fs2-death-investigations-02"
+  },
+  {
+   "type": "term",
+   "term": "Mechanism of death",
+   "def": "The body's response to the cause of death that ended life.",
+   "explain": "Mechanism of death: the body's response to the cause of death that ended life.",
+   "id": "fs2-death-investigations-03"
+  },
+  {
+   "type": "term",
+   "term": "Decedent",
+   "def": "A person who has died.",
+   "explain": "Decedent: a person who has died.",
+   "id": "fs2-death-investigations-04"
+  },
+  {
+   "type": "term",
+   "term": "Natural death",
+   "def": "A death caused only by disease or a natural process.",
+   "explain": "Natural death: a death caused only by disease or a natural process.",
+   "id": "fs2-death-investigations-05"
+  },
+  {
+   "type": "term",
+   "term": "Accidental death",
+   "def": "A death in which an injury was not intended or expected.",
+   "explain": "Accidental death: a death in which an injury was not intended or expected.",
+   "id": "fs2-death-investigations-06"
+  },
+  {
+   "type": "term",
+   "term": "Homicide",
+   "def": "A death in which one person caused fatal injuries to another.",
+   "explain": "Homicide: a death in which one person caused fatal injuries to another.",
+   "id": "fs2-death-investigations-07"
+  },
+  {
+   "type": "term",
+   "term": "Undetermined death",
+   "def": "A death where the evidence does not clearly show the manner.",
+   "explain": "Undetermined death: a death where the evidence does not clearly show the manner.",
+   "id": "fs2-death-investigations-08"
+  },
+  {
+   "type": "term",
+   "term": "Asphyxiation",
+   "def": "Being deprived of oxygen.",
+   "explain": "Asphyxiation: being deprived of oxygen.",
+   "id": "fs2-death-investigations-09"
+  },
+  {
+   "type": "term",
+   "term": "Cyanosis",
+   "def": "A blue color of the skin from a lack of oxygen in the blood.",
+   "explain": "Cyanosis: a blue color of the skin from a lack of oxygen in the blood.",
+   "id": "fs2-death-investigations-10"
+  },
+  {
+   "type": "term",
+   "term": "Livor mortis",
+   "def": "The settling of blood in the body after death (lividity).",
+   "explain": "Livor mortis: the settling of blood in the body after death (lividity).",
+   "id": "fs2-death-investigations-11"
+  },
+  {
+   "type": "term",
+   "term": "Rigor mortis",
+   "def": "The stiffening of the muscles after death.",
+   "explain": "Rigor mortis: the stiffening of the muscles after death.",
+   "id": "fs2-death-investigations-12"
+  },
+  {
+   "type": "term",
+   "term": "Blunt force trauma",
+   "def": "Injury from severe force by a blunt object.",
+   "explain": "Blunt force trauma: injury from severe force by a blunt object.",
+   "id": "fs2-death-investigations-13"
+  },
+  {
+   "type": "term",
+   "term": "Gunshot residue",
+   "def": "Particles from the primer, propellant and cartridge that are released when a gun is fired.",
+   "explain": "Gunshot residue: particles from the primer, propellant and cartridge that are released when a gun is fired.",
+   "id": "fs2-death-investigations-14"
+  },
+  {
+   "type": "term",
+   "term": "Cessation",
+   "def": "The ending of a process.",
+   "explain": "Cessation: the ending of a process.",
+   "id": "fs2-death-investigations-15"
+  },
+  {
+   "type": "mc",
+   "q": "How many parts does a death scene investigation have?",
+   "choices": [
+    "Three: the scene, the autopsy and lab analysis",
+    "One: the autopsy",
+    "Two: photos and interviews",
+    "Five: one for each manner"
+   ],
+   "answer": 0,
+   "explain": "The study guide lists three parts.",
+   "id": "fs2-death-investigations-16"
+  },
+  {
+   "type": "mc",
+   "q": "Who decides the manner of death?",
+   "choices": [
+    "A coroner or medical examiner",
+    "The jury",
+    "The first officer on scene",
+    "The family"
+   ],
+   "answer": 0,
+   "explain": "The coroner or medical examiner decides manner for the death certificate.",
+   "id": "fs2-death-investigations-17"
+  },
+  {
+   "type": "mc",
+   "q": "Which is NOT one of the five manners of death?",
+   "choices": [
+    "Mechanical",
+    "Natural",
+    "Accidental",
+    "Undetermined"
+   ],
+   "answer": 0,
+   "explain": "The five are natural, accidental, suicide, homicide and undetermined.",
+   "id": "fs2-death-investigations-18"
+  },
+  {
+   "type": "mc",
+   "q": "A death from a disease such as cancer is which manner?",
+   "choices": [
+    "Natural",
+    "Accidental",
+    "Homicide",
+    "Undetermined"
+   ],
+   "answer": 0,
+   "explain": "Natural deaths come only from disease or natural processes.",
+   "id": "fs2-death-investigations-19"
+  },
+  {
+   "type": "mc",
+   "q": "A death from an unexpected vehicle crash is which manner?",
+   "choices": [
+    "Accidental",
+    "Natural",
+    "Homicide",
+    "Undetermined"
+   ],
+   "answer": 0,
+   "explain": "Accidental deaths involve injuries that were not intended or expected.",
+   "id": "fs2-death-investigations-20"
+  },
+  {
+   "type": "mc",
+   "q": "When the evidence points to more than one manner, the manner is...",
+   "choices": [
+    "Undetermined",
+    "Natural",
+    "Accidental",
+    "Homicide"
+   ],
+   "answer": 0,
+   "explain": "Undetermined is used when evidence does not clearly show the manner.",
+   "id": "fs2-death-investigations-21"
+  },
+  {
+   "type": "mc",
+   "q": "Which describes an entrance wound compared to an exit wound?",
+   "choices": [
+    "Usually smaller and more even",
+    "Always larger and ragged",
+    "Exactly the same",
+    "Never visible"
+   ],
+   "answer": 0,
+   "explain": "Exit wounds are usually larger with ragged edges.",
+   "id": "fs2-death-investigations-22"
+  },
+  {
+   "type": "mc",
+   "q": "A stab wound is...",
+   "choices": [
+    "Deeper than it is wide",
+    "Longer than it is deep",
+    "Always wide with bruising",
+    "Caused only by blunt objects"
+   ],
+   "answer": 0,
+   "explain": "Incised wounds are longer than deep; stab wounds are deeper than wide.",
+   "id": "fs2-death-investigations-23"
+  },
+  {
+   "type": "mc",
+   "q": "Which is the first thing an investigator does on arrival?",
+   "choices": [
+    "Confirm and pronounce death, recording date, time and location",
+    "Release the body to a funeral home",
+    "Write the death certificate",
+    "Interview the family's neighbors"
+   ],
+   "answer": 0,
+   "explain": "After safety checks, the investigator confirms death and records the details.",
+   "id": "fs2-death-investigations-24"
+  },
+  {
+   "type": "mc",
+   "q": "Cardiac arrest is usually classified as which manner of death?",
+   "choices": [
+    "Natural",
+    "Homicide",
+    "Accidental",
+    "Undetermined"
+   ],
+   "answer": 0,
+   "explain": "The study guide lists cardiac arrest as a natural manner of death.",
+   "id": "fs2-death-investigations-25"
+  },
+  {
+   "type": "tf",
+   "q": "Manner of death and cause of death mean the same thing.",
+   "answer": false,
+   "explain": "Manner is a category. Cause is what led to the death.",
+   "id": "fs2-death-investigations-26"
+  },
+  {
+   "type": "tf",
+   "q": "A homicide can be intentional or unintentional.",
+   "answer": true,
+   "explain": "Homicide includes murder and manslaughter.",
+   "id": "fs2-death-investigations-27"
+  },
+  {
+   "type": "tf",
+   "q": "The body should be photographed as it was found before anything is moved.",
+   "answer": true,
+   "explain": "Photograph as found, then after objects are moved, with and without measurements.",
+   "id": "fs2-death-investigations-28"
+  },
+  {
+   "type": "tf",
+   "q": "Profiling the decedent includes when and where the person was last seen alive.",
+   "answer": true,
+   "explain": "It also covers medical, social and criminal history.",
+   "id": "fs2-death-investigations-29"
+  },
+  {
+   "type": "tf",
+   "q": "A death in police custody requires a death scene investigation.",
+   "answer": true,
+   "explain": "Deaths in custody are on the study guide list.",
+   "id": "fs2-death-investigations-30"
+  },
+  {
+   "type": "match",
+   "q": "Match each wound type to its description.",
+   "pairs": [
+    [
+     "Stab wound",
+     "Deeper than wide"
+    ],
+    [
+     "Incised wound",
+     "Longer than deep"
+    ],
+    [
+     "Chop wound",
+     "Wide, from a heavy dull object"
+    ],
+    [
+     "Laceration",
+     "Skin bursts from blunt impact"
+    ]
+   ],
+   "explain": "Sharp and blunt force injury types from the study guide.",
+   "id": "fs2-death-investigations-31"
+  }
+ ]
+}
