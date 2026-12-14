@@ -2,11 +2,12 @@
 <title>Crime Scene Detective | Forensic Science Games</title><link rel="stylesheet" href="../shared/page.css"><link rel="stylesheet" href="../shared/quiz-shell.css"><link rel="stylesheet" href="../shared/enhanced.css"><link rel="stylesheet" href="detective.css"></head><body>
 <header class="fsg-top"><a href="../index.html">&larr; Forensic Science Games</a><h1>Crime Scene Detective</h1></header>
 <main id="content"><div class="ga-wrap">
-<p class="ga-sub"><b>A choose-your-own-adventure.</b> You are the crime scene investigator. Choose how to process a fictional burglary scene. All people and places are fictional.</p>
+<p class="ga-sub"><b>A choose-your-own-adventure.</b> You are the crime scene investigator. Pick a storyline, or a random case, and choose how to process the scene. All people and places are fictional.</p>
 <div id="ga-root"></div>
+<div id="fsg-topics" data-panel="1" data-heading="Lab break: topic check" data-note="Pick a unit for the lab break questions below the case. Practice only: they never change your case score." style="margin-top:14px"></div>
 <section class="fsg-lb fsg-lb-light" id="fsg-lb"><h2>Top 25</h2><div id="fsg-board"></div></section>
 <details style="margin-top:14px"><summary><b>About this game</b></summary><p>Every person, address and case in this game is fictional. The steps follow standard high school forensic science procedure: secure the scene, scene safety and protective gear, a walkthrough, photographs from overall to close-up, notes and a sketch, search patterns (grid, line, spiral, zone and wheel), collecting footwear impressions, biological evidence, trace evidence, tool marks and fingerprints, packaging and labeling, and chain of custody. Fingerprints are called by general pattern only (loop, whorl or arch). Fibers, hair and tool marks are class evidence, so the lab can say &ldquo;consistent with&rdquo; but not identify one source. Real agencies follow their own written protocols.</p></details>
 </div></main>
-<script src="../shared/config.js"></script><script src="../shared/scores.js"></script><script src="story.js"></script><script src="../shared/quiz-shell.js"></script><script src="game.js"></script><script>FSGScores.renderBoard(document.getElementById("fsg-board"),"crime-scene-detective")</script>
+<script src="../shared/config.js"></script><script src="../shared/scores.js"></script><script src="story.js"></script><script src="../shared/quiz-shell.js"></script><script src="game.js"></script><script src="../shared/topics/topics.js"></script><script src="../shared/topic-picker.js"></script><script src="cases/cases.js"></script><script src="storylines.js"></script><script>FSGScores.renderBoard(document.getElementById("fsg-board"),"crime-scene-detective")</script>
 <script type="module">import F from "../shared/fx3d.js";var r=document.getElementById("ga-root");F.mountToggle(r,true);F.stories(r);</script>
 </body></html>

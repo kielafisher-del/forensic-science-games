@@ -122,6 +122,7 @@
 
   /* ---------- boot ---------- */
   g = new A.Game({ id: "crime-scene-detective", root: ROOT, diffs: false, streak: false, onStart: function () { briefing(); } });
+  window.FSGCSD.game = g; window.FSGCSD.art = art; /* used by storylines.js */
   g.start();
   window.FSGCSD.peek = function () { return { id: view && view.id, grades: view && view.opts.map(function (o) { return o.g; }), state: S }; };
   window.FSGCSD.pick = function (i) { var b = g.stage.querySelector('[data-i="' + i + '"]'); if (b) b.click(); };
