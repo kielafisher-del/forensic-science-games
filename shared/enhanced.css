@@ -45,3 +45,14 @@
 .fsg-enh .csd-chips{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.06em}
 .fsg-enh .csd-lessons h3{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
 .fsg-enh .csd-print figcaption{font-family:system-ui,Arial,sans-serif}
+/* topic picker (shared/topic-picker.js) and storyline picker in Enhanced mode */
+.fsg-enh .fsg-tp select,.fsg-enh #csd-story{appearance:none!important;-webkit-appearance:none!important;font:600 15px system-ui,"Segoe UI",Roboto,Arial,sans-serif!important;color:#fff!important;background:rgba(20,28,58,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238fd8ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center!important;border:1px solid rgba(140,200,255,.45)!important;border-radius:12px!important;padding:10px 36px 10px 12px!important;min-height:44px;box-shadow:0 4px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08)!important;transition:border-color .2s,box-shadow .2s}
+.fsg-enh .fsg-tp select:focus,.fsg-enh #csd-story:focus{outline:none;border-color:#2EE6FF!important;box-shadow:0 0 0 3px rgba(46,230,255,.3)!important}
+.fsg-enh .fsg-tp select option,.fsg-enh #csd-story option{background:#141a33;color:#fff}
+.fsg-enh .fsg-tp label{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700}
+.fsg-enh .fsg-tp-modal .arc-pnl,.fsg-enh .fsg-tpq{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#1f2a4d,#10142a);border:1px solid rgba(140,170,255,.3);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.fsg-enh .fsg-tpq .tpq-opts button,.fsg-enh .fsg-tp-modal button{font-family:inherit;border-radius:12px;transition:transform .12s,box-shadow .12s}
+.fsg-enh .fsg-tpq .tpq-opts button:hover:not([disabled]){transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.fsg-enh .tpq-why{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px}
+.fsg-enh .tpq-next{border-radius:12px;background:linear-gradient(180deg,#9fe6ff,#5ab8e0)}
+.fsg-enh .arc-modesw button{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;font-size:13px;border-radius:999px}

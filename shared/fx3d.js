@@ -127,8 +127,8 @@ function dust(scene, n, bx, by, bz, color) {
 /* ---------- renderer factory ---------- */
 function makeRenderer(canvas, alpha) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: !!alpha, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false });
-  r.setPixelRatio(Math.min(w.devicePixelRatio || 1, 1.5)); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.25;
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; return r;
+  r.setPixelRatio(Math.min(w.devicePixelRatio || 1, 1.25)); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.25;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; return r;
 }
 function keyLight(scene, x, y, z, i, size) {
   const L = new THREE.DirectionalLight(0xfff1dc, i || 2.2); L.position.set(x, y, z); L.castShadow = true; L.shadow.mapSize.set(1024, 1024);
@@ -202,7 +202,9 @@ function quizRoom(h, o) {
 }
 
 /* ---------- dioramas for the story games (case-file, crime-scene-detective) ---------- */
-function sceneType(key, hint) {
+function sceneType(key, hint, setting) {
+  const ks = (key || '').toLowerCase();
+  if (setting && (ks !== 'lab' || /fictional case/i.test(hint || ''))) { const st = String(setting).toLowerCase(); if (/park|hit-and-run|hit and run|vehicle|car\b/.test(st)) return 'parking'; if (/museum|artifact|gallery|trophy/.test(st)) return 'museum'; if (/office|arson|fire|vandal/.test(st)) return 'office'; }
   const s = ((key || '') + ' ' + (hint || '')).toLowerCase();
   const rules = [['parking', /parking|garage|lot\b|hit-and-run|hit and run|vehicle|car\b|driver|bumper|skid|traffic|road|intersection/],
     ['museum', /museum|gallery|exhibit|artifact|display case|trophy|statue|curator|antique/], ['office', /office|desk|cubicle|arson|vandal|workplace|copier|business|store|shop|warehouse|fire\b|smoke/],
@@ -320,7 +322,7 @@ function getScene(type) {
   (BUILD[type] || BUILD.house)(s, R); return (H.scenes[type] = R);
 }
 function mountDio(slot) {
-  const H = dioHost(); if (!H) return; if (H.slot === slot && H.c.parentNode === slot) { if (!H.run) { H.run = true; requestAnimationFrame(dioLoop); } return; } const type = sceneType(slot.getAttribute('data-scene'), slot.getAttribute('data-hint'));
+  const H = dioHost(); if (!H) return; if (H.slot === slot && H.c.parentNode === slot) { if (!H.run) { H.run = true; requestAnimationFrame(dioLoop); } return; } const type = sceneType(slot.getAttribute('data-scene'), slot.getAttribute('data-hint'), slot.getAttribute('data-setting'));
   H.cur = getScene(type); H.slot = slot; slot.appendChild(H.c); slot.classList.add('has-3d'); H.t0 = performance.now();
   if (!H.run) { H.run = true; requestAnimationFrame(dioLoop); }
 }
@@ -338,7 +340,8 @@ function dioLoop(ts) {
 function scanSlots(root) {
   if (mode() !== 'enh') return;
   /* crime-scene-detective: svg.csd-art carries data-scene */
-  root.querySelectorAll('svg.csd-art:not([data-fx])').forEach(svg => { svg.setAttribute('data-fx', '1'); const card = svg.closest('.csd-card') || svg.parentNode; const sl = d.createElement('div'); sl.className = 'fx3d-slot'; sl.setAttribute('data-scene', svg.getAttribute('data-scene') || ''); const q = s2 => { const e = card.querySelector(s2); return e ? e.textContent : ''; }; sl.setAttribute('data-hint', (q('.ga-meta') + ' ' + q('.cf-t') + ' ' + q('.cf-scene').slice(0, 220))); svg.parentNode.insertBefore(sl, svg); });
+  root.querySelectorAll('svg.csd-art:not([data-fx])').forEach(svg => { svg.setAttribute('data-fx', '1'); const card = svg.closest('.csd-card') || svg.parentNode; card.querySelectorAll('.fx3d-slot').forEach(o => o.remove()); const sl = d.createElement('div');
+    let sid = ''; try { const pk = w.FSGCSD && w.FSGCSD.story && w.FSGCSD.story.peek(); sid = (pk && pk.story) || ''; } catch (e) {} const sel = card.querySelector('select'); if (sel) sid = sel.value === 'random' ? '' : sel.value; sl.setAttribute('data-setting', sid); sl.className = 'fx3d-slot'; sl.setAttribute('data-scene', svg.getAttribute('data-scene') || ''); const q = s2 => { const e = card.querySelector(s2); return e ? e.textContent : ''; }; sl.setAttribute('data-hint', (q('.ga-meta') + ' ' + q('.cf-t') + ' ' + q('.cf-scene').slice(0, 220))); svg.parentNode.insertBefore(sl, svg); });
   /* case-file: add a scene above each case title */
   root.querySelectorAll('h2.cf-t:not([data-fx])').forEach(h => { h.setAttribute('data-fx', '1'); if (h.closest('.csd-card')) return; const sc = h.parentNode.querySelector('.cf-scene'); const sl = d.createElement('div'); sl.className = 'fx3d-slot'; sl.setAttribute('data-hint', h.textContent + ' ' + (sc ? sc.textContent : '')); const meta = h.parentNode.querySelector('.ga-meta'); h.parentNode.insertBefore(sl, meta && meta.nextSibling === h ? meta : h); });
   const slots = root.querySelectorAll('.fx3d-slot'); if (slots.length) mountDio(slots[slots.length - 1]);
@@ -360,6 +363,7 @@ function mountToggle(host, before) {
   onMode(sync); sync(mode()); if (before) host.parentNode.insertBefore(el, host); else host.appendChild(el); return el;
 }
 d.documentElement.classList.toggle('fsg-enh', mode() === 'enh');
+if (!d.querySelector('link[href$="enhanced.css"]')) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./enhanced.css', import.meta.url).href; d.head.appendChild(l); }
 w.FSG3D = { THREE, ready: true, supported, mode, setMode, onMode, skin, arcade, quizRoom, BX, TEX, mat, glow, box, rbox, cyl, sph, mesh, textTex, rep, keyLight, dust, makeRenderer, stories, mountToggle, sceneType, car, marker, person, tree, rboxGeo, Particles };
 w.dispatchEvent(new Event('fsg3d-ready'));
 export default w.FSG3D;

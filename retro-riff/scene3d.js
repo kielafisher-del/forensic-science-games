@@ -43,7 +43,7 @@ function make(cv) {
   const spots = []; const cols = [0xff3ea5, 0x2ee6ff, 0xffd23f, 0x5bff6a, 0xb55dde];
   for (let i = 0; i < 5; i++) { const sp = new T.SpotLight(cols[i], 90000, 900, .28, .5, 2); sp.position.set(-180 + i * 90, 165, -10); sp.target.position.set(-180 + i * 90, 0, 40); stage.add(sp, sp.target); const cone = F.mesh(new T.ConeGeometry(40, 170, 24, 1, true), new T.MeshBasicMaterial({ color: cols[i], transparent: true, opacity: .07, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide }), -180 + i * 90, 82, 10, stage, false); spots.push({ sp, cone, i }); }
   const amp = [-170, 170].map(x => { const a = F.rbox(40, 50, 26, 3, '#1b1b1f', x, 25, -30, stage); F.box(32, 40, 1, F.mat('#2a2a30', { roughness: 1 }), x, 25, -16.5, stage); return a; });
-  const band = new T.Group(); stage.add(band); let bandKey = '';
+  const band = new T.Group(); stage.add(band); let bandKey = ''; const bandFill = new T.PointLight(0xffe8d0, 40000, 240, 2); bandFill.position.set(0, 110, 70); stage.add(bandFill);
   const crowd = new T.Group(); scene.add(crowd); const cm = F.mat('#05060c', { roughness: 1 });
   for (let i = 0; i < 70; i++) { const s = F.sph(5 + Math.random() * 2, cm, (Math.random() - .5) * 460, 2, 0, crowd); s.position.z = -LEN + 70 + Math.random() * 60; s.position.x = (s.position.x > -90 && s.position.x < 90) ? s.position.x + Math.sign(s.position.x || 1) * 90 : s.position.x; s.userData.p = Math.random() * 6; }
   const motes = F.dust(scene, 260, 600, 300, 900, 0xb0c8ff); motes.position.z = -400;
