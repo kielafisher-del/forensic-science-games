@@ -205,12 +205,15 @@ function quizRoom(h, o) {
 function sceneType(key, hint) {
   const s = ((key || '') + ' ' + (hint || '')).toLowerCase();
   const rules = [['parking', /parking|garage|lot\b|hit-and-run|hit and run|vehicle|car\b|driver|bumper|skid|traffic|road|intersection/],
-    ['museum', /museum|gallery|exhibit|artifact|display case|statue|curator|antique/], ['office', /office|desk|cubicle|arson|vandal|workplace|copier|business|store|shop|warehouse|fire\b|smoke/],
+    ['museum', /museum|gallery|exhibit|artifact|display case|trophy|statue|curator|antique/], ['office', /office|desk|cubicle|arson|vandal|workplace|copier|business|store|shop|warehouse|fire\b|smoke/],
     ['lab', /\blab|laborator|microscope|analysis|results|chromatograph|test/], ['yard', /yard|garden|grass|outside|outdoor|footprint|mud|fence|park\b|field|trail/],
     ['door', /door|window|entry|lock|pry|forced|glass/], ['room', /bedroom|room|kitchen|living|hall|inside|interior|apartment|house interior|closet|basement|attic|bathroom/],
     ['house', /street|arriv|house|home|porch|lane|neighbo|scene|brief|case/]];
-  for (const [k, re] of rules) if (key && key.toLowerCase() === k) return k;
-  for (const [k, re] of rules) if (re.test(s)) return k;
+  const kk = (key || '').toLowerCase().trim();
+  for (const [k] of rules) if (kk === k) return k;
+  if (kk) for (const [k, re] of rules) if (re.test(kk)) return k;
+  const hh = (hint || '').toLowerCase();
+  for (const [k, re] of rules) if (re.test(hh)) return k;
   return 'house';
 }
 const DIO = {};
@@ -317,7 +320,7 @@ function getScene(type) {
   (BUILD[type] || BUILD.house)(s, R); return (H.scenes[type] = R);
 }
 function mountDio(slot) {
-  const H = dioHost(); if (!H) return; const type = sceneType(slot.getAttribute('data-scene'), slot.getAttribute('data-hint'));
+  const H = dioHost(); if (!H) return; if (H.slot === slot && H.c.parentNode === slot) { if (!H.run) { H.run = true; requestAnimationFrame(dioLoop); } return; } const type = sceneType(slot.getAttribute('data-scene'), slot.getAttribute('data-hint'));
   H.cur = getScene(type); H.slot = slot; slot.appendChild(H.c); slot.classList.add('has-3d'); H.t0 = performance.now();
   if (!H.run) { H.run = true; requestAnimationFrame(dioLoop); }
 }
@@ -335,7 +338,7 @@ function dioLoop(ts) {
 function scanSlots(root) {
   if (mode() !== 'enh') return;
   /* crime-scene-detective: svg.csd-art carries data-scene */
-  root.querySelectorAll('svg.csd-art:not([data-fx])').forEach(svg => { svg.setAttribute('data-fx', '1'); const card = svg.closest('.csd-card') || svg.parentNode; const sl = d.createElement('div'); sl.className = 'fx3d-slot'; sl.setAttribute('data-scene', svg.getAttribute('data-scene') || ''); const t = card.querySelector('.ga-meta,.cf-t'); sl.setAttribute('data-hint', (card.textContent || '').slice(0, 600)); svg.parentNode.insertBefore(sl, svg); });
+  root.querySelectorAll('svg.csd-art:not([data-fx])').forEach(svg => { svg.setAttribute('data-fx', '1'); const card = svg.closest('.csd-card') || svg.parentNode; const sl = d.createElement('div'); sl.className = 'fx3d-slot'; sl.setAttribute('data-scene', svg.getAttribute('data-scene') || ''); const q = s2 => { const e = card.querySelector(s2); return e ? e.textContent : ''; }; sl.setAttribute('data-hint', (q('.ga-meta') + ' ' + q('.cf-t') + ' ' + q('.cf-scene').slice(0, 220))); svg.parentNode.insertBefore(sl, svg); });
   /* case-file: add a scene above each case title */
   root.querySelectorAll('h2.cf-t:not([data-fx])').forEach(h => { h.setAttribute('data-fx', '1'); if (h.closest('.csd-card')) return; const sc = h.parentNode.querySelector('.cf-scene'); const sl = d.createElement('div'); sl.className = 'fx3d-slot'; sl.setAttribute('data-hint', h.textContent + ' ' + (sc ? sc.textContent : '')); const meta = h.parentNode.querySelector('.ga-meta'); h.parentNode.insertBefore(sl, meta && meta.nextSibling === h ? meta : h); });
   const slots = root.querySelectorAll('.fx3d-slot'); if (slots.length) mountDio(slots[slots.length - 1]);

@@ -13,7 +13,7 @@
     bedroom: R(0, 0, 64, 24, "#cdb8e3") + R(0, 19, 64, 5, "#8a6a4a") + R(34, 6, 24, 13, "#8a5a2b") + R(37, 3, 12, 3, "#f2c14e") + R(37, 3, 12, 1, "#fff6c9") + R(40, 2, 6, 1, "#d9a02b") + R(2, 10, 22, 9, "#4d7cfe") + R(2, 8, 6, 3, "#fff") + R(52, 8, 4, 2, "#cfeaf6"),
     lab: R(0, 0, 64, 24, "#dfe6ee") + R(0, 17, 64, 7, "#8a96a6") + R(6, 9, 8, 8, "#4d7cfe") + R(8, 6, 4, 3, "#2e3a5c") + R(4, 15, 12, 2, "#2e3a5c") + R(26, 8, 14, 9, "#2e3a5c") + R(28, 10, 10, 5, "#2EE6FF") + R(46, 10, 4, 7, "#35B26B") + R(52, 12, 4, 5, "#F27A1A") + R(58, 11, 3, 6, "#BB0000")
   };
-  function art(k) { return '<svg class="csd-art" viewBox="0 0 64 24" role="img" aria-label="Scene illustration" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">' + (ART[k] || ART.street) + "</svg>"; }
+  function art(k) { return '<svg class="csd-art" data-scene="' + A.esc(String(k || "")) + '" viewBox="0 0 64 24" role="img" aria-label="Scene illustration" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">' + (ART[k] || ART.street) + "</svg>"; }
 
   /* ---------- fingerprint pattern illustration (simple ridge-flow drawings) ---------- */
   function ridgeSvg(p) {
