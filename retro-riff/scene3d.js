@@ -63,18 +63,38 @@ function make(cv) {
     band.children.forEach((m, i) => { const bob = play ? Math.max(0, 1 - ph * 3) : .3 * (Math.sin(now * 3 + i) + 1) / 2; m.position.y = bob * 3; m.rotation.y = Math.sin(now * .8 + i) * .25; const a = m.userData.arms; if (a) { a[0].rotation.x = -1 - bob * .5; a[1].rotation.x = -1 + Math.sin(now * 12 + i) * (play ? .35 : .1); } });
     spots.forEach(s => { const sw = Math.sin(now * (.6 + s.i * .13) + s.i) * 80; s.sp.target.position.x = -180 + s.i * 90 + sw; s.cone.rotation.z = -sw / 300; s.sp.intensity = (star ? 150000 : 80000) * (play ? .7 + .3 * Math.max(0, 1 - ph * 2) : 1); });
     crowd.children.forEach(c => { c.position.y = 4 + Math.abs(Math.sin(now * 4 + c.userData.p)) * (play ? 6 : 2); });
-    /* highway */
-    hw.visible = true; const travel = (G.chart && G.chart.travel) || o.TRAVEL;
+    /* highway. TW is song-time on screen (tempo and scroll), passed from riff.js. */
+    hw.visible = true; const travel = (o && o.TW) || (G.chart && G.chart.travel) || (o && o.TRAVEL) || 1.6;
+    const zAt = tt => -((tt - t) / travel) * LEN;
     rails.forEach(b => { b.material.color.set(star ? '#d58bff' : '#2EE6FF'); b.material.emissive.set(star ? '#d58bff' : '#2EE6FF'); b.material.emissiveIntensity = 1.2 + (play ? .8 * Math.max(0, 1 - ph * 2) : 0); });
     hitBar.material.emissive.set(star ? '#b55dde' : '#cfd6e4');
     const bb = (G.chart && G.chart.b) || .5; let bi = 0;
-    for (let bl = Math.ceil((t - travel) / bb); bl * bb < t + travel && bi < beatLines.length; bl++) { const z = -((bl * bb + 2 - t) / travel) * LEN; if (z > 30 || z < -LEN) continue; beatLines[bi].position.z = z; beatLines[bi].visible = play; bi++; }
+    for (let bl = Math.ceil((t - travel) / bb); bl * bb < t + travel && bi < beatLines.length; bl++) { const z = zAt(bl * bb + 2); if (z > 30 || z < -LEN) continue; beatLines[bi].position.z = z; beatLines[bi].visible = play; bi++; }
     for (; bi < beatLines.length; bi++) beatLines[bi].visible = false;
-    frets.forEach((f, l) => { const on = G.keysDown && G.keysDown[l] && performance.now() - G.keysDown[l] < 110; f.ring.material.emissiveIntensity = on ? 2.4 : .3; f.cap.material.color.set(on ? LCOL[l] : '#0b0f1a'); f.g.position.y = on ? -1 : 2; });
-    let gi = 0;
-    if (play && G.notes) for (let i = 0; i < G.notes.length; i++) { const n = G.notes[i]; if (n.t > t + travel) break; if (n.h > 0) continue; const z = -((n.t - t) / travel) * LEN; if (z > 40 || z < -LEN - 10) continue; const gm = gem(gi++); gm.g.visible = true; gm.g.position.set((n.l - 2) * LANE_W, 3, z); const c = n.h < 0 ? '#555' : n.star ? '#ffffff' : LCOL[n.l]; gm.body.material.color.set(c); gm.body.material.emissive.set(n.h < 0 ? '#000' : c); gm.body.material.emissiveIntensity = n.star ? 1.4 : .45; gm.top.material.color.set(n.star ? LCOL[n.l] : '#ffffff'); gm.g.rotation.y = n.star ? now * 4 : 0; }
+    frets.forEach((f, l) => { const held = play && G.laneHeld && G.laneHeld(l); const on = held || (play && G.keysDown && G.keysDown[l] && performance.now() - G.keysDown[l] < 110); f.ring.material.emissiveIntensity = on ? 2.4 : .3; f.cap.material.color.set(on ? LCOL[l] : '#0b0f1a'); f.g.position.y = on ? -1 : 2; });
+    const tails = h.tails || (h.tails = []), links = h.links || (h.links = []);
+    function bar(pool, i, col) { if (pool[i]) return pool[i]; const m = new T.Mesh(new T.BoxGeometry(1, 1, 1), new T.MeshStandardMaterial({ color: col, emissive: new T.Color(col), roughness: .35, metalness: .25 })); m.castShadow = true; hw.add(m); pool[i] = m; return m; }
+    let gi = 0, ti = 0, li = 0;
+    if (play && G.notes) {
+      for (let i = 0; i < G.notes.length; i++) {
+        const n = G.notes[i]; if (n.t > t + travel) break;
+        if (n.pair > n.l && n.h <= 0 && !n.hold) { const z = zAt(n.t); if (z < 40 && z > -LEN) { const lk = bar(links, li++, '#ffffff'); lk.visible = true; lk.scale.set((n.pair - n.l) * LANE_W, 1.2, 2.2); lk.position.set(((n.l + n.pair) / 2 - 2) * LANE_W, 3.2, z); } }
+        const hold = n.len > 0;
+        if (hold && n.hold !== 2) {
+          const dead = n.hold === -1 || n.h < 0, act = n.hold === 1;
+          const zH = act ? 0 : zAt(n.t), zE = zAt(n.te);
+          const z0 = Math.max(-LEN - 10, Math.min(zH, zE)), z1 = Math.min(40, Math.max(zH, zE));
+          if (z1 - z0 > 1.5) { const tm = bar(tails, ti++, LCOL[n.l]); const col = dead ? '#555555' : LCOL[n.l]; tm.visible = true; tm.scale.set(act ? 14 : 11, act ? 5 : 3.2, z1 - z0); tm.position.set((n.l - 2) * LANE_W, act ? 4 : 2.4, (z0 + z1) / 2); tm.material.color.set(col); tm.material.emissive.set(dead ? '#222222' : col); tm.material.emissiveIntensity = act ? 1 : .35; }
+          if (act || n.hold === -1) continue;
+        } else if (n.h > 0) continue;
+        const z = zAt(n.t); if (z > 40 || z < -LEN - 10) continue;
+        const gm = gem(gi++); gm.g.visible = true; gm.g.position.set((n.l - 2) * LANE_W, 3, z); const c = n.h < 0 ? '#555' : n.star ? '#ffffff' : LCOL[n.l]; gm.body.material.color.set(c); gm.body.material.emissive.set(n.h < 0 ? '#000' : c); gm.body.material.emissiveIntensity = n.star ? 1.4 : .45; gm.top.material.color.set(n.star ? LCOL[n.l] : '#ffffff'); gm.g.rotation.y = n.star ? now * 4 : 0;
+      }
+    }
     for (let i = gi; i < pool.length; i++) pool[i].g.visible = false;
-    if (G.fx) G.fx.forEach(f => { if (f.k !== 'x' && f.t > h.lastFx) { h.lastFx = f.t; parts.emit(new T.Vector3((f.l - 2) * LANE_W, 6, 0), f.k === 'p' ? '#ffffff' : LCOL[f.l], f.k === 'p' ? 26 : 14, 120, 60); } });
+    for (let i = ti; i < tails.length; i++) tails[i].visible = false;
+    for (let i = li; i < links.length; i++) links[i].visible = false;
+    if (G.fx) G.fx.forEach(f => { if (f.k !== 'x' && f.t > h.lastFx) { h.lastFx = f.t; const col = f.k === 'p' ? '#ffffff' : f.k === 'r' ? '#7dffb2' : f.k === 'h' ? '#8fe9ff' : LCOL[f.l] || '#ffffff'; parts.emit(new T.Vector3((f.l - 2) * LANE_W, 6, 0), col, f.k === 'p' ? 26 : 14, 120, 60); } });
     if (!play) h.lastFx = 0;
     parts.update(1 / 60); scene.traverse(q => { if (q.userData.tick) q.userData.tick(now, 1 / 60); });
     r.render(scene, cam);

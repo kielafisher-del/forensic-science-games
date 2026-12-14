@@ -20,7 +20,7 @@
 .rr-tools{display:flex;gap:8px;margin-top:8px}.rr-tools button,.rr-tools a{font:inherit;font-weight:700;font-size:14px;padding:8px 12px;border:1px solid #666;border-radius:8px;background:#fff;color:#111;cursor:pointer;text-decoration:none}
 .rr-note{background:#141b2d;color:#fff;border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:14px}.rr-note a{color:#9fd8ff}
 .rr-band{margin:0 0 10px;padding:9px 12px;border-left:6px solid #2a9d8f;background:#eef2f6;border-radius:4px;font-size:14px}
-.rr-keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.rr-keys div{border-top:4px solid #4d7cfe;background:#f4f6f9;padding:8px 10px;font-size:13px}.rr-keys div:nth-child(2){border-color:#b55dde}.rr-keys div:nth-child(3){border-color:#e4572e}.rr-keys div:nth-child(4){border-color:#2a9d8f}
+.rr-keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.rr-keys div{border-top:4px solid #4d7cfe;background:#f4f6f9;padding:8px 10px;font-size:13px}.rr-keys div:nth-child(2){border-color:#b55dde}.rr-keys div:nth-child(3){border-color:#e4572e}.rr-keys div:nth-child(4){border-color:#2a9d8f}.rr-keys div:nth-child(5){border-color:#4d7cfe}.rr-keys div:nth-child(6){border-color:#F27A1A}
 .rr-keys kbd{font:bold 12px monospace;background:#141b2d;color:#fff;border-radius:3px;padding:1px 5px}
 .rr-tbl{width:100%;border-collapse:collapse;font-size:13px}.rr-tbl caption{text-align:left;font-weight:800;font-size:15px;padding:4px 0}.rr-tbl th{background:#141b2d;color:#fff;text-align:left;padding:6px;font-size:12px}.rr-tbl td{border-top:1px solid #dde;padding:4px 6px;vertical-align:middle}
 .rr-tbl td small{display:block;color:#555}.rr-face{width:24px;height:40px;image-rendering:pixelated;background:#141b2d;border-radius:3px}
@@ -86,3 +86,41 @@ canvas[data-polish]{image-rendering:auto;touch-action:none;-webkit-tap-highlight
 .rr-filters label{display:flex;flex-direction:column;font:700 10px "Courier New",monospace;color:#9fd8ff;gap:2px;text-transform:uppercase;letter-spacing:.06em}
 .rr-filters select{font:700 14px "Courier New",monospace;min-height:40px;padding:4px 6px;background:#0b0f1a;color:#fff;border:2px solid #fff;border-radius:0;width:100%}
 .rr-filters select:focus{outline:3px solid #F27A1A;outline-offset:1px}
+
+/* v3 gameplay: tempo, combo, chords, holds, star power, calibration. Layout stays on this site. */
+html,body{overflow-x:clip}
+.rr-pad button{box-sizing:border-box;touch-action:none;min-width:0}
+.rr-pad{grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.3fr)}
+.rr-pad [data-star]{grid-column:auto;min-height:64px;background:#2a1450;border-color:#b55dde;font-size:12px}
+.rr-pad [data-star].ready{background:#7a35b8;border-color:#fff;animation:rrpulse .5s infinite alternate}
+.rr-pad [data-star].act{background:#b55dde;border-color:#fff;color:#fff}
+@keyframes rrpulse{from{box-shadow:0 4px 0 #000,0 0 0 0 #fff}to{box-shadow:0 4px 0 #000,0 0 14px 4px #e3b7ff}}
+.rr-st{grid-template-columns:repeat(3,1fr)}.rr-st .rr-mc{background:#1f2a44;border-bottom:3px solid #ff5ea8}.rr-st .rr-mc b{color:#fff;font-size:18px}
+.rr-res{max-height:100%;overflow-y:auto}.rr-res-x{margin:2px 0 6px!important}
+.rr-how{color:#e3b7ff!important}
+.rr-speed{margin:8px 0 0;padding:8px 10px;background:#141b2d;color:#fff;border:3px solid #2c3550;border-radius:8px;font-family:"Courier New",monospace;max-width:100%}
+.rr-sp-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.rr-sp-row2{margin-top:6px}
+.rr-sp-l{font:700 11px "Courier New",monospace;letter-spacing:.06em;color:#9fd8ff}.rr-sp-l b{color:#fff}
+.rr-sp-b{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 180px;min-width:0}
+.rr-speed button{box-sizing:border-box;font:700 13px "Courier New",monospace;min-height:36px;min-width:0;flex:1 1 46px;padding:4px 6px;background:#0b0f1a;color:#fff;border:2px solid #fff;border-radius:0;cursor:pointer}
+.rr-speed button[aria-pressed=true]{background:#4d7cfe;border-color:#fff;color:#fff}
+.rr-speed button:hover,.rr-speed button:focus-visible{background:#2c3a5e;outline:2px solid #F27A1A;outline-offset:1px}
+.rr-speed select{box-sizing:border-box;font:700 13px "Courier New",monospace;min-height:36px;max-width:100%;background:#0b0f1a;color:#fff;border:2px solid #fff;border-radius:0}
+.rr-sp-sf{margin-left:auto;font:700 11px "Courier New",monospace;color:#7dffb2}
+.rr-spd{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 5px;font:700 10px "Courier New",monospace;color:#9fd8ff;justify-content:center}
+.rr-spd button{font:700 12px "Courier New",monospace;min-height:30px;min-width:0;flex:1 1 36px;padding:2px 4px;background:#0b0f1a;color:#fff;border:2px solid #fff;border-radius:0;cursor:pointer}
+.rr-spd button[aria-pressed=true]{background:#4d7cfe}.rr-spd2{justify-content:space-between}.rr-spd2 span:last-child{color:#7dffb2}
+.rr-cal{max-height:100%;overflow-y:auto}.rr-cal input[type=range]{width:100%;margin:6px 0}.rr-calv b{font:bold 30px "Courier New",monospace;color:#fff}
+.rr-cal .rr-opts{grid-template-columns:1fr 1fr}
+@media(prefers-reduced-motion:reduce){.rr-pad [data-star].ready{animation:none}}
+@media(max-width:820px){
+ .rr-note{font-size:13px;line-height:1.35;padding:8px 10px}
+ .rr-speed{padding:6px 8px;margin:0 0 8px}
+ .rr-sp-row2{margin-top:4px}
+ .rr-pad{position:static;padding:0;background:transparent;border:0;gap:4px;margin-top:8px}
+ .rr-pad button{min-height:54px;font-size:11px;padding:4px 1px}
+}
+@media(max-width:480px){
+ .rr-sp-b{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex:1 1 100%;gap:4px}
+ .rr-speed button{width:100%;min-width:0;font-size:11px;padding:4px 0;min-height:34px;flex:none}
+}
