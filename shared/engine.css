@@ -113,3 +113,10 @@ a.arc-card:hover,a.arc-card:focus-visible{transform:translateY(-3px);border-colo
 .arc-screen:fullscreen:after,.arc-screen:-webkit-full-screen:after{display:none}
 @media (max-width:860px){.arc-screen{width:min(100%,calc((100dvh - 190px) * .75 + 36px))}}
 .arc-modesw>span{display:none}
+
+/* Enhanced mode: 3D layer behind the game canvas */
+.arc-screen #arc-canvas{position:relative;z-index:1}
+.arc-screen canvas.arc-gl{position:absolute;z-index:0;display:block;border-radius:8px;pointer-events:none;image-rendering:auto;background:#05060c}
+.arc-cab.is-enh .arc-screen{border-color:#141a2e;background:#05060c;box-shadow:0 0 0 2px #2b3a66,0 18px 50px rgba(0,0,0,.55),0 0 60px rgba(46,140,255,.22),inset 0 0 30px #000}
+.arc-cab.is-enh .arc-screen:after{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,0) 35%)}
+.arc-modesw button{transition:background .2s,border-color .2s,box-shadow .2s}
