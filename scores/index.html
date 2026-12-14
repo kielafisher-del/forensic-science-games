@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>High Scores | Forensic Science Games</title><link rel="stylesheet" href="../shared/page.css">
+<style>
+body{background:#fff}
+#app{background:#fff;min-height:100vh}
+.hs-top{background:#0A0C0F;color:#fff;padding:14px 16px;border-top:8px solid #F27A1A;border-bottom:6px solid #7EC8E3}
+.hs-top h1{margin:0;font:normal 34px/1.1 Impact,'Arial Narrow Bold','Arial Narrow',Haettenschweiler,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#fff}
+.hs-top p{margin:6px 0 0;color:#7EC8E3;font-weight:700}
+.hs-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.hs-btn{font:700 15px system-ui,Arial,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #111;background:#fff;color:#111;cursor:pointer}
+.hs-btn[aria-pressed=true]{background:#0A0C0F;color:#fff;border-color:#F27A1A;border-bottom-width:4px}
+.hs-btn:focus-visible,.hs-sel:focus-visible{outline:3px solid #7EC8E3;outline-offset:2px}
+.hs-fs{background:#F27A1A;border-color:#F27A1A;color:#1a0d00;margin-left:auto}
+.hs-sel{font:16px system-ui,sans-serif;padding:8px;border:2px solid #111;border-radius:8px;background:#fff;color:#111;min-height:44px}
+.hs-lab{display:flex;flex-direction:column;font:700 12px/1.2 system-ui,sans-serif;gap:4px}
+.hs-card{background:#fff;border:2px solid #111;border-top:8px solid #F27A1A;border-right:6px solid #111;border-bottom:6px solid #111;border-radius:14px;margin:0 0 18px;overflow:hidden}
+.hs-card h2{margin:0;background:#0A0C0F;color:#fff;font:normal 24px/1.2 Impact,'Arial Narrow Bold','Arial Narrow',Haettenschweiler,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:12px 18px;border-bottom:3px solid #7EC8E3}
+.hs-body{padding:14px 18px}
+table.hs{width:100%;border-collapse:collapse;border:2px solid #111;font-size:17px}
+table.hs th{background:#0A0C0F;color:#fff;font-size:14px;text-transform:uppercase;padding:10px 8px;border-bottom:4px solid #F27A1A;text-align:left}
+table.hs td{padding:9px 8px;border:1px solid #C9CED6}
+table.hs tr:nth-child(even) td{background:#E6F4FA}
+table.hs tr.t1 td{background:#FFE9D2;font-weight:700}
+table.hs .n{text-align:right}
+.hs-ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.hs-ov button{text-align:left;background:#E6F4FA;border:2px solid #111;border-left:8px solid #F27A1A;border-radius:10px;padding:10px 12px;font:16px system-ui,sans-serif;color:#111;cursor:pointer;min-height:44px}
+.hs-ov b{display:block;font-size:17px}
+.hs-note{margin:12px 0 0;padding-top:10px;border-top:2px dashed #C9CED6;font-size:16px;color:#4A4F57}
+.hs-empty{margin:0;font-size:18px}
+a.hs-link{color:#0B5A7A;font-weight:700}
+.hs-wrap{overflow-x:auto}
+@media(max-width:520px){table.hs{font-size:15px}table.hs th{font-size:11px;padding:8px 4px}table.hs td{padding:8px 4px}.hs-body{padding:12px 10px}.hs-top h1{font-size:28px}}
+#app.fsfill{position:fixed;inset:0;z-index:99999;overflow:auto}
+</style></head><body><div id="app">
+<header class="hs-top"><h1>Games Arcade High Scores</h1><p>Top 25 for every game. Updates by itself every 60 seconds.</p></header>
+<main>
+<div class="hs-row"><button type="button" class="hs-btn hs-fs" id="fs">Full screen</button><a class="hs-link" href="../index.html">Play the games</a></div>
+<div class="hs-card"><h2>Current leader in each game</h2><div class="hs-body"><div class="hs-ov" id="ov"></div></div></div>
+<div class="hs-card" style="border-top-color:#7EC8E3"><h2 id="ttl">Top 25</h2><div class="hs-body">
+<div class="hs-row" id="tabs" role="group" aria-label="Choose a game"></div>
+<div class="hs-row" id="diffs" role="group" aria-label="Choose a level"></div>
+<div class="hs-row"><label class="hs-lab">Grade<select class="hs-sel" id="fg"><option value="">All grades</option><option value="freshman">Freshman</option><option value="sophomore">Sophomore</option><option value="junior">Junior</option><option value="senior">Senior</option></select></label>
+<label class="hs-lab">Course<select class="hs-sel" id="fl"><option value="">All courses</option><option value="fs1">Forensic Science 1</option><option value="fs2">Forensic Science 2</option><option value="as">Advanced Studies</option></select></label></div>
+<div id="out" aria-live="polite"></div>
+<p class="hs-note" id="stamp"></p>
+<p class="hs-note">Each list shows 3 initials, grade, course and score. No names. Beat a score to move up the list.</p>
+</div></div></main></div>
+<script src="../shared/config.js"></script>
+<script>
+(function(){
+'use strict';
+var API=String(window.FSG_API||'').replace(/\/+$/,'');
+var GAMES=[
+ {k:'evidence-locker',n:'Evidence Locker',ids:[['evidence-locker','']]},
+ {k:'crime-scene-sweep',n:'Crime Scene Sweep',ids:[['crime-scene-sweep','']]},
+ {k:'print-match',n:'Print Match',ids:[['print-match','']]},
+ {k:'minutiae-match',n:'Minutiae Match',ids:[['minutiae-match','']]},
+ {k:'spatter-angle',n:'Spatter Angle',ids:[['spatter-angle','']]},
+ {k:'case-file',n:'Forensic Case File',ids:[['case-file-easy','Easy cases'],['case-file-medium','Medium cases'],['case-file-hard','Hard cases']]},
+ {k:'retro-riff',n:'Retro Riff',ids:[['retro-riff-easy','Easy songs'],['retro-riff-medium','Medium songs'],['retro-riff-hard','Hard songs']]},
+ {k:'crime-scene-detective',n:'Crime Scene Detective',ids:[['crime-scene-detective','']]}
+];
+var GR={freshman:'Freshman',sophomore:'Sophomore',junior:'Junior',senior:'Senior'}, LV={fs1:'FS1',fs2:'FS2',as:'AS'};
+var cur=0,di=0,busy=0;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function get(id,g,l){var q='?game='+encodeURIComponent(id)+(g?'&grade='+g:'')+(l?'&level='+l:'');
+ return fetch(API+'/top'+q,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(j){return j.ok?j.rows:null}).catch(function(){return null})}
+function tabs(){var t=$('tabs');t.innerHTML='';GAMES.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.className='hs-btn';b.textContent=g.n;b.setAttribute('aria-pressed',i===cur);b.onclick=function(){cur=i;di=0;tabs();draw()};t.appendChild(b)});
+ var d=$('diffs');d.innerHTML='';var ids=GAMES[cur].ids;if(ids.length>1){ids.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='hs-btn';b.textContent=x[1];b.setAttribute('aria-pressed',i===di);b.onclick=function(){di=i;tabs();draw()};d.appendChild(b)})}}
+function draw(){var g=GAMES[cur],id=g.ids[di],my=++busy,out=$('out');$('ttl').textContent=g.n+(id[1]?' ('+id[1]+')':'')+': Top 25';
+ out.innerHTML='<p class="hs-empty">Loading...</p>';
+ get(id[0],$('fg').value,$('fl').value).then(function(rows){if(my!==busy)return;
+  if(rows===null){out.innerHTML='<p class="hs-empty">The high scores could not load. Check your connection and try again.</p>';return}
+  if(!rows.length){out.innerHTML='<p class="hs-empty">No scores here yet. Play this game and be the first on the list.</p>';return}
+  out.innerHTML='<div class="hs-wrap"><table class="hs"><thead><tr><th>Rank</th><th>Initials</th><th>Grade</th><th>Course</th><th class="n">Score</th></tr></thead><tbody>'+rows.map(function(r,i){return '<tr'+(i===0?' class="t1"':'')+'><td>'+(i+1)+'</td><td>'+esc(r.i)+'</td><td>'+esc(GR[r.g]||'')+'</td><td>'+esc(LV[r.l]||'')+'</td><td class="n">'+fmt(r.s)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  $('stamp').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})});}
+function overview(){var ov=$('ov');ov.innerHTML='';GAMES.forEach(function(g,gi){var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+esc(g.n)+'</b><span>Loading...</span>';b.onclick=function(){cur=gi;di=0;tabs();draw();$('ttl').scrollIntoView()};ov.appendChild(b);
+ Promise.all(g.ids.map(function(x){return get(x[0],'','')})).then(function(all){var best=null,ok=false;all.forEach(function(r){if(r){ok=true;if(r.length&&(!best||r[0].s>best.s))best=r[0]}});
+  b.querySelector('span').textContent=!ok?'Could not load':best?'#1: '+best.i+' ('+fmt(best.s)+')':'No scores yet'})})}
+function refresh(){overview();draw()}
+$('fg').onchange=draw;$('fl').onchange=draw;
+var app=$('app'),fill=false;
+function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)||fill}
+function sync(){$('fs').textContent=fsOn()?'Exit full screen':'Full screen'}
+$('fs').onclick=function(){
+ if(fsOn()){if(fill){fill=false;app.classList.remove('fsfill')}else if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();sync();return}
+ var r=app.requestFullscreen||app.webkitRequestFullscreen;
+ if(r&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){try{var p=r.call(app);if(p&&p.catch)p.catch(function(){fill=true;app.classList.add('fsfill');sync()})}catch(e){fill=true;app.classList.add('fsfill')}}
+ else{fill=true;app.classList.add('fsfill')}sync()};
+document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&fill){fill=false;app.classList.remove('fsfill');sync()}});
+if(!API){$('out').innerHTML='<p class="hs-empty">The score service is not set up.</p>';}else{tabs();refresh();setInterval(function(){if(!document.hidden)refresh()},60000)}
+})();
+</script></body></html>
