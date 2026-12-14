@@ -1,0 +1,6 @@
+body{margin:0;background:#f4f4f4;color:#111;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.fsg-top{background:#111;color:#fff;padding:12px 16px;border-bottom:4px solid #F27A1A}
+.fsg-top a{color:#7EC8E3;font-weight:700;text-decoration:none}
+.fsg-top h1{margin:4px 0 0;font-size:24px;color:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px}
+details{background:#fff;border:2px solid #111;border-radius:8px;padding:8px 12px}

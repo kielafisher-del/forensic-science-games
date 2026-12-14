@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Spatter Angle | Forensic Science Games</title><link rel="stylesheet" href="../shared/page.css"><link rel="stylesheet" href="../shared/engine.css"></head><body>
+<header class="fsg-top"><a href="../index.html">&larr; Forensic Science Games</a><h1>Spatter Angle</h1></header>
+<main id="content" class="arc-page"><section class="arc"><div class="arc__in">
+<p class="arc__lede note">A drop that hits at an angle leaves an ellipse. The impact angle is the arcsine of its width divided by its length. Every third round, use the angle and the distance to the area of convergence to find how high the blood source was (height = distance x tan(angle)). Drops are drawn in code.</p>
+<div class="arc-cab"><div>
+<div class="arc-screen"><canvas id="arc-canvas" tabindex="0" aria-label="Spatter Angle game screen"></canvas></div>
+<div class="arc-bar"><button type="button" class="arc-btn" id="arc-pause">Pause</button><button type="button" class="arc-btn" id="arc-mute" aria-pressed="true">Sound: On</button><button type="button" class="arc-btn" id="arc-hard" aria-pressed="false">Difficulty: Normal</button></div>
+
+</div>
+<aside class="arc-side"><div class="arc-pnl"><h3>How to play</h3><ul class="arc-keys"><li><b>Phone</b> Tap one of four answers.</li><li><b>Keys</b> Arrows move, Space picks, number keys 1 to 4 answer.</li><li><b>Pause</b> P or Esc. M toggles sound.</li></ul></div>
+<div class="arc-pnl"><h3>Strategy</h3><ul class="arc-keys"><li>Width equal to length means a 90 degree drop: straight down.</li><li>Width half the length is 30 degrees, since the sine of 30 degrees is 0.5.</li><li>The tail of the stain points the way the drop was traveling.</li><li>tan 45 degrees is 1, so at 45 degrees the height equals the distance.</li></ul></div>
+
+</div></aside></div>
+
+<details class="arc-pnl" id="sources" style="margin-top:14px"><summary><b>Sources</b></summary><ol><li><p class="arc-note">Bevel, T. and Gardner, R.M. Bloodstain Pattern Analysis with an Introduction to Crime Scene Reconstruction, CRC Press (impact angle = arcsin(width/length)).</p></li><li><p class="arc-note">OSAC/SWGSTAIN. <a href="https://www.nist.gov/system/files/documents/2018/03/22/osac_bpa_terms_and_definitions_2017.pdf" rel="noopener">Bloodstain Pattern Analysis Terms and Definitions</a> (area of convergence, area of origin).</p></li></ol></details>
+</div></section></main>
+<script>window.FSG_META={"id":"spatter-angle","name":"Spatter Angle"}</script>
+<script src="../shared/engine.js"></script><script src="game.js"></script>
+</body></html>

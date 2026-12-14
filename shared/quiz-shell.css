@@ -1,0 +1,68 @@
+/* The Forensic Arcade: shared styles for quick games */
+.ga-wrap{max-width:760px;margin:0 auto;padding:0 12px 24px}
+.ga-wrap h1{margin:4px 0 2px}
+.ga-sub{margin:0 0 10px;font-size:1.02em}
+.ga{position:relative;background:#17121A;color:#fff;border:3px solid #0A0C0F;border-radius:12px;box-shadow:4px 4px 0 #0A0C0F;padding:10px 12px 14px;font-family:"Courier New",ui-monospace,monospace;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.ga *{box-sizing:border-box}
+.ga-hud{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.ga-stat{background:#2a2430;border:2px solid #4a4250;border-radius:8px;padding:3px 8px;font-weight:700;font-size:14px;line-height:1.2;min-width:62px;text-align:center}
+.ga-stat small{display:block;font-size:10px;letter-spacing:.06em;color:#7EC8E3;text-transform:uppercase}
+.ga-stat b{font-size:18px}
+.ga-stat.ga-hot b{color:#F27A1A}
+.ga-sp{flex:1}
+.ga-diff{display:inline-flex;border:2px solid #4a4250;border-radius:999px;overflow:hidden}
+.ga-diff button{font:700 12px "Courier New",monospace;background:transparent;color:#ccc;border:0;padding:6px 9px;min-height:32px;cursor:pointer}
+.ga-diff button[aria-pressed=true]{background:#F27A1A;color:#0A0C0F}
+.ga-ico{font:700 13px "Courier New",monospace;background:#2a2430;color:#fff;border:2px solid #4a4250;border-radius:8px;padding:6px 9px;min-height:32px;cursor:pointer}
+.ga-ico[aria-pressed=true]{opacity:.6}
+.ga-timer{height:6px;background:#2a2430;border-radius:999px;overflow:hidden;margin:0 0 10px}
+.ga-timer i{display:block;height:100%;width:100%;background:#7EC8E3;transition:width .25s linear}
+.ga-timer.ga-low i{background:#BB0000}
+.ga-q{font-size:clamp(17px,4.4vw,24px);font-weight:700;line-height:1.3;text-align:center;margin:6px 0 12px;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.ga-meta{font-size:12px;color:#7EC8E3;text-align:center;letter-spacing:.05em;text-transform:uppercase;margin:0 0 4px}
+.ga-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ga-opts.ga-1col{grid-template-columns:1fr}
+.ga-btn{font:700 clamp(15px,3.8vw,19px) "Courier New",monospace;background:#fff;color:#0A0C0F;border:3px solid #0A0C0F;border-radius:10px;box-shadow:3px 3px 0 #000;padding:12px 8px;min-height:56px;cursor:pointer;transition:transform .06s}
+.ga-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.ga-btn:focus-visible{outline:3px solid #7EC8E3;outline-offset:2px}
+.ga-btn kbd{font-size:11px;opacity:.55;margin-right:4px}
+.ga-btn.ga-ok{background:#2E9E5B;color:#fff}
+.ga-btn.ga-bad{background:#BB0000;color:#fff}
+.ga-btn.ga-dim{opacity:.35}
+.ga-btn.ga-sel{background:#7EC8E3}
+.ga-btn[disabled]{cursor:default}
+.ga-alt{background:#2a2430;color:#fff;border-color:#4a4250}
+.ga-big{display:block;width:100%;font-size:clamp(20px,5vw,26px);min-height:64px;background:#F27A1A;margin:10px 0 0}
+.ga-over{position:absolute;inset:0;background:rgba(10,8,20,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;z-index:5}
+.ga-over[hidden]{display:none}
+.ga-over h2{color:#fff;margin:0;font-size:clamp(22px,6vw,34px);font-family:var(--f-disp,Anton,Impact,sans-serif);letter-spacing:.02em}
+.ga-over .ga-final{font-size:clamp(40px,12vw,72px);font-weight:700;color:#F27A1A;line-height:1.1}
+.ga-over p{color:#ddd!important;margin:4px 0;max-width:520px}
+.ga-over .ga-newbest{color:#7EC8E3;font-weight:700}
+.ga-over .ga-big{max-width:340px}
+.ga-pop{position:absolute;pointer-events:none;font:700 26px "Courier New",monospace;color:#7EC8E3;text-shadow:2px 2px 0 #000;animation:gaPop .8s ease-out forwards;z-index:6}
+.ga-pop.ga-neg{color:#ff6b6b}
+@keyframes gaPop{0%{opacity:0;transform:translateY(8px) scale(.7)}20%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-46px) scale(1)}}
+.ga.ga-flash-ok{animation:gaOk .35s}
+.ga.ga-flash-bad{animation:gaBad .4s}
+@keyframes gaOk{0%{box-shadow:0 0 0 0 #2E9E5B,4px 4px 0 #0A0C0F}50%{box-shadow:0 0 0 6px #2E9E5B,4px 4px 0 #0A0C0F}100%{box-shadow:0 0 0 0 #2E9E5B,4px 4px 0 #0A0C0F}}
+@keyframes gaBad{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.ga-card{background:#fff;color:#0A0C0F;border:3px solid #0A0C0F;border-radius:12px;padding:12px;text-align:center}
+.ga-card .ga-name{font-weight:700;font-size:clamp(17px,4.6vw,23px);line-height:1.2}
+.ga-card .ga-val{font-family:var(--f-disp,Anton,Impact,sans-serif);font-size:clamp(30px,9vw,46px);line-height:1.1;margin:4px 0}
+.ga-card .ga-lab{font-size:13px;color:#333}
+.ga-help{font-size:12px;color:#aaa;text-align:center;margin:10px 0 0}
+.ga-board{margin:14px 0}
+.ga-notes{margin-top:14px}
+.ga-notes ul{padding-left:1.2em}
+.ga-notes li{overflow-wrap:anywhere}
+@media (max-width:420px){.ga{padding:8px 8px 12px}.ga-stat{min-width:54px;padding:2px 6px}.ga-stat b{font-size:16px}.ga-diff button{padding:6px 7px}}
+@media (prefers-reduced-motion:reduce){.ga-pop,.ga.ga-flash-ok,.ga.ga-flash-bad{animation:none}}
+@media print{.ga-hud,.ga-big,.ga-ico,.ga-board,.ga-over{display:none!important}}
+.ga p,.ga li,.ga h2,.ga h3{font-family:inherit}
+.ga p{color:#ddd!important}
+.ga .ga-q{color:#fff!important}
+.ga .ga-help{color:#aaa!important}
+.ga-over h2{color:#fff!important}
+.ga-more{margin:14px 0 0;font-size:.98em}
+.ga h2,.ga h3{color:#fff!important}
