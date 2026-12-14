@@ -4,8 +4,10 @@ Eight short browser games for practicing high school forensic science skills: ev
 
 - Play: open index.html, or the GitHub Pages site for this repository.
 - Works on Chromebooks, computers, and phones. No install.
-- No accounts. No personal data collected. No ads, cookies, analytics, or outside requests.
-- Scores and settings save only in the browser on your device (localStorage).
+- No accounts, no names, no emails. No ads, cookies, or analytics.
+- Each game has a shared Top 25 list. Saving a score sends only: game, score, 3 initials, grade, and course level. These show publicly on that game's list.
+- The list is kept by a small free score service (a Cloudflare Worker with a D1 database). Requests are limited per visitor and scores are checked for plausibility.
+- Scores and settings also save in the browser on your device (localStorage).
 - All cases, names, and places in the games are fictional.
 
 ## Credits

@@ -79,6 +79,7 @@ function noop(t,d){}
   };
   Game.prototype.start = function () {
     if (!gate(this.id)) return;
+    if (window.FSGScores && FSGScores.enabled) FSGScores.start(this.lbId());
     var self = this; this.lives = this.opts.lives ? ({ easy: 3, medium: 2, hard: 1 }[this.diff] || 2) : 0; if (this.sLives) this.sLives.querySelector("b").textContent = this.lives; this.stopTimer(); this.over.hidden = true; this.score = 0; this.streak = 0; this.maxStreak = 0; this.t0 = Date.now(); this.ended = false;
     this.setScore(0); this.setStreak(0);
     if (this.opts.timer) {
@@ -106,6 +107,7 @@ function noop(t,d){}
   Game.prototype.say = function (t) { this.live.textContent = t; };
   /* returns true when a spare life was used and play continues */
   Game.prototype.loseLife = function () { if (!this.opts.lives || this.ended) return false; this.lives--; if (this.sLives) this.sLives.querySelector("b").textContent = Math.max(0, this.lives); if (this.lives > 0) { this.pop(this.lives + (this.lives > 1 ? " lives left" : " life left"), this.stage, true); this.say("Miss. " + this.lives + " left"); return true; } return false; };
+  Game.prototype.lbId = function () { return (this.opts.scoreId || this.id) + (this.opts.diffs === false ? '' : '-' + this.diff); };
   Game.prototype.end = function (title, lines, extra) {
     if (this.ended) return; this.ended = true; this.stopTimer();
     var self = this, prev = this.best(), nb = this.score > prev;
@@ -119,6 +121,7 @@ function noop(t,d){}
     (lines || []).forEach(function (l) { h += "<p>" + l + "</p>"; });
     this.over.innerHTML = h;
     if (extra) this.over.appendChild(extra);
+    if (this.score > 0 && window.FSGScores && FSGScores.enabled) this.over.appendChild(FSGScores.savePanel(this.lbId(), this.score));
     var b = el("button", "ga-btn ga-big", "Play again"); b.type = "button"; b.addEventListener("click", function () { self.start(); });
     this.over.appendChild(b); this.over.hidden = false; setTimeout(function () { b.focus(); }, 30);
   };
