@@ -1,0 +1,24 @@
+/* Full screen layout for every game. Applies only while .fsg-fs-on is set. */
+.fsg-fsbtn{font:700 13px system-ui,"Segoe UI",Roboto,Arial,sans-serif;min-height:40px;padding:8px 16px;border-radius:10px;border:2px solid #F27A1A;background:#F27A1A;color:#1a0d00;cursor:pointer}
+.fsg-fsbtn:hover{filter:brightness(1.08)}.fsg-fsbtn:focus-visible{outline:3px solid #7EC8E3;outline-offset:2px}
+.fsg-fsbtn.arc-btn{font-family:"PS2P",monospace;font-size:10px}
+.fsg-fsrow{display:flex;justify-content:center;margin:0 0 10px}
+.fsg-fsx{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:2147483600;font:700 13px system-ui,Arial,sans-serif;min-height:40px;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:rgba(10,12,28,.82);color:#fff;cursor:pointer}
+.fsg-fsx[hidden]{display:none}
+html.fsg-fs-lock,html.fsg-fs-lock body{overflow:hidden!important}
+.fsg-fs-fallback{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;border-radius:0!important;z-index:2147483000!important;box-sizing:border-box}
+/* arcade cabinet */
+.arc-screen.fsg-fs-on{display:grid;place-items:center;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border:0;border-radius:0;box-shadow:none;background:#000;box-sizing:border-box}
+.arc-screen.fsg-fs-on canvas#arc-canvas{width:auto;height:min(100vh,calc(100vw / var(--fsg-ar,.75)));height:min(100dvh,calc(100vw / var(--fsg-ar,.75)));aspect-ratio:var(--fsg-ar,.75);max-width:100%}
+.arc-screen.fsg-fs-on:after{display:none}
+/* retro riff: stage plus the lane buttons */
+.fsg-fsbox{display:contents}
+.fsg-fsbox.fsg-fs-on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100vw;height:100vh;height:100dvh;background:#05060c;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);box-sizing:border-box;overflow:hidden}
+.fsg-fsbox.fsg-fs-on .rr-stage{flex:1 1 0;min-height:0;max-width:100%;aspect-ratio:var(--fsg-ar,.8);height:auto;width:auto;border-radius:10px}
+.fsg-fsbox.fsg-fs-on .rr-stage canvas#rr-canvas{width:100%;height:100%}
+.fsg-fsbox.fsg-fs-on .rr-pad{flex:0 0 auto;width:min(100%,620px);margin:0}
+.fsg-fsbox.fsg-fs-on .rr-pad button{min-height:56px}
+/* case file and detective: scrolling reading view */
+.fsg-fs-story.fsg-fs-on{background:radial-gradient(120% 80% at 50% 0%,#1f2a4d,#0a0c18);overflow:auto;-webkit-overflow-scrolling:touch;width:100vw;height:100vh;height:100dvh;padding:56px max(12px,env(safe-area-inset-right)) 24px max(12px,env(safe-area-inset-left));box-sizing:border-box;margin:0}
+.fsg-fs-story.fsg-fs-on>.ga{max-width:980px;margin:0 auto}
+.fsg-fs-story.fsg-fs-on .fx3d-slot.has-3d canvas{width:100%}
