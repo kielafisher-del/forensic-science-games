@@ -24,6 +24,7 @@ function layout(f){var cv=f.cv,W=f.W,H=f.H,par=cv.parentElement,pw=(par&&par.cli
  var vh=window.innerHeight||800,fine=window.matchMedia&&window.matchMedia("(pointer:fine)").matches,cssW=pw;
  if(f.o.maxW)cssW=Math.min(cssW,f.o.maxW);
  if(fine&&vh>600&&!f.o.noHeightCap){cssW=Math.min(cssW,Math.max(300,(vh-150)*W/H));}
+ if(f.o.maxH){var mh=typeof f.o.maxH==="function"?f.o.maxH():+f.o.maxH;if(mh>140)cssW=Math.min(cssW,mh*W/H);}
  cssW=Math.floor(cssW);var cssH=Math.round(cssW*H/W),dpr=dprNow(),r=cssW*dpr/W,S=r-Math.floor(r)<0.08?Math.floor(r):Math.ceil(r);S=Math.max(1,Math.min(8,S));
  if(f.S!==S||cv.width!==W*S||cv.height!==H*S){cv.width=W*S;cv.height=H*S;f.S=S;}
  cv.style.width=cssW+"px";cv.style.height=cssH+"px";cv.style.maxHeight="none";cv.style.margin="0 auto";cv.style.display="block";

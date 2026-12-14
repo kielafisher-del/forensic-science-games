@@ -2,20 +2,23 @@
 <title>Retro Riff | Forensic Science Games</title><link rel="stylesheet" href="../shared/page.css"><link rel="stylesheet" href="riff.css"></head><body>
 <header class="fsg-top"><a href="../index.html">&larr; Forensic Science Games</a><h1>Retro Riff</h1></header>
 <main id="content"><div class="rr-wrap">
-<p class="rr-note"><b>A retro rhythm game for a study break.</b> Notes fall down five lanes. Tap the matching button as each note crosses the line. Pick a genre and a song: hip-hop, pop, country, rock, R&amp;B, dance, Latin, jazz and funk, plus classical, ragtime, marches, folk and holiday tunes. Easy songs are slow and gentle. No recordings are used.</p>
+<p class="rr-note"><b>A retro rhythm game for a study break.</b> Notes fall down five lanes. Tap the matching button as each note crosses the line. Pick a genre and a song: hip-hop, pop, country, rock, R&amp;B, dance, Latin, jazz and funk, plus classical, ragtime, marches, folk and holiday tunes. Easy songs are slow and gentle. Set the tempo from 0.5x to 2x. Songs include chords, hold notes and star power. No recordings are used.</p>
 <div class="rr-grid"><div>
+<div class="rr-speed" id="rr-speed" aria-label="Tempo, scroll speed and latency"></div>
 <div class="rr-stage" id="rr-stage"><canvas id="rr-canvas" width="320" height="400" aria-label="Retro Riff game screen"></canvas><div class="rr-ov" id="rr-ov" hidden></div></div>
-<div class="rr-pad" id="rr-pad"><button type="button" data-lane="0">LEAD<small>D</small></button><button type="button" data-lane="1">RHY<small>F</small></button><button type="button" data-lane="2">BASS<small>J</small></button><button type="button" data-lane="3">DRUM<small>K</small></button><button type="button" data-lane="4">KEYS<small>L</small></button><button type="button" data-star>STAR POWER<small>SPACE</small></button></div>
+<div class="rr-pad" id="rr-pad"><button type="button" data-lane="0">LEAD<small>D</small></button><button type="button" data-lane="1">RHY<small>F</small></button><button type="button" data-lane="2">BASS<small>J</small></button><button type="button" data-lane="3">DRUM<small>K</small></button><button type="button" data-lane="4">KEYS<small>L</small></button><button type="button" data-star aria-label="Star power (Space)">STAR<small>SPACE</small></button></div>
 <div class="rr-tools"><button type="button" id="rr-mute" aria-pressed="false">Sound: on</button></div>
 <p class="rr-now" id="rr-now" aria-live="polite"><b>Pick a category and a song.</b></p>
 <div id="fsg-topics" data-panel="1" data-heading="Between songs: topic check" data-refresh="#rr-ov" data-note="A new practice question appears after each song. Practice only: it never changes your song score." style="margin-top:12px"></div>
 </div><div>
 <p class="rr-band" id="rr-bandnote"></p>
 <div class="rr-keys">
-<div><b>Hit notes</b><br>Keys <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> (or 1 to 5). On a phone, tap the five lane buttons.</div>
-<div><b>Star power</b><br>White notes fill the star meter. At half full, press <kbd>Space</kbd> or tap STAR POWER for double points.</div>
-<div><b>Combo and multiplier</b><br>Consecutive hits build a combo. The multiplier climbs to x4.</div>
-<div><b>Grade</b><br>Accuracy = (perfect + 0.6 x good) / notes. S 95%+, A 88%+, B 75%+, C 60%+.</div>
+<div><b>Hit notes</b><br>Keys <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> (or 1 to 5). On a phone, use the buttons in the bottom row. Two notes at once are a chord: press both. Each note is judged on its own.</div>
+<div><b>Star power</b><br>White notes fill the star meter. At half full it shows READY. Press <kbd>Space</kbd>, tap STAR, or double-tap the meter for double points. A countdown shows how long it lasts.</div>
+<div><b>Combo and multiplier</b><br>Each hit raises the combo. The multiplier steps to x2, x3 and x4, and the meter shows how far to the next step. Results list your max combo, plus Perfect, Great and Good.</div>
+<div><b>Hold notes</b><br>A long note has a tail. Press at the head and keep holding until the tail ends. Letting go early greys the tail and breaks the combo. You can hold one lane while tapping the others. Holds score on each tick.</div>
+<div><b>Tempo and latency</b><br>Pick 0.5x to 2x tempo. It is saved on this device. Keys <kbd>[</kbd> and <kbd>]</kbd> change it during a song. Slower tempos score less and faster tempos score more. Calibrate fixes audio delay. Timing uses a steady clock.</div>
+<div><b>Grade</b><br>Accuracy counts perfect, great and good hits. Dropped holds lower it. S 95%+, A 88%+, B 75%+, C 60%+.</div>
 </div>
 <div class="rr-songtbl rr-cats"><div><b>Hip-Hop/Rap</b><span>4 songs</span></div><div><b>Pop</b><span>4 songs</span></div><div><b>Country</b><span>4 songs</span></div><div><b>Rock</b><span>4 songs</span></div><div><b>R&amp;B</b><span>4 songs</span></div><div><b>EDM/Dance</b><span>4 songs</span></div><div><b>Latin</b><span>4 songs</span></div><div><b>Jazz and Funk</b><span>4 songs</span></div><div><b>Baroque</b><span>5 songs</span></div><div><b>Classical</b><span>5 songs</span></div><div><b>Romantic</b><span>6 songs</span></div><div><b>Ragtime</b><span>5 songs</span></div><div><b>Marches</b><span>5 songs</span></div><div><b>Folk and Traditional</b><span>6 songs</span></div><div><b>Holiday</b><span>6 songs</span></div><div><b>Originals</b><span>3 songs</span></div></div>
 <div style="overflow-x:auto"><table class="rr-tbl" id="rr-roster"><caption>Band roster and ability ratings</caption><thead><tr><th></th><th>Code</th><th>Timing</th><th>Streak</th><th>Star power</th><th>Steadiness</th></tr></thead><tbody></tbody></table></div>
