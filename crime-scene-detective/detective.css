@@ -1,0 +1,17 @@
+.cf-t{color:#fff;margin:2px 0 6px;font-size:clamp(19px,5vw,25px)}.cf-scene{color:#eee!important;font-family:Georgia,serif;font-size:15px;line-height:1.45;margin:0 0 8px}.cf-ev{display:grid;gap:6px;margin:0 0 6px}.cf-e{background:#fff;color:#0A0C0F;border:2px solid #0A0C0F;border-left:8px solid #7EC8E3;border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.35}.cf-e b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#1F4E79}.cf-o{text-align:left;font-size:clamp(14px,3.6vw,16px);line-height:1.3}.cf-why{background:#2a2430;border:2px solid #4a4250;border-radius:8px;padding:10px;margin-top:10px;font-family:Georgia,serif;font-size:15px;line-height:1.45}
+.cf-e span{display:block}
+/* Crime Scene Detective styles (retro dark card, same family as Forensic Case File) */
+.csd-card{display:block}
+.csd-art{display:block;width:100%;max-width:440px;height:auto;margin:0 auto 8px!important;border:3px solid #0A0C0F;border-radius:6px;margin:0 0 8px;image-rendering:pixelated;background:#7EC8E3}
+.csd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;font:700 11px "Courier New",monospace;text-transform:uppercase;letter-spacing:.04em}
+.csd-chips span{background:#2a2430;border:2px solid #4a4250;border-radius:999px;padding:3px 8px;color:#cfeaf6}
+.csd-chips .csd-ok{color:#5BFF6A;border-color:#2c6e36}.csd-chips .csd-warn{color:#ffb15c;border-color:#8a5a1c}
+.csd-note{color:#9fb0cc!important;font-size:14px!important}
+.csd-miss{border-left-color:#F27A1A!important}.csd-sus{border-left-color:#b55dde!important}
+.csd-best{display:block;margin-top:6px;color:#cfeaf6}
+.csd-print{margin:6px auto 10px;width:min(200px,60%);background:#f4f1e6;border:3px solid #0A0C0F;border-radius:8px;padding:8px;text-align:center}
+.csd-print svg{width:100%;height:auto;display:block}.csd-print figcaption{font:11px "Courier New",monospace;color:#333;margin-top:4px}
+.csd-lessons{text-align:left;background:#2a2430;border:2px solid #4a4250;border-radius:8px;padding:8px 12px;margin:10px 0;font:14px/1.4 Georgia,serif}
+.csd-lessons h3{margin:0 0 4px;font:700 14px "Courier New",monospace;color:#7EC8E3;text-transform:uppercase}
+.csd-lessons ul{margin:0;padding-left:18px}.csd-lessons li{margin:0 0 4px}.csd-tip{margin:6px 0 0;color:#cfeaf6}
+.ga-over{max-height:none}

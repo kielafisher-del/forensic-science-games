@@ -1,6 +1,6 @@
 # Forensic Science Games
 
-Six short browser games for practicing high school forensic science skills: evidence handling, crime scene collection, fingerprint classification, fingerprint minutiae, bloodstain impact angles, and fictional case analysis.
+Eight short browser games for practicing high school forensic science skills: evidence handling, crime scene collection, fingerprint classification, fingerprint minutiae, bloodstain impact angles, fictional case analysis, a crime scene choose-your-own-adventure, and a rhythm game for study breaks.
 
 - Play: open index.html, or the GitHub Pages site for this repository.
 - Works on Chromebooks, computers, and phones. No install.
@@ -13,3 +13,4 @@ Six short browser games for practicing high school forensic science skills: evid
 - Font: Press Start 2P by The Press Start 2P Project Authors (CodeMan38), used unmodified under the SIL Open Font License 1.1. See shared/fonts/OFL.txt.
 - Graphics and sounds are drawn and generated in code. No image or audio files are used.
 - Reference sources (NIST, NIJ, BJS) are linked inside each game.
+- Retro Riff music: every song is a public-domain composition (or a traditional tune) arranged in code as 8-bit chiptune, plus three original tunes made for the game. The sounds are generated in the browser. No recordings, samples or audio files are used. The song list with composers and the public-domain basis is on the Retro Riff page.
