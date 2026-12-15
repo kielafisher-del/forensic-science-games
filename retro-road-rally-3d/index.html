@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Retro Road Rally 3D | Forensic Science Games</title>
+<link rel="stylesheet" href="../shared/page.css">
+<link rel="stylesheet" href="../shared/n64/n64.css">
+</head>
+<body class="n64-page" data-game="rally">
+<header class="fsg-top">
+<a href="../index.html">&larr; Forensic Science Games</a>
+<h1>Retro Road Rally 3D</h1>
+</header>
+<main id="content">
+<p class="lede">Drive the crime lab van across a desert highway and deliver the evidence before the chain-of-custody clock runs out. Pass traffic, clear custody checkpoints and answer timed questions for nitro.</p>
+<div id="fsg-topics" data-note="Questions in this game come from the semester exam topic you pick."></div>
+<div class="n64-tools"><a class="btn btn--ghost" href="../scores/index.html">High Scores</a></div>
+<div class="stage" id="stage">
+  <div class="hud" id="hud"></div>
+  <div class="banner" id="banner" hidden></div>
+  <div class="touch" id="touch"><div class="grp"><button class="tbtn" data-key="ArrowLeft" aria-label="Steer left">&#9664;</button><button class="tbtn" data-key="ArrowRight" aria-label="Steer right">&#9654;</button></div><div class="grp"><button class="tbtn b2" data-key="n" aria-label="Nitro">Nitro</button><button class="tbtn act" data-key="ArrowUp" aria-label="Accelerate">Gas</button></div></div>
+  <div class="overlay" id="title"><div class="card">
+    <h2>Retro Road Rally 3D: Evidence Run</h2>
+    <p class="how">How to play: steer with Left and Right and hold Up to accelerate. Each custody checkpoint adds 20 seconds. Press Nitro when it is ready and answer correctly to fire it. Reach the crime lab at 5.0 km.</p>
+    <div id="acad"></div>
+    <p class="best" id="best"></p>
+    <button class="btn" id="start" type="button">Start</button>
+    <div class="opts"><label><input type="checkbox" id="opt-retro"> Retro low-res look</label></div>
+  </div></div>
+  <div class="overlay" id="end" hidden><div class="card" id="end-card"></div></div>
+  <div class="fps" id="fps" hidden></div>
+</div>
+<div class="panel">
+<h2>Controls</h2>
+<table class="ctl"><tr><th>Action</th><th>Keyboard</th><th>Touch</th></tr><tr><td>Steer</td><td>Left and Right arrows or A D</td><td>Arrow pad</td></tr><tr><td>Accelerate</td><td>Up arrow, W or Space</td><td>Gas</td></tr><tr><td>Brake</td><td>Down arrow or S</td><td>Release Gas</td></tr><tr><td>Nitro (opens a question)</td><td>N, K or Shift</td><td>Nitro</td></tr><tr><td>Pause and settings</td><td>Esc or P</td><td>Pause button (top right)</td></tr><tr><td>Sound on or off</td><td>Sound button</td><td>Sound button</td></tr></table>
+</div>
+<div class="panel">
+<h2>Semester exam questions</h2>
+<ul>
+<li>Pick a semester exam topic above the game: Forensic Science 1 or Forensic Science 2 units, or All topics.</li>
+<li>How to play: steer with Left and Right and hold Up to accelerate. Each custody checkpoint adds 20 seconds. Press Nitro when it is ready and answer correctly to fire it. Reach the crime lab at 5.0 km.</li>
+<li>Each custody checkpoint adds 20 seconds.</li>
+<li>Press Nitro when it is ready and answer correctly to fire a 3 second boost.</li>
+<li>Answer streaks add bonus points (+25 per answer in a row, up to +200 each). Missed questions are reviewed with explanations at the end.</li>
+<li>Each question is timed. After a miss, the correct answer and a short explanation are shown.</li>
+<li>Finish a run to save your score to this game's Top 25 list with 3 initials, your grade and your course.</li>
+</ul>
+</div>
+<p class="note">An original browser game in a late-1990s 3D console style, made for semester exam review. It is not affiliated with or endorsed by any console maker, league, team or school district. Teams are identified by color only.</p>
+</main>
+<script src="../shared/fullscreen.js" defer></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/scores.js"></script>
+<script src="../shared/topics/topics.js"></script>
+<script src="../shared/topic-picker.js"></script>
+<script src="../shared/n64/academic.js"></script>
+<script src="../shared/n64/arcade.js"></script>
+<script type="module" src="game.js"></script>
+<script>document.getElementById("best").textContent = "Personal best: " + (function(){try{return localStorage.getItem("tfr-n64-best-rally")||0}catch(e){return 0}})();</script>
+</body>
+</html>
