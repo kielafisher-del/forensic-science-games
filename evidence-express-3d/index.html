@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Evidence Express 3D | Forensic Science Games</title>
+<link rel="stylesheet" href="../shared/page.css">
+<link rel="stylesheet" href="../shared/n64/n64.css">
+<style>
+/* This game's touch row has 7 buttons. On a phone they overflow the stage
+   (Gas is off-screen at 390px, Turbo is cut at 360px) because the row does not wrap.
+   Wrap onto two centered rows, and shorten the stage so those rows sit inside the
+   first screen. This game only, under the same 520px breakpoint the shared shell
+   uses. Desktop widths keep the single row and the normal stage size. */
+@media (max-width: 520px) {
+  /* Only while riding. The title and results cards keep the normal stage height. */
+  body[data-game="moto"] .stage:has(#title[hidden]):has(#end[hidden]) {
+    aspect-ratio: auto;
+    height: calc(100vh - 27rem);
+    height: calc(100dvh - 27rem);
+    min-height: 300px;
+  }
+  body[data-game="moto"] #touch {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-end;
+    row-gap: 6px;
+  }
+  body[data-game="moto"] #touch .grp {
+    justify-content: center;
+    max-width: 100%;
+  }
+  /* The "turn sideways" bar sits at bottom: 96px and would cover the upper button row. */
+  body[data-game="moto"] .arc-rotate { bottom: 148px; }
+}
+</style>
+</head>
+<body class="n64-page" data-game="moto">
+<header class="fsg-top">
+<a href="../index.html">&larr; Forensic Science Games</a>
+<h1>Evidence Express 3D</h1>
+</header>
+<main id="content">
+<p class="lede">A side-view motocross race with jumps, mud, four lanes and an engine that overheats. Carry the evidence case to the crime lab before the chain-of-custody clock runs out.</p>
+<div id="fsg-topics" data-note="Questions in this game come from the semester exam topic you pick."></div>
+<div class="n64-tools"><a class="btn btn--ghost" href="../scores/index.html">High Scores</a></div>
+<div class="stage" id="stage">
+  <div class="hud" id="hud"></div>
+  <div class="banner" id="banner" hidden></div>
+  <div class="touch" id="touch"><div class="grp"><button class="tbtn" data-key="ArrowLeft" aria-label="Lean back">&#8634;</button><button class="tbtn" data-key="ArrowUp" aria-label="Lane up">&#9650;</button><button class="tbtn" data-key="ArrowDown" aria-label="Lane down">&#9660;</button><button class="tbtn" data-key="ArrowRight" aria-label="Lean forward">&#8635;</button></div><div class="grp"><button class="tbtn b2" data-key="q" aria-label="Lab question">Lab</button><button class="tbtn" data-key="k" aria-label="Turbo">Turbo</button><button class="tbtn act" data-key="j" aria-label="Gas">Gas</button></div></div>
+  <div class="overlay" id="title"><div class="card">
+    <h2>Evidence Express 3D</h2>
+    <p class="how">How to play: hold Gas to ride and Turbo to go faster, but turbo heats the engine. Cool strips and correct answers cool it down. Up and Down change lanes. In the air, Left leans back and Right leans forward: land level with the ground. Each custody checkpoint adds 15 seconds.</p>
+    <div id="acad"></div>
+    <p class="best" id="best"></p>
+    <button class="btn" id="start" type="button">Start</button>
+    <div class="opts"><label><input type="checkbox" id="opt-retro"> Retro low-res look</label></div>
+  </div></div>
+  <div class="overlay" id="end" hidden><div class="card" id="end-card"></div></div>
+  <div class="fps" id="fps" hidden></div>
+</div>
+<div class="panel"><h2>Controls</h2>
+<table class="ctl"><tr><th>Action</th><th>Keyboard</th><th>Touch</th></tr><tr><td>Gas</td><td>J, Space or Right arrow</td><td>Gas</td></tr><tr><td>Turbo (adds heat)</td><td>K or Shift</td><td>Turbo</td></tr><tr><td>Change lane</td><td>Up and Down arrows or W S</td><td>Up and Down</td></tr><tr><td>Lean back or forward in the air</td><td>Left and Right arrows or A D</td><td>Lean buttons</td></tr><tr><td>Lab question (cool and turbo)</td><td>Q, E or N</td><td>Lab</td></tr><tr><td>Pause and settings</td><td>Esc or P</td><td>Pause button (top right)</td></tr><tr><td>Sound on or off</td><td>Sound button</td><td>Sound button</td></tr></table></div>
+<div class="panel">
+<h2>Semester exam questions</h2>
+<ul>
+<li>Pick a semester exam topic above the game: Forensic Science 1 or Forensic Science 2 units, or All topics.</li>
+<li>How to play: hold Gas to ride and Turbo to go faster, but turbo heats the engine. Cool strips and correct answers cool it down. Up and Down change lanes. In the air, Left leans back and Right leans forward: land level with the ground. Each custody checkpoint adds 15 seconds.</li>
+<li>The Lab meter fills every 9 seconds. Press Lab to open a timed question. A correct answer cools the engine to zero and fires a 3.5-second lab turbo that adds no heat.</li>
+<li>Answer streaks add bonus points (+25 per answer in a row, up to +200 each). Missed questions are reviewed with explanations at the end.</li>
+<li>Each question is timed. After a miss, the correct answer and a short explanation are shown.</li>
+<li>Finish a run to save your score to this game's Top 25 list with 3 initials, your grade and your course.</li>
+</ul>
+</div>
+<p class="note">An original browser game in a late-1990s 3D console style, made for semester exam review. It is not affiliated with or endorsed by any console maker, league, team or school district. Teams are identified by color only.</p>
+</main>
+<script src="../shared/fullscreen.js" defer></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/scores.js"></script>
+<script src="../shared/topics/topics.js"></script>
+<script src="../shared/topic-picker.js"></script>
+<script src="../shared/n64/academic.js"></script>
+<script src="../shared/n64/arcade.js"></script>
+<script type="module" src="game.js"></script>
+<script>document.getElementById("best").textContent = "Personal best: " + (function(){try{return localStorage.getItem("tfr-n64-best-moto")||0}catch(e){return 0}})();</script>
+</body>
+</html>
