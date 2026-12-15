@@ -1,6 +1,6 @@
 # Forensic Science Games
 
-Fourteen short browser games for practicing high school forensic science skills: evidence handling, crime scene collection, fingerprint classification, fingerprint minutiae, bloodstain impact angles, fictional case analysis, a crime scene choose-your-own-adventure, and a rhythm game for study breaks.
+Nineteen short browser games for practicing high school forensic science skills: evidence handling, crime scene collection, fingerprint classification, fingerprint minutiae, bloodstain impact angles, fictional case analysis, a crime scene choose-your-own-adventure, and a rhythm game for study breaks.
 
 - Play: open index.html, or the GitHub Pages site for this repository.
 - Works on Chromebooks, computers, and phones. No install.

@@ -1,0 +1,128 @@
+/* Mat Evidence 3D: Folkstyle Wrestling. Page-only styles layered on ../shared/n64.css */
+.wopts{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:6px 0}
+.wopts label{display:flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:14px}
+.wopts label span{color:#7EC8E3;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.wopts select{background:#0b1626;color:#fff;border:2px solid #7EC8E3;border-radius:6px;padding:6px 8px;font:700 14px system-ui;min-height:40px}
+.bracket{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.bracket .cf{border:2px solid #7EC8E3;border-radius:6px;padding:4px 8px;font:700 12px system-ui;color:#fff;background:#0b1626;text-align:left;min-width:120px}
+.bracket .cf b{display:block;color:#7EC8E3;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.bracket .cf.won{border-color:#4ADE80}.bracket .cf.won b{color:#4ADE80}
+.bracket .cf.lost{border-color:#FF4D6D}.bracket .cf.lost b{color:#FF4D6D}
+.bracket .cf.now{border-color:#F27A1A;box-shadow:0 0 0 2px rgba(242,122,26,.35)}.bracket .cf.now b{color:#F27A1A}
+/* touch buttons: labeled, >= 56px */
+.tbtn.mv,.tbtn.lvl,.tbtn.hf{font-size:12px!important;line-height:1.05;padding:2px;text-align:center}
+.tbtn.lvl{background:rgba(126,200,227,.85);color:#08101d}
+.tbtn.hf{background:rgba(255,77,109,.88);color:#08101d}
+.touch .grp{flex-wrap:wrap;max-width:48%}
+body.is-touch .tbtn{min-width:56px;min-height:56px}
+/* meters */
+#wmeter{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);width:min(420px,70%);height:26px;background:rgba(8,16,29,.86);border:2px solid #fff;border-radius:8px;overflow:hidden;z-index:3;display:none}
+#wmeter .zone{position:absolute;top:0;bottom:0;background:rgba(74,222,128,.85)}
+#wmeter .zone.ok{background:rgba(126,200,227,.55)}
+#wmeter .mk{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;border:1px solid #08101d;border-radius:3px}
+#wmeter .lbl{position:absolute;inset:0;text-align:center;font:800 13px system-ui;color:#08101d;line-height:22px;text-shadow:0 0 3px #fff}
+#stam{position:absolute;left:8px;top:40px;width:150px;z-index:3;font:800 11px system-ui;color:#fff;pointer-events:none;display:none}
+#stam .row{display:flex;align-items:center;gap:5px;margin-bottom:3px}
+#stam .bar{flex:1;height:10px;background:rgba(8,16,29,.8);border:1px solid #fff;border-radius:5px;overflow:hidden}
+#stam .bar i{display:block;height:100%;background:#4ADE80}
+#stam .bar.o i{background:#F27A1A}
+#stam .pw{display:inline-block;margin-top:2px;padding:2px 6px;border-radius:5px;background:#08101d;border:1px solid #7EC8E3;color:#7EC8E3}
+#stam .pw.on{background:#4ADE80;color:#08101d;border-color:#fff}
+#wpos{position:absolute;right:8px;top:40px;z-index:3;font:800 12px system-ui;color:#fff;background:rgba(8,16,29,.8);border:1px solid #7EC8E3;border-radius:6px;padding:3px 8px;pointer-events:none;display:none}
+#wchoice{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:rgba(5,9,15,.72)}
+#wchoice[hidden]{display:none}
+#wchoice .card{background:#0b1626;border:2px solid #7EC8E3;border-radius:10px;padding:14px 16px;color:#fff;text-align:center;max-width:92%}
+#wchoice h3{margin:0 0 6px;color:#7EC8E3}
+#wchoice .ch{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+#wchoice button{min-width:96px;min-height:56px;font:800 15px system-ui;border-radius:8px;border:2px solid #fff;background:#7EC8E3;color:#08101d;cursor:pointer}
+#wchoice button.top{background:#4ADE80}#wchoice button.bot{background:#F27A1A}
+.wres{width:100%;border-collapse:collapse;margin:6px 0;font-size:14px}
+.wres th,.wres td{border:1px solid #2a4266;padding:4px 8px;text-align:center;color:#fff}
+.wres th{color:#7EC8E3}
+.wlog{text-align:left;max-height:120px;overflow:auto;font-size:13px;color:#dcecf5;margin:6px 0;padding-left:18px}
+@media (orientation:landscape) and (max-height:520px){#wmeter{bottom:76px;height:22px}#stam{top:34px}}
+@media (max-width:600px){#wmeter{bottom:78px;width:80%}#stam{width:120px}}
+
+/* keep the Start button reachable: compact title card */
+#title .card h2{margin:4px 0 6px;font-size:clamp(1.1rem,3.2vw,1.6rem)}
+#title .how{font-size:13px;line-height:1.35;margin:4px 0}
+#title .bracket{margin:4px 0}
+#title .best{margin:4px 0}
+
+/* position tag: centered under the HUD so it never covers the Sound/Pause buttons */
+#wpos{right:auto;left:50%;transform:translateX(-50%);top:40px;white-space:nowrap}
+#stam{top:64px}
+@media (max-width:600px){#wpos{top:64px;font-size:11px}#stam{top:88px}}
+@media (orientation:landscape) and (max-height:520px){#wpos{top:38px}#stam{top:60px}}
+
+/* timing meter above the touch buttons, readable label */
+#wmeter{bottom:150px;z-index:3}
+#wmeter .lbl{color:#ffffff;text-shadow:0 1px 0 #000,0 0 4px #000,1px 0 0 #000,-1px 0 0 #000}
+@media (max-width:600px){
+ #wmeter{bottom:150px}
+ #title .how{font-size:12px;line-height:1.3}
+ #title .card h2{font-size:1.05rem}
+ #title .bracket .cf{min-width:100px;padding:3px 6px}
+ #title .wopts select{min-height:36px;padding:4px 6px}
+}
+@media (orientation:landscape) and (max-height:520px){#wmeter{bottom:84px}}
+
+/* While a match is playing the stage fills the room under the header, so the
+   touch buttons sit inside the window. The notes under the stage come back
+   when the match ends. On a phone the sideways prompt is lifted off the upper
+   button row, and labeled buttons grow so words like "Tie / Sprawl" are not clipped. */
+body[data-game="wrestling"]:has(#title[hidden]):has(#end[hidden]) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+body[data-game="wrestling"]:has(#title[hidden]):has(#end[hidden]) main {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+body[data-game="wrestling"]:has(#title[hidden]):has(#end[hidden]) main > .panel,
+body[data-game="wrestling"]:has(#title[hidden]):has(#end[hidden]) main > .note { display: none; }
+body[data-game="wrestling"] .stage:has(#title[hidden]):has(#end[hidden]) {
+  aspect-ratio: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-width: min(960px, 100%);
+  height: auto;
+}
+@media (max-width: 520px) {
+  body[data-game="wrestling"]:has(#title[hidden]):has(#end[hidden]) .lede { display: none; }
+  /* Neutral tag was kissing the Sound button by a couple of pixels. */
+  body[data-game="wrestling"] #wpos { transform: translateX(calc(-50% - 10px)); }
+  body[data-game="wrestling"] .tbtn.mv,
+  body[data-game="wrestling"] .tbtn.lvl,
+  body[data-game="wrestling"] .tbtn.hf {
+    width: auto;
+    height: auto;
+    min-width: 56px;
+    min-height: 56px;
+    padding: 6px 10px;
+    border-radius: 14px;
+    white-space: nowrap;
+  }
+  body[data-game="wrestling"] .arc-rotate { bottom: 150px; padding: 4px 8px; }
+  body[data-game="wrestling"] .arc-rotate button { min-height: 36px; padding: 4px 10px; }
+  /* The match banner was drawing through the stamina box ("Power: none").
+     Drop it below that box and let a long line wrap inside the stage. */
+  body[data-game="wrestling"] .banner {
+    top: 36%;
+    max-width: 92%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+}
