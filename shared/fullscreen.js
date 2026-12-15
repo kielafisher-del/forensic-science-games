@@ -42,6 +42,8 @@
     else if (d.getElementById('rr-stage')) {
       var st = d.getElementById('rr-stage'), pad = d.getElementById('rr-pad'), spd = d.getElementById('rr-speed'); box = d.createElement('div'); box.className = 'fsg-fsbox fsg-fs-riff'; (spd || st).parentNode.insertBefore(box, spd || st); if (spd) box.appendChild(spd); box.appendChild(st); if (pad) box.appendChild(pad);
       var tools = d.querySelector('.rr-tools'); b = mkBtn(); if (tools) tools.insertBefore(b, tools.firstChild); else box.parentNode.appendChild(b);
+    } else if (d.getElementById('stage') && d.querySelector('.stage#stage')) {
+      box = d.getElementById('stage'); var tools = d.querySelector('.n64-tools'); b = mkBtn(); if (tools) tools.appendChild(b); else box.parentNode.insertBefore(b, box);
     } else if (d.getElementById('ga-root')) {
       box = d.getElementById('ga-root'); box.classList.add('fsg-fs-story'); var row = d.createElement('div'); row.className = 'fsg-fsrow'; b = mkBtn(); row.appendChild(b); box.parentNode.insertBefore(row, box);
     }
