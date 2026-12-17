@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mat Evidence 3D | Forensic Science Games</title>
+<link rel="stylesheet" href="../shared/page.css">
+<link rel="stylesheet" href="../shared/n64/n64.css">
+<link rel="stylesheet" href="wrestling.css">
+</head>
+<body class="n64-page" data-game="wrestling">
+<header class="fsg-top">
+<a href="../index.html">&larr; Forensic Science Games</a>
+<h1>Mat Evidence 3D</h1>
+</header>
+<main id="content">
+<p class="lede">Wrestle a full folkstyle match on a 3D mat: hand-fight, change levels, shoot a single, double or high-crotch, sprawl and counter, then work on top or escape from the bottom. A correct forensic answer powers your next key moment: finishing a shot, winning a scramble or locking a pin.</p>
+<div id="fsg-topics" data-note="Questions in this game come from the semester exam topic you pick."></div>
+<div class="n64-tools"><a class="btn btn--ghost" href="../scores/index.html">High Scores</a></div>
+<div class="stage" id="stage">
+  <div class="hud" id="hud"></div>
+  <div class="banner" id="banner" hidden></div>
+  <div class="touch" id="touch">
+    <div class="grp dpad"><button class="tbtn" data-key="ArrowLeft" aria-label="Circle left">&#9664;</button><button class="tbtn lvl" data-key="ArrowDown" aria-label="Level change">Level</button><button class="tbtn" data-key="ArrowRight" aria-label="Circle right">&#9654;</button><button class="tbtn hf" data-key="Shift" aria-label="Hand-fight or sprawl">Tie / Sprawl</button></div>
+    <div class="grp moves"><button class="tbtn act mv" data-key="j" data-mv="0" aria-label="Move 1">Single</button><button class="tbtn act mv" data-key="k" data-mv="1" aria-label="Move 2">Double</button><button class="tbtn act mv" data-key="l" data-mv="2" aria-label="Move 3">Hi-C</button><button class="tbtn b2" data-key="q" aria-label="Case question">Case</button></div>
+  </div>
+  <div class="overlay" id="title"><div class="card">
+    <h2>Mat Evidence 3D: Folkstyle Wrestling</h2>
+    <p class="how">How to play: circle with Left and Right, hold Down (Level) to change levels, press Tie to hand-fight. Pick a move with J, K or L (or the three move buttons). A timing bar appears: press the same move key again (or Space) when the marker is in the green zone. When the opponent shoots, press Shift (Tie / Sprawl) in time. Press Case to answer a question and charge a power for your next key moment.</p>
+    <div id="bracket" class="bracket"></div>
+    <div class="wopts">
+      <label><span>Period length</span><select id="opt-plen" aria-label="Period length"><option value="120">2:00 (regulation)</option><option value="90">1:30</option><option value="60">1:00</option><option value="30">0:30 (quick)</option></select></label>
+      <label><span>Singlet</span><select id="opt-color" aria-label="Your singlet color"><option value="sky">Sky blue</option><option value="green">Green</option><option value="red">Red</option><option value="orange">Orange</option></select></label>
+    </div>
+    <div id="acad"></div>
+    <p class="best" id="best"></p>
+    <button class="btn" id="start" type="button">Start match</button>
+    <div class="opts"><label><input type="checkbox" id="opt-retro"> Retro low-res look</label></div>
+  </div></div>
+  <div class="overlay" id="end" hidden><div class="card" id="end-card"></div></div>
+  <div class="fps" id="fps" hidden></div>
+</div>
+<div class="panel"><h2>Controls</h2>
+<table class="ctl"><tr><th>Action</th><th>Keyboard</th><th>Touch</th></tr>
+<tr><td>Circle / move</td><td>Left and Right arrows or A D</td><td>Arrow pad</td></tr>
+<tr><td>Level change (better shots)</td><td>Hold Down or S</td><td>Level</td></tr>
+<tr><td>Move 1: Single leg / Breakdown / Stand-up</td><td>J</td><td>First move button</td></tr>
+<tr><td>Move 2: Double leg / Tilt / Sit-out</td><td>K</td><td>Second move button</td></tr>
+<tr><td>Move 3: High-crotch / Half nelson / Switch</td><td>L</td><td>Third move button</td></tr>
+<tr><td>Stop the timing marker</td><td>Same move key, Space or Enter</td><td>Same move button</td></tr>
+<tr><td>Hand-fight, sprawl or counter</td><td>Shift or X</td><td>Tie / Sprawl</td></tr>
+<tr><td>Case question (power the next key moment)</td><td>Q</td><td>Case</td></tr>
+<tr><td>Period 2-3 choice</td><td>1 Neutral, 2 Top, 3 Bottom</td><td>Tap a choice</td></tr>
+<tr><td>Pause and settings</td><td>Esc or P</td><td>Pause button (top right)</td></tr>
+<tr><td>Sound on or off</td><td>Sound button</td><td>Sound button</td></tr></table></div>
+<div class="panel"><h2>Folkstyle scoring in this game</h2>
+<table class="ctl"><tr><th>Action</th><th>Points</th></tr>
+<tr><td>Takedown</td><td>3</td></tr><tr><td>Escape</td><td>1</td></tr><tr><td>Reversal</td><td>2</td></tr>
+<tr><td>Near fall, 2 / 3 / 4 seconds</td><td>2 / 3 / 4</td></tr>
+<tr><td>Penalty (illegal hold, technical violation, unsportsmanlike conduct)</td><td>1, 1, 2, then disqualification</td></tr>
+<tr><td>Stalling</td><td>Warning, 1, 1, 2 (opponent chooses position), then disqualification</td></tr>
+<tr><td>Fall (pin, shoulders held 2 seconds)</td><td>Ends the match</td></tr>
+<tr><td>Technical fall</td><td>15-point lead ends the match</td></tr>
+<tr><td>Major decision / decision</td><td>Win by 8-14 / win by 1-7</td></tr>
+<tr><td>Tie after 3 periods</td><td>1:00 sudden victory, then 0:30 tiebreakers, then ultimate tiebreaker</td></tr></table>
+<ul><li>Three periods. Period 1 starts neutral. A disk toss gives one wrestler the choice of neutral, top or bottom for period 2; the other wrestler chooses for period 3.</li>
+<li>Point values follow the NFHS wrestling rules for 2026-27. This game is a learning simulation, not a rules authority.</li></ul></div>
+<div class="panel"><h2>Semester exam questions</h2><ul>
+<li>Press Case during a match to open a timed question. A correct answer charges one power. The power is spent automatically on your next key moment: finishing a shot, a scramble or locking a pin.</li>
+<li>Answer streaks add bonus points (+25 per answer in a row, up to +200 each). Missed questions are reviewed with explanations and standards at the end.</li>
+<li>Stages follow a case-file bracket: Dual Meet, Regionals and State.</li>
+<li>Pick a semester exam topic above the game: Forensic Science 1 or Forensic Science 2 units, or All topics.</li>
+<li>Finish a run to save your score to this game's Top 25 list with 3 initials, your grade and your course.</li>
+</ul></div>
+<p class="note">An original browser game in a late-1990s 3D console style, with a forensic science theme for learning. It is not an official wrestling or forensic training tool and is not affiliated with or endorsed by any rules body, console maker, league, team, school district or agency. Wrestlers are fictional and identified by singlet color only.</p>
+</main>
+<script src="../shared/fullscreen.js" defer></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/scores.js"></script>
+<script src="../shared/topics/topics.js"></script>
+<script src="../shared/topic-picker.js"></script>
+<script src="../shared/n64/academic.js"></script>
+<script src="../shared/n64/arcade.js"></script>
+<script type="module" src="game.js"></script>
+<script>document.getElementById("best").textContent = "Personal best: " + (function(){try{return localStorage.getItem("tfr-n64-best-wrestling")||0}catch(e){return 0}})();</script>
+</body>
+</html>

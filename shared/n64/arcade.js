@@ -1,4 +1,4 @@
-/* TFR N64 3D games: arcade layer shared by all six games.
+/* TFR N64 3D games: arcade layer shared by all eleven games.
    Synthesized WebAudio sound (no audio files), global mute, local top-10 high scores with 3-letter initials,
    answer streak bonus, missed-question review, stage select unlocked by score, difficulty and reduced motion settings,
    pause menu (Esc or P), loading screen and a landscape prompt on phones. Everything is stored in localStorage only. */
@@ -29,7 +29,12 @@ var CFG = {
   links: { names: ["Front Sectors", "Back Sectors", "Storm Sectors"], unlock: [1000, 1300] },
   lanes: { names: ["Practice Lane", "League Night", "Pro Lane"], unlock: [800, 1100] },
   moto: { names: ["Dirt Track", "Mud Run", "Supercross"], unlock: [3000, 3600] },
-  range: { names: ["Qualifier", "Marksman", "Expert"], unlock: [1500, 2500] }
+  range: { names: ["Qualifier", "Marksman", "Expert"], unlock: [1500, 2500] },
+  penalty: { names: ["Group Stage", "Knockout Round", "Cup Final"], unlock: [1400, 1800] },
+  hoops: { names: ["Free Throw Line", "Around the Arc", "Moving Hoop"], unlock: [1600, 2100] },
+  slope: { names: ["Blue Run", "Black Run", "Night Run"], unlock: [2800, 3400] },
+  pinball: { names: ["Training Table", "Night Shift Table", "Cold Case Table"], unlock: [15000, 30000] },
+  wrestling: { names: ["Dual Meet", "Regionals", "State"], unlock: [2400, 2900] }
 };
 var cfg = CFG[KEY] || { names: ["Stage 1", "Stage 2", "Stage 3"], unlock: [1000, 2000] };
 R.stageNames = cfg.names;
@@ -109,7 +114,12 @@ var SONGS = {
   links: { bpm: 96, lead: [16, -1, 19, -1, 21, 19, 16, -1, 14, -1, 16, -1, 12, -1, -1, -1], bass: [0, 7, 9, 5, 0, 7, 5, 7] },
   lanes: { bpm: 112, lead: [12, 12, -1, 15, -1, 17, 15, 12, 10, -1, 12, -1, 7, -1, 10, -1], bass: [0, 0, 3, 3, 5, 5, 7, 3] },
   moto: { bpm: 160, lead: [12, 15, 19, 15, 12, 15, 20, 19, 17, 15, 12, 10, 12, -1, 15, -1], bass: [0, 0, 8, 8, 10, 10, 7, 7] },
-  range: { bpm: 104, lead: [9, -1, 12, -1, 16, 14, 12, -1, 9, -1, 7, -1, 9, -1, -1, -1], bass: [0, 0, 5, 5, 3, 3, 7, 7] }
+  range: { bpm: 104, lead: [9, -1, 12, -1, 16, 14, 12, -1, 9, -1, 7, -1, 9, -1, -1, -1], bass: [0, 0, 5, 5, 3, 3, 7, 7] },
+  penalty: { bpm: 132, lead: [12, -1, 16, 19, -1, 16, 12, -1, 14, -1, 17, 21, -1, 17, 14, -1], bass: [0, 0, 7, 7, 5, 5, 7, 7] },
+  hoops: { bpm: 100, lead: [7, -1, 10, 12, -1, 10, 7, 5, 7, -1, 10, -1, 12, 14, 12, -1], bass: [0, 0, 0, 3, 5, 5, 5, 3] },
+  slope: { bpm: 144, lead: [19, 17, 15, 12, -1, 15, 17, -1, 19, 22, 19, 17, 15, -1, 12, -1], bass: [0, 0, 5, 5, 8, 8, 7, 7] },
+  pinball: { bpm: 138, lead: [12, 16, 19, 24, -1, 19, 16, -1, 14, 17, 21, 26, -1, 21, 17, -1], bass: [0, 0, 5, 5, 7, 7, 5, 5] },
+  wrestling: { bpm: 138, lead: [7, 7, -1, 10, 12, -1, 10, 7, 5, 5, -1, 7, 8, -1, 7, -1], bass: [0, 0, 0, 5, 3, 3, 5, 7] }
 };
 var song = SONGS[KEY] || SONGS.rally, mTimer = null, mStep = 0, mNext = 0;
 function nf(n) { return 110 * Math.pow(2, n / 12); }
